@@ -18,7 +18,6 @@ RESET		= \033[0m
 
 
 SRCS		= megaphone.cpp\
-			
 
 OBJS		= $(SRCS:.cpp=.o)
 
