@@ -6,30 +6,98 @@
 /*   By: mvignes <mvignes@student.42.fr>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/05/23 18:11:18 by mvignes           #+#    #+#             */
-/*   Updated: 2026/05/23 20:21:51 by mvignes          ###   ########.fr       */
+/*   Updated: 2026/05/24 16:45:46 by mvignes          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include <iostream>
+#include <phone.hpp>
 
-class phonebook
+
+const std::string&	phonebook::getfisrtname()
 {
-	private:
-		char	**first_name;
-		char	**name;
-		char	**num;
-		int		index;
+	return (phonebook.firstname);
+}
 
-	public:
-		
-};
+const std::string&	phonebook::getlastname()
+{
+	return (phonebook.lastname);
+}
 
-void	add(void)
+const std::string&	phonebook::getfullname()
+{
+	return (phonebook.fullname);
+}
+
+const std::string&	phonebook::getnum()
+{
+	return (phonebook.num);
+}
+
+int	phonebook::getindex()
+{
+	return (phonebook.index);
+}
+
+
+void	phonebook::setfisrtname(const std::string& firstname)
+{
+	if (firstname)
+	{
+		int	i = 0;
+		while (firstname[i])
+			i++;
+		phonebook.m_firstname[i] = firstname;
+	}
+}
+
+void	phonebook::setlastname(const std::string& lastname)
+{
+	if (lastname)
+	{
+		int	i = 0;
+		while (lastname[i])
+			i++;
+		phonebook.m_lastname[i] = lastname;
+	}
+}
+
+void	phonebook::setfullname(const std::string& fullname)
+{
+	if (fullname)
+	{
+		int	i = 0;
+		while (fullname[i])
+			i++;
+		phonebook.m_fullname[i] = fullname;
+	}
+}
+
+void	phonebook::setnum(const std::string& num)
+{
+	if (num)
+	{
+		int	i = 0;
+		while (num[i])
+			i++;
+		phonebook.m_num[i] = num;
+	}
+}
+
+void	phonebook::setindex(int index)
+{
+	phonebook.m_index = index;
+}
+
+
+
+
+void	add_contact(phonebook book)
 {
 	
 }
 
-void	search(void)
+void	search_contact(phonebook book)
 {
 	
 }
