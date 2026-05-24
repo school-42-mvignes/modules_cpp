@@ -6,7 +6,7 @@
 /*   By: mvignes <mvignes@student.42.fr>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/05/23 18:11:18 by mvignes           #+#    #+#             */
-/*   Updated: 2026/05/24 16:45:46 by mvignes          ###   ########.fr       */
+/*   Updated: 2026/05/24 17:09:16 by mvignes          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -91,7 +91,6 @@ void	phonebook::setindex(int index)
 
 
 
-
 void	add_contact(phonebook book)
 {
 	
@@ -100,22 +99,4 @@ void	add_contact(phonebook book)
 void	search_contact(phonebook book)
 {
 	
-}
-
-int	main()
-{
-	std::cout << "welcome to your directory of phone contacts, you can choose one of these possibilities: ADD, SEARCH, EXIT" << std::endl;
-
-	while (true)
-	{
-		char *arg;
-		std::cin >> arg;
-		std::cin.ignore();
-		if (strncmp(arg, "EXIT"))
-			break;
-		else if (strncmp(arg, "ADD"))
-			add();
-		else if (strncmp(arg, "SEACH"))
-	}
-	return 0;
 }
