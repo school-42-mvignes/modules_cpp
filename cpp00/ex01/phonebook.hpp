@@ -6,7 +6,7 @@
 /*   By: mvignes <mvignes@student.42.fr>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/05/25 10:44:13 by mvignes           #+#    #+#             */
-/*   Updated: 2026/05/25 12:09:38 by mvignes          ###   ########.fr       */
+/*   Updated: 2026/05/25 15:52:38 by mvignes          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -17,12 +17,13 @@ class PhoneBook
 {
 	public:
 		PhoneBook();
-		void	addContact();
-		void	searchContact() const;
+		void	Add_Contact();
+		void	Search_Contact();
 		void	Print_All_Contact();
 		
-	private:
-		Contact	m_contacts[8];
-		int		m_index;
-		int		m_oldcontact;
+		Contact	_contacts[8];
+		private:
+		int		_index;
+		int		_count;
+		int		_oldcontact;
 };

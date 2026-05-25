@@ -6,65 +6,80 @@
 /*   By: mvignes <mvignes@student.42.fr>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/05/23 18:11:18 by mvignes           #+#    #+#             */
-/*   Updated: 2026/05/25 10:51:18 by mvignes          ###   ########.fr       */
+/*   Updated: 2026/05/25 16:31:38 by mvignes          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include <iostream>
-#include <contact.hpp>
+#include "contact.hpp"
 
+void	Contact::setContact(const std::string& firstName, const std::string& lastName, const std::string& nickName, const std::string& numberPhone, const std::string& darkestSecret)
+{
+	setFirstName(firstName);
+	setLastName(lastName);
+	setNickName(nickName);
+	setPhoneNumber(numberPhone);
+	setDarkestSecret(darkestSecret);
+}
+
+std:: string*	Contact::getAllContact()
+{
+	std:: string	tab[5];
+	tab[0] = getFirstName();
+	tab[1] = getLastName();
+	tab[2] = getNickName();
+	tab[3] = getPhoneNumber();
+	tab[4] = getDarkestSecret();
+	return (tab);
+}
 
 const std::string&	Contact::getFirstName()
 {
-	return (m_firstname);
+	return (_firstName);
 }
 
 const std::string&	Contact::getLastName()
 {
-	return (m_lastname);
+	return (_lastName);
 }
 
 const std::string&	Contact::getNickName()
 {
-	return (m_nickname);
+	return (_nickName);
 }
 
 const std::string&	Contact::getPhoneNumber()
 {
-	return (m_num);
+	return (_phoneNumber);
 }
 
 const std::string&	Contact::getDarkestSecret()
 {
-	return (m_darkestSecret);
+	return (_darkestSecret);
 }
 
 
 void	Contact::setFirstName(const std::string& firstname)
 {
-	if (firstname)
-		m_firstname[i] = firstname;
+	_firstName = firstname;
 }
 
 void	Contact::setLastName(const std::string& lastname)
 {
-	if (lastname)
-		m_lastname[i] = lastname;
+	_lastName = lastname;
 }
 
-void	Contact::setNickName(const std::string& fullname)
+void	Contact::setNickName(const std::string& nickname)
 {
-	if (fullname)
-		m_fullname[i] = fullname;
+	_nickName = nickname;
 }
 
 void	Contact::setPhoneNumber(const std::string& num)
 {
-	if (num)
-		m_num[i] = num;
+	_phoneNumber = num;
 }
 
 void	Contact::setDarkestSecret(int darkestSecret)
 {
-	m_darkestSecret = darkestSecret;
+	_darkestSecret = darkestSecret;
 }
