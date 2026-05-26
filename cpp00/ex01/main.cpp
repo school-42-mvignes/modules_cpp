@@ -6,7 +6,7 @@
 /*   By: mvignes <mvignes@student.42.fr>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/05/24 16:05:08 by mvignes           #+#    #+#             */
-/*   Updated: 2026/05/25 16:31:45 by mvignes          ###   ########.fr       */
+/*   Updated: 2026/05/26 11:09:47 by mvignes          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -31,7 +31,7 @@ int	main(void)
 	}
 	std:: cout << "PRINT ALL CONTACT :" << std::endl;
 	book.Print_All_Contact();
-	std:: string* tab = book._contacts[1].getAllContact();
-	(void)tab;
+	// std:: string* tab = book._contacts[1].getAllContact();
+	// (void)tab;
 	return (0);
 }
