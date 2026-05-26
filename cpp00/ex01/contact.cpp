@@ -6,7 +6,7 @@
 /*   By: mvignes <mvignes@student.42.fr>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/05/23 18:11:18 by mvignes           #+#    #+#             */
-/*   Updated: 2026/05/25 16:31:38 by mvignes          ###   ########.fr       */
+/*   Updated: 2026/05/26 11:16:53 by mvignes          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -22,38 +22,38 @@ void	Contact::setContact(const std::string& firstName, const std::string& lastNa
 	setDarkestSecret(darkestSecret);
 }
 
-std:: string*	Contact::getAllContact()
-{
-	std:: string	tab[5];
-	tab[0] = getFirstName();
-	tab[1] = getLastName();
-	tab[2] = getNickName();
-	tab[3] = getPhoneNumber();
-	tab[4] = getDarkestSecret();
-	return (tab);
-}
+// std:: string*	Contact::getAllContact()
+// {
+// 	std:: string	tab[5];
+// 	tab[0] = getFirstName();
+// 	tab[1] = getLastName();
+// 	tab[2] = getNickName();
+// 	tab[3] = getPhoneNumber();
+// 	tab[4] = getDarkestSecret();
+// 	return (tab);
+// }
 
-const std::string&	Contact::getFirstName()
+std::string	Contact::getFirstName() const
 {
 	return (_firstName);
 }
 
-const std::string&	Contact::getLastName()
+std::string	Contact::getLastName() const
 {
 	return (_lastName);
 }
 
-const std::string&	Contact::getNickName()
+std::string	Contact::getNickName() const
 {
 	return (_nickName);
 }
 
-const std::string&	Contact::getPhoneNumber()
+std::string	Contact::getPhoneNumber() const
 {
 	return (_phoneNumber);
 }
 
-const std::string&	Contact::getDarkestSecret()
+std::string	Contact::getDarkestSecret() const
 {
 	return (_darkestSecret);
 }
@@ -79,7 +79,7 @@ void	Contact::setPhoneNumber(const std::string& num)
 	_phoneNumber = num;
 }
 
-void	Contact::setDarkestSecret(int darkestSecret)
+void	Contact::setDarkestSecret(const std::string& darkestSecret)
 {
 	_darkestSecret = darkestSecret;
 }

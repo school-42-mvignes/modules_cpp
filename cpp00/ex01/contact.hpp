@@ -6,7 +6,7 @@
 /*   By: mvignes <mvignes@student.42.fr>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/05/24 16:04:28 by mvignes           #+#    #+#             */
-/*   Updated: 2026/05/25 16:32:46 by mvignes          ###   ########.fr       */
+/*   Updated: 2026/05/26 11:14:09 by mvignes          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -24,13 +24,13 @@ class Contact
 		void			setPhoneNumber(const std::string& phoneNumber);
 		void			setDarkestSecret(const std::string& darkestSecret);
 
+		// std::string		getAllContact();
 
-		std::string		getAllContact();
-		std::string		getFirstName();
-		std::string		getLastName();
-		std::string		getNickName();
-		std::string		getPhoneNumber();
-		std::string		getDarkestSecret();
+		std::string		getFirstName() const;
+		std::string		getLastName() const;
+		std::string		getNickName() const;
+		std::string		getPhoneNumber() const;
+		std::string		getDarkestSecret() const;
 
 	private:
 		std::string	_firstName;

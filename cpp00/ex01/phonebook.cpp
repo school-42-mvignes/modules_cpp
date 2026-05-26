@@ -6,7 +6,7 @@
 /*   By: mvignes <mvignes@student.42.fr>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/05/25 10:46:10 by mvignes           #+#    #+#             */
-/*   Updated: 2026/05/25 15:25:23 by mvignes          ###   ########.fr       */
+/*   Updated: 2026/05/26 12:14:12 by mvignes          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -20,6 +20,13 @@ PhoneBook::PhoneBook()
 	, _oldcontact(0)
 {}
 
+// std::string	add_value(std::string value)
+// {
+// 	while (!std::getline(std::cin, value) || value.empty())
+// 		std:: cout << "selec correct value"
+// 	return (value);
+// }
+
 void	PhoneBook::Add_Contact(void)
 {
 	std::string	first;
@@ -29,8 +36,8 @@ void	PhoneBook::Add_Contact(void)
 	std::string	secret;
 
 	std:: cout << "First name: ";
-	if (!std::getline(std::cin, first))
-		return ;
+	while (!std::getline(std::cin, first) || first.empty())
+		std:: cout << "selec correct value:";
 	std:: cout << "Last name: ";
 	if (!getline(std::cin, last))
 		return ;
@@ -53,10 +60,11 @@ void	PhoneBook::Print_All_Contact(void)
 {
 	for (int i = 0; i < 8;i++)
 	{
+		std:: cout << "Contact number: " << i << std::endl;
 		// if (getFirstName())
 		std:: cout << "First name = " << _contacts[i].getFirstName() << std::endl;
 		// if (getLastName())
-		std:: cout << "Last name PhoneBook::PhoneBook= " << _contacts[i].getLastName() << std::endl;
+		std:: cout << "Last name = " << _contacts[i].getLastName() << std::endl;
 		// if (getNickName())
 		std:: cout << "Nickname = " << _contacts[i].getNickName() << std::endl;
 		// if (getPhoneNumber())
@@ -69,5 +77,14 @@ void	PhoneBook::Print_All_Contact(void)
 
 void	PhoneBook::Search_Contact(void)
 {
-	std:: cout << "Pas encore eu le temps de le faire" << std::endl;
+	std::string	search;
+	
+	std:: cout << "Search one contact:" << std::endl;
+	if (!getline(std::cin, search))
+		return;
+	for (int i = 0; i < 8;i++)
+	{
+		if (search == _contacts[i].getFirstName())
+			std:: cout << "ici faut le tableau" << std::endl;
+	}
 }
