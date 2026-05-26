@@ -17,7 +17,7 @@ GRAS		= \033[1m
 RESET		= \033[0m
 
 
-SRCS		= main.cpp\
+SRCS		= tests.cpp\
 			
 
 OBJS		= $(SRCS:.cpp=.o)

@@ -6,7 +6,7 @@
 /*   By: mvignes <mvignes@student.42.fr>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/05/24 16:05:08 by mvignes           #+#    #+#             */
-/*   Updated: 2026/05/26 11:09:47 by mvignes          ###   ########.fr       */
+/*   Updated: 2026/05/26 18:01:04 by mvignes          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -25,7 +25,7 @@ int	main(void)
 		if (input == "ADD")
 			book.Add_Contact();
 		else if (input == "SEARCH")
-			book.Search_Contact();
+			book.Search();
 		else if (input == "EXIT")
 			break ;
 	}
