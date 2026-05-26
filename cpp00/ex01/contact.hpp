@@ -6,13 +6,15 @@
 /*   By: mvignes <mvignes@student.42.fr>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/05/24 16:04:28 by mvignes           #+#    #+#             */
-/*   Updated: 2026/05/26 11:14:09 by mvignes          ###   ########.fr       */
+/*   Updated: 2026/05/26 18:00:55 by mvignes          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #pragma once
+#include <iomanip>
 #include <iostream>
 #include <string>
+#include <cstdlib>
 
 class Contact
 {
@@ -23,6 +25,8 @@ class Contact
 		void			setNickName(const std::string& nickName);
 		void			setPhoneNumber(const std::string& phoneNumber);
 		void			setDarkestSecret(const std::string& darkestSecret);
+		void			Print_One_Contact_Search();
+		void			Print_One_Contact();
 
 		// std::string		getAllContact();
 

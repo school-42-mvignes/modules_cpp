@@ -6,7 +6,7 @@
 /*   By: mvignes <mvignes@student.42.fr>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/05/25 10:46:10 by mvignes           #+#    #+#             */
-/*   Updated: 2026/05/26 12:14:12 by mvignes          ###   ########.fr       */
+/*   Updated: 2026/05/26 18:06:14 by mvignes          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -36,20 +36,20 @@ void	PhoneBook::Add_Contact(void)
 	std::string	secret;
 
 	std:: cout << "First name: ";
-	while (!std::getline(std::cin, first) || first.empty())
-		std:: cout << "selec correct value:";
+	while ((!std::getline(std::cin, first) || first.empty()) && !std::cin.eof())
+		std:: cout << "selec correct value" << std::endl << "First name: ";
 	std:: cout << "Last name: ";
-	if (!getline(std::cin, last))
-		return ;
+	while ((!getline(std::cin, last) || last.empty()) && !std::cin.eof())
+		std:: cout << "selec correct value" << std::endl << "Last name: ";
 	std:: cout << "Nickname : ";
-	if (!getline(std::cin, nick))
-		return ;
+	while ((!getline(std::cin, nick) || nick.empty()) && !std::cin.eof())
+		std:: cout << "selec correct value" << std::endl << "Nickname : ";
 	std:: cout << "Phone nubmer: ";
-	if (!getline(std::cin, phone))
-		return ;
+	while ((!getline(std::cin, phone) || phone.empty()) && !std::cin.eof())
+		std:: cout << "selec correct value" << std::endl << "Phone nubmer: ";
 	std:: cout << "Darkest secret: ";
-	if (!getline(std::cin, secret))
-		return ;
+	while ((!getline(std::cin, secret) || secret.empty()) && !std::cin.eof())
+		std:: cout << "selec correct value" << std::endl << "Darkest secret: ";
 	_contacts[_index % 8].setContact(first, last, nick, phone, secret);
 	_count++;
 	if (_index < 8)
@@ -61,30 +61,51 @@ void	PhoneBook::Print_All_Contact(void)
 	for (int i = 0; i < 8;i++)
 	{
 		std:: cout << "Contact number: " << i << std::endl;
-		// if (getFirstName())
 		std:: cout << "First name = " << _contacts[i].getFirstName() << std::endl;
-		// if (getLastName())
 		std:: cout << "Last name = " << _contacts[i].getLastName() << std::endl;
-		// if (getNickName())
 		std:: cout << "Nickname = " << _contacts[i].getNickName() << std::endl;
-		// if (getPhoneNumber())
 		std:: cout << "Phone Number = " << _contacts[i].getPhoneNumber() << std::endl;
-		// if (getDarkestSecret())
 		std:: cout << "Darkest Secret = " << _contacts[i].getDarkestSecret() << std::endl;
 		std:: cout << std::endl;
 	}
 }
 
-void	PhoneBook::Search_Contact(void)
+Contact	PhoneBook::Search_Contact(int i)
 {
-	std::string	search;
-	
-	std:: cout << "Search one contact:" << std::endl;
-	if (!getline(std::cin, search))
-		return;
-	for (int i = 0; i < 8;i++)
+	return (_contacts[i]);
+}
+
+void	PhoneBook::Search(void)
+{
+	if (!_count)
 	{
-		if (search == _contacts[i].getFirstName())
-			std:: cout << "ici faut le tableau" << std::endl;
+		std:: cout << "no contact" << std::endl;
+		return ;
 	}
+	std::string	search;
+	std:: cout << "*********************************************" << std::endl;
+	std:: cout << "*******************Contact*******************" << std::endl;
+	std:: cout << "*********************************************" << std::endl;
+
+	std:: cout << "*  Index   " << "|" << "First Name" << "|" << "Last Name " << "|" << "Nick Name *" << std::endl;
+	std:: cout << "*-------------------------------------------*" << std::endl;
+	for (int index = 0; index < _count; index++)
+	{
+		std:: cout << "*" << std::setw(10) << index << "|";
+		_contacts[index].Print_One_Contact_Search();
+	}
+	std:: cout << "*********************************************" << std::endl;
+
+	std::cout << "Selec the index: ";
+	while ((!getline(std::cin, search) || search.empty()) && !std::cin.eof())
+		std:: cout << "selec correct value" << std::endl << "Selec the index: ";
+
+	int index = search[0] - '0';
+	if (index > _count || index < 0)
+	{
+		std::cout << "Invalide index" << std::endl;
+		return ;
+	}
+	else
+		_contacts[index].Print_One_Contact();
 }

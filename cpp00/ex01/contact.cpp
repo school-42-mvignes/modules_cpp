@@ -6,7 +6,7 @@
 /*   By: mvignes <mvignes@student.42.fr>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/05/23 18:11:18 by mvignes           #+#    #+#             */
-/*   Updated: 2026/05/26 11:16:53 by mvignes          ###   ########.fr       */
+/*   Updated: 2026/05/26 18:06:21 by mvignes          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -22,16 +22,43 @@ void	Contact::setContact(const std::string& firstName, const std::string& lastNa
 	setDarkestSecret(darkestSecret);
 }
 
-// std:: string*	Contact::getAllContact()
-// {
-// 	std:: string	tab[5];
-// 	tab[0] = getFirstName();
-// 	tab[1] = getLastName();
-// 	tab[2] = getNickName();
-// 	tab[3] = getPhoneNumber();
-// 	tab[4] = getDarkestSecret();
-// 	return (tab);
-// }
+void	Contact::Print_One_Contact()
+{
+	std:: cout << "First name = " << getFirstName() << std::endl;
+	std:: cout << "Last name = " << getLastName() << std::endl;
+	std:: cout << "Nickname = " << getNickName() << std::endl;
+	std:: cout << "Phone Number = " << getPhoneNumber() << std::endl;
+	std:: cout << "Darkest Secret = " << getDarkestSecret() << std::endl;
+	std:: cout << std::endl;
+}
+
+void	Contact::Print_One_Contact_Search()
+{
+	std::string	first = getFirstName();
+	if (first.length() > 10)
+	{
+		std:: string subfirst = first.substr(0, 9) + '.';
+		first = subfirst;
+	}
+
+	std::string	last = getLastName();
+	if (last.length() > 10)
+	{
+		std:: string sublast = last.substr(0, 9) + '.';
+		last = sublast;
+	}
+	
+	std::string	nick = getNickName();
+	if (nick.length() > 10)
+	{
+		std:: string subnick = nick.substr(0, 9) + '.';
+		nick = subnick;
+	}
+
+	std:: cout << std::setw(10) << first << "|";
+	std:: cout << std::setw(10) << last << "|";
+	std:: cout << std::setw(10) << nick << "*" << std::endl;
+}
 
 std::string	Contact::getFirstName() const
 {
