@@ -6,7 +6,7 @@
 /*   By: mvignes <mvignes@student.42.fr>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/05/25 10:46:10 by mvignes           #+#    #+#             */
-/*   Updated: 2026/05/26 18:06:14 by mvignes          ###   ########.fr       */
+/*   Updated: 2026/05/26 18:10:28 by mvignes          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -20,12 +20,9 @@ PhoneBook::PhoneBook()
 	, _oldcontact(0)
 {}
 
-// std::string	add_value(std::string value)
-// {
-// 	while (!std::getline(std::cin, value) || value.empty())
-// 		std:: cout << "selec correct value"
-// 	return (value);
-// }
+PhoneBook::~PhoneBook()
+{
+}
 
 void	PhoneBook::Add_Contact(void)
 {
