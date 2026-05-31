@@ -1,0 +1,26 @@
+Aujourd’hui est votre premier jour chez GlobalBanksters United. Après avoir réussi le retests de connaissances
+(grâce à quelques astuces Microsoft Office qu’un ami vous a montrées), vous avez rejoint l’équipe de développement. Tu sais aussi que le recruteur a été impressionné par la rapidité avec laquelle tu t’es installé
+Adobe Reader. Ce petit plus a fait toute la différence et vous a aidé à
+vaincre tous vos adversaires (aka les autres candidats) : tu as réussi !
+Quoi qu’il en soit, votre responsable vient de vous donner du travail à faire.
+Votre première tâche est de recréer un fichier perdu. Quelque chose a mal tourné et un fichier source a été supprimé par erreur.
+Malheureusement, vos collègues ne savent pas ce qu’est Git et utilisent des clés USB pour partager du code.
+À ce stade, il serait logique de quitter cet endroit tout de suite. Cependant, vous décidez de rester. Défi accepté !
+
+Vos collègues développeurs vous donnent un tas de fichiers. La compilation tests.cpp révèle que
+le fichier manquant est Account.cpp. Heureusement pour vous, le fichier d’en-tête Account.htp. a été enregistré.
+Il y a aussi un fichier journal. Peut-être pourriez-vous l’utiliser afin de comprendre comment le compte
+la classe a été mise en place.
+
+
+Vous commencez à recréer le fichier Account.cpp. En quelques minutes seulement, vous codez quelques
+des lignes de pur C++ génial. Après quelques compilations ratées, votre programme passe
+les tests. Sa sortie correspond parfaitement à celle enregistrée dans le fichier journal (sauf pour le
+les horodatages qui différeront évidemment puisque les tests enregistrés dans le fichier journal ont été exécutés
+avant d’être embauché).
+
+
+L’ordre dans lequel les destructeurs sont appelés peut différer selon
+votre compilateur/système d’exploitation. Donc vos destructeurs peuvent être appelés
+un ordre inverse.
+L’exercice 02 n’est pas obligatoire pour réussir ce module.

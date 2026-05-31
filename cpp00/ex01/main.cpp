@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   main.cpp                                           :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: mvignes <mvignes@student.42.fr>            +#+  +:+       +#+        */
+/*   By: vignesmattheu <vignesmattheu@student.42    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/05/24 16:05:08 by mvignes           #+#    #+#             */
-/*   Updated: 2026/05/26 18:01:04 by mvignes          ###   ########.fr       */
+/*   Updated: 2026/05/29 14:13:38 by vignesmatth      ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -30,7 +30,7 @@ int	main(void)
 			break ;
 	}
 	std:: cout << "PRINT ALL CONTACT :" << std::endl;
-	book.Print_All_Contact();
+	// book.Print_All_Contact();
 	// std:: string* tab = book._contacts[1].getAllContact();
 	// (void)tab;
 	return (0);
