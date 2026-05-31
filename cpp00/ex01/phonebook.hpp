@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   phonebook.hpp                                      :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: mvignes <mvignes@student.42.fr>            +#+  +:+       +#+        */
+/*   By: vignesmattheu <vignesmattheu@student.42    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/05/25 10:44:13 by mvignes           #+#    #+#             */
-/*   Updated: 2026/05/26 18:09:36 by mvignes          ###   ########.fr       */
+/*   Updated: 2026/05/28 14:35:24 by vignesmatth      ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -28,5 +28,5 @@ class PhoneBook
 		Contact	_contacts[8];
 		int		_index;
 		int		_count;
-		int		_oldcontact;
+//		int		_oldcontact;
 };

@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   phonebook.cpp                                      :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: mvignes <mvignes@student.42.fr>            +#+  +:+       +#+        */
+/*   By: vignesmattheu <vignesmattheu@student.42    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/05/25 10:46:10 by mvignes           #+#    #+#             */
-/*   Updated: 2026/05/26 18:10:28 by mvignes          ###   ########.fr       */
+/*   Updated: 2026/05/29 14:02:37 by vignesmatth      ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -17,7 +17,7 @@ PhoneBook::PhoneBook()
 	: _contacts()
 	, _index(0)
 	, _count(0)
-	, _oldcontact(0)
+//	, _oldcontact(0)
 {}
 
 PhoneBook::~PhoneBook()
@@ -98,7 +98,7 @@ void	PhoneBook::Search(void)
 		std:: cout << "selec correct value" << std::endl << "Selec the index: ";
 
 	int index = search[0] - '0';
-	if (index > _count || index < 0)
+	if (index >= _count || index < 0)
 	{
 		std::cout << "Invalide index" << std::endl;
 		return ;
