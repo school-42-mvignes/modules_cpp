@@ -23,6 +23,10 @@ SRCS		= main.cpp\
 
 OBJS		= $(SRCS:.cpp=.o)
 
+
+#%.o: %.cpp
+#	$(CXX) $(CXXFLAGS) -c $< -o $@
+
 all: $(NAME)
 
 $(NAME): $(OBJS)
@@ -30,12 +34,12 @@ $(NAME): $(OBJS)
 	@echo "$(NAME) is ready!"
 
 clean:
-	@$(RM) -r $(OBJS_DIR)
+	@$(RM) -r $(OBJS)
 	@$(RM) vgcore.*
 	@printf "$(RED)$(OBJS) supprimé$(RESET)\n"
 
 fclean: clean
-	@$(RM) $(NAME) .last_colors extract.awk
+	@$(RM) $(NAME)
 	@printf "$(RED)$(NAME) supprimé$(RESET)\n"
 
 re: fclean all
