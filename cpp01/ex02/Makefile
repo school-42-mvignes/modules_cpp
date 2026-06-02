@@ -1,4 +1,4 @@
-NAME		= megaphone
+NAME		= Brain
 CXX			= c++
 RM			= rm -f
 CXXFLAGS	= -Wall -Wextra -Werror -std=c++98 -I.
@@ -29,7 +29,7 @@ $(NAME): $(OBJS)
 	@echo "$(NAME) is ready!"
 
 clean:
-	@$(RM) -r $( OBJS)
+	@$(RM) -r $(OBJS)
 	@$(RM) vgcore.*
 	@printf "$(RED)$(OBJS) supprimé$(RESET)\n"
 

@@ -29,7 +29,7 @@ $(NAME): $(OBJS)
 	@echo "$(NAME) is ready!"
 
 clean:
-	@$(RM) -r $( OBJS)
+	@$(RM) -r $(OBJS)
 	@$(RM) vgcore.*
 	@printf "$(RED)$(OBJS) supprimé$(RESET)\n"
 

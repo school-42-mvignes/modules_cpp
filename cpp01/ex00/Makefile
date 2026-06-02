@@ -1,4 +1,4 @@
-NAME		= megaphone
+NAME		= BraiiiiiiinnnzzzZ
 CXX			= c++
 RM			= rm -f
 CXXFLAGS	= -Wall -Wextra -Werror -std=c++98 -I.
@@ -18,7 +18,9 @@ RESET		= \033[0m
 
 
 SRCS		= main.cpp\
-			
+			newZombie.cpp\
+			randomChump.cpp\
+			Zombie.cpp\
 
 OBJS		= $(SRCS:.cpp=.o)
 

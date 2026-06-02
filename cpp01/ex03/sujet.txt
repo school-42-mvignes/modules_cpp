@@ -1,0 +1,18 @@
+Implémenter une classe d'armes qui a:
+• Un type d'attribut privé, qui est une chaîne.
+• Une fonction de membre getType() qui renvoie une référence constante au type.
+• Une fonction de membre setType() qui définit le type en utilisant la nouvelle valeur passée sous forme de pa-
+Rameur.
+
+Maintenant, créez deux classes: HumanA et HumanB. Ils ont tous les deux une arme et
+Un nom. Ils ont également une fonction membre attack() qui s'affiche (sans l'angle
+parenthèses):
+<name> attaques avec leur <type d'arme>
+HumanA et HumanB sont presque identiques à l'exception de ces deux petits détails:
+• Alors que HumanA prend l’arme dans son constructeur, HumanB ne le fait pas.
+• HumanB peut ne pas toujours avoir une arme, alors que HumanA le sera toujours armée.
+
+
+Si votre implémentation est correcte, l'exécution du code suivant imprimera une attaque
+avec "club à pointes brutes" suivi d'une deuxième attaque avec "un autre type de club" pour
+les deux cas de test:
