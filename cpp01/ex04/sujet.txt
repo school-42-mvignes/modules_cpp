@@ -7,3 +7,5 @@ les fonctions membres de la classe std::string sont autorisées, sauf remplaceme
 Sagement !
 Bien sûr, gérer les entrées et les erreurs inattendues. Vous devez créer et tourner dans votre
 de propres tests pour s’assurer que votre programme fonctionne comme prévu
+
+

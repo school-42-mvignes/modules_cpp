@@ -6,7 +6,7 @@
 /*   By: mvignes <mvignes@student.42.fr>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/06/02 20:22:37 by mvignes           #+#    #+#             */
-/*   Updated: 2026/06/02 21:21:07 by mvignes          ###   ########.fr       */
+/*   Updated: 2026/06/02 21:48:37 by mvignes          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -15,11 +15,11 @@
 Weapon::Weapon(std::string name): _name(name) {}
 
 Weapon::~Weapon()
-{
-}
+{}
 
 void	Weapon::setType(std::string name)
 {
+	_name = name;
 }
 
 std::string	Weapon::getType()
