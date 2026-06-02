@@ -1,4 +1,4 @@
-NAME		= megaphone
+NAME		= Account
 CXX			= c++
 RM			= rm -f
 CXXFLAGS	= -Wall -Wextra -Werror -std=c++98 -I.
@@ -17,7 +17,7 @@ GRAS		= \033[1m
 RESET		= \033[0m
 
 
-SRCS		= main.cpp\
+SRCS		= tests.cpp\
 			Account.cpp\
 
 OBJS		= $(SRCS:.cpp=.o)
@@ -29,12 +29,12 @@ $(NAME): $(OBJS)
 	@echo "$(NAME) is ready!"
 
 clean:
-	@$(RM) -r $(OBJS_DIR)
+	@$(RM) -r $(OBJS)
 	@$(RM) vgcore.*
 	@printf "$(RED)$(OBJS) supprimé$(RESET)\n"
 
 fclean: clean
-	@$(RM) $(NAME) .last_colors extract.awk
+	@$(RM) $(NAME)
 	@printf "$(RED)$(NAME) supprimé$(RESET)\n"
 
 re: fclean all
