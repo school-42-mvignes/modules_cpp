@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   phonebook.cpp                                      :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: vignesmattheu <vignesmattheu@student.42    +#+  +:+       +#+        */
+/*   By: mvignes <mvignes@student.42.fr>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/05/25 10:46:10 by mvignes           #+#    #+#             */
-/*   Updated: 2026/05/29 14:02:37 by vignesmatth      ###   ########.fr       */
+/*   Updated: 2026/06/02 16:40:43 by mvignes          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -49,8 +49,9 @@ void	PhoneBook::Add_Contact(void)
 		std:: cout << "selec correct value" << std::endl << "Darkest secret: ";
 	_contacts[_index % 8].setContact(first, last, nick, phone, secret);
 	_count++;
-	if (_index < 8)
-		_index++;
+	_index++;
+	if (_count >= 8)
+		_count = 8;
 }
 
 void	PhoneBook::Print_All_Contact(void)

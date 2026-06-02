@@ -1,4 +1,4 @@
-NAME		= megaphone
+NAME		= ZombieHorde
 CXX			= c++
 RM			= rm -f
 CXXFLAGS	= -Wall -Wextra -Werror -std=c++98 -I.
@@ -18,7 +18,8 @@ RESET		= \033[0m
 
 
 SRCS		= main.cpp\
-			
+			Zombie.cpp\
+			zombieHorde.cpp\
 
 OBJS		= $(SRCS:.cpp=.o)
 
@@ -29,7 +30,7 @@ $(NAME): $(OBJS)
 	@echo "$(NAME) is ready!"
 
 clean:
-	@$(RM) -r $( OBJS)
+	@$(RM) -r $(OBJS)
 	@$(RM) vgcore.*
 	@printf "$(RED)$(OBJS) supprimé$(RESET)\n"
 

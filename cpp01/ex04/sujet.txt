@@ -1,0 +1,9 @@
+Créer un programme qui prend trois paramètres dans l'ordre suivant: un nom de fichier et
+deux cordes, s1 et s2.
+Il doit ouvrir le fichier <nom de fichier> et copier son contenu dans un nouveau fichier
+<nom du fichier>.replace, en remplaçant chaque occurrence de s1 par s2.
+L'utilisation de fonctions de manipulation de fichiers C est interdite et sera considérée comme une triche. Tous
+les fonctions membres de la classe std::string sont autorisées, sauf remplacement. Utilisez-les
+Sagement !
+Bien sûr, gérer les entrées et les erreurs inattendues. Vous devez créer et tourner dans votre
+de propres tests pour s’assurer que votre programme fonctionne comme prévu

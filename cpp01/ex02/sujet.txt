@@ -1,0 +1,15 @@
+Écrire un programme qui contient:
+• Une variable de chaîne initialisée à "HI THIS IS BRAIN".
+• stringPTR: un pointeur vers la chaîne.
+• stringREF: une référence à la chaîne.
+Votre programme doit imprimer:
+• L'adresse mémoire de la variable de chaîne.
+• L'adresse mémoire tenue par stringPTR.
+• L'adresse de mémoire maintenue par stringREF.
+Et puis:
+• La valeur de la variable de chaîne.
+• La valeur pointée par stringPTR.
+• La valeur indiquée par stringREF.
+C’est tout – pas de trucs. Le but de cet exercice est de démystifier les références, qui peuvent
+Ça semble complètement nouveau. Bien qu'il existe de petites différences, c'en est simplement une autre
+syntaxe pour quelque chose que vous faites déjà: la manipulation d'adresse.

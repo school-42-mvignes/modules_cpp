@@ -6,7 +6,7 @@
 /*   By: mvignes <mvignes@student.42.fr>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/05/23 18:11:18 by mvignes           #+#    #+#             */
-/*   Updated: 2026/06/02 15:22:44 by mvignes          ###   ########.fr       */
+/*   Updated: 2026/06/02 16:55:49 by mvignes          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -100,6 +100,7 @@ void	Account::displayStatus( void ) const
 
 
 
+///////////////////////////// make
 
 void	Account::makeDeposit( int deposit )
 {
@@ -141,12 +142,10 @@ bool	Account::makeWithdrawal( int withdrawal )
 void	Account::_displayTimestamp( void )
 {
 	time_t 			t = time(0);
-	// std::tm			*local_t = localtime(&t);
 
 	char			test[20];
 	std::strftime(test, sizeof(test), "[%Y%m%d_%H%M%S] ", std::localtime(&t));
 	std::cout << test;
-	// std::cout << std::put_time(std::localtime(&t), "[%Y%m%d_%h%m%s] ");
 }
 
 // fonction du fou pour rien
