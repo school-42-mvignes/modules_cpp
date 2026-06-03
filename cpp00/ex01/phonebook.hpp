@@ -3,12 +3,15 @@
 /*                                                        :::      ::::::::   */
 /*   phonebook.hpp                                      :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: vignesmattheu <vignesmattheu@student.42    +#+  +:+       +#+        */
+/*   By: mvignes <mvignes@student.42.fr>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/05/25 10:44:13 by mvignes           #+#    #+#             */
-/*   Updated: 2026/05/28 14:35:24 by vignesmatth      ###   ########.fr       */
+/*   Updated: 2026/06/03 14:32:14 by mvignes          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
+
+#ifndef PHONEBOOK_HPP
+# define PHONEBOOK_HPP
 
 #pragma once
 #include "contact.hpp"
@@ -30,3 +33,5 @@ class PhoneBook
 		int		_count;
 //		int		_oldcontact;
 };
+
+#endif

@@ -6,9 +6,12 @@
 /*   By: mvignes <mvignes@student.42.fr>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/06/02 20:22:53 by mvignes           #+#    #+#             */
-/*   Updated: 2026/06/02 21:19:44 by mvignes          ###   ########.fr       */
+/*   Updated: 2026/06/03 14:34:53 by mvignes          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
+
+#ifndef WEAPON_HPP
+# define WEAPON_HPP
 
 #pragma once
 #include <iostream>
@@ -26,3 +29,5 @@ public:
 	void		setType(std::string name);
 	std::string	getType();
 };
+
+#endif

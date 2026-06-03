@@ -6,9 +6,12 @@
 /*   By: mvignes <mvignes@student.42.fr>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/06/02 15:31:08 by mvignes           #+#    #+#             */
-/*   Updated: 2026/06/02 19:01:07 by mvignes          ###   ########.fr       */
+/*   Updated: 2026/06/03 14:32:45 by mvignes          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
+
+#ifndef ZOMBIE_HPP
+# define ZOMBIE_HPP
 
 #pragma once
 #include <string>
@@ -29,3 +32,5 @@ public:
 
 void		randomChump( std::string name );
 Zombie*		newZombie( std::string name );
+
+#endif
