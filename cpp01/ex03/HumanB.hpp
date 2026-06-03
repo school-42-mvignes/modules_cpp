@@ -6,9 +6,12 @@
 /*   By: mvignes <mvignes@student.42.fr>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/06/02 20:22:20 by mvignes           #+#    #+#             */
-/*   Updated: 2026/06/02 22:05:57 by mvignes          ###   ########.fr       */
+/*   Updated: 2026/06/03 14:34:20 by mvignes          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
+
+#ifndef HUMANB_HPP
+# define HUMANB_HPP
 
 #pragma once
 #include "HumanA.hpp"
@@ -29,3 +32,5 @@ public:
 	void	setWeapon(Weapon& w);
 	void	attack();
 };
+
+#endif
