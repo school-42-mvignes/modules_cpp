@@ -1,0 +1,22 @@
+formater le type de drapeaux
+
+On définit également les constantes suivantes:
+Constante 	Explication
+déc 	utiliser la base décimale pour les E/S entières: voir std::dec
+oct 	utiliser la base octale pour les E/S entières: voir std::oct
+hex 	utiliser la base hexadécimale pour l'entrée entière d'E/S: voir std::hex
+champ de base 	dec | oct | hex. Utile pour les opérations de masquage
+à gauche 	réglage de gauche (ajoute des caractères de remplissage à droite): voir std::left
+droite 	réglage de droite (ajoute des caractères de remplissage à gauche): voir std::right
+interne 	réglage interne (ajoute des caractères de remplissage au point désigné interne): voir std::internal
+ajuster champ 	left | right | internal. Utile pour les opérations de masquage
+scientifique 	générer des types à virgule flottante en utilisant la notation scientifique, ou la notation hexagonale si combinée avec fixed: voir std::scientifique
+fixe 	générer des types à virgule flottante en utilisant la notation fixe, ou la notation hexagonale si combinée avec scientific: voir std::fixed
+floatfield 	scientific | fixed. Utile pour les opérations de masquage
+boolalpha 	Insérer et extraire boolType au format alphanumérique: voir std::boolalpha
+showbase 	générer un préfixe indiquant la base numérique pour la production entière, exiger l'indicateur de devise en E/S monétaire: voir std::showbase
+point de spectacle 	générer un caractère de point décimal inconditionnellement pour la sortie de nombre à virgule flottante: voir std::showpoint
+showpos 	générer un +caractère pour sortie numérique non négative: voir std::showpos
+Les skips 	sauter l'espace blanc avant certaines opérations d'entrée: voir std::skipws
+unitbuf 	affleurer la sortie après chaque opération de sortie: voir std::unitbuf le
+majuscules 	remplacer certaines lettres minuscules par leurs équivalents majuscules dans certaines opérations de sortie: voir std::uppercase
