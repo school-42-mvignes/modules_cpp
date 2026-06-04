@@ -1,0 +1,17 @@
+Vous connaissez Harl ? Nous le faisons tous, n’est-ce pas ? Dans le cas où vous ne le faites pas, trouvez ci-dessous le genre de
+Commentaires que Harl fait. Elles sont classées par niveaux:
+• Niveau "DEBUG": Les messages de débogage contiennent des informations contextuelles. Ils sont principalement
+utilisé pour le diagnostic de problème.
+Exemple: "J'adore avoir du bacon supplémentaire pour mon 7XL-double-fromage-triple-pickle-special-
+Le burger au ketchup. Je le fais vraiment ! »
+• Niveau "INFO": Ces messages contiennent des informations détaillées. Ils sont utiles pour
+Traçage de l'exécution du programme dans un environnement de production.
+Exemple: "Je ne peux pas croire que l'ajout de bacon supplémentaire coûte plus d'argent. Vous n’avez pas mis
+Assez de bacon dans mon burger ! Si tu le faisais, je ne demanderais pas plus ! »
+• Niveau "AVERTISSEMENT": Les messages d'avertissement indiquent un problème potentiel dans le système.
+Cependant, il peut être traité ou ignoré.
+Exemple: "Je pense que je mérite d'avoir du bacon supplémentaire gratuitement. Je viens pour
+années, alors que vous avez commencé à travailler ici le mois dernier. »
+• Niveau "erreur": Ces messages indiquent qu'une erreur irrécupérable s'est produite.
+Il s'agit généralement d'une question critique qui nécessite une intervention manuelle.
+Exemple: "C'est inacceptable! Je veux parler au manager maintenant. »

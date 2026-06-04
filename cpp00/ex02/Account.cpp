@@ -6,7 +6,7 @@
 /*   By: mvignes <mvignes@student.42.fr>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/05/23 18:11:18 by mvignes           #+#    #+#             */
-/*   Updated: 2026/06/02 16:55:49 by mvignes          ###   ########.fr       */
+/*   Updated: 2026/06/04 17:53:25 by mvignes          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -143,9 +143,9 @@ void	Account::_displayTimestamp( void )
 {
 	time_t 			t = time(0);
 
-	char			test[20];
-	std::strftime(test, sizeof(test), "[%Y%m%d_%H%M%S] ", std::localtime(&t));
-	std::cout << test;
+	char	timedef[20];
+	std::strftime(timedef, sizeof(timedef), "[%Y%m%d_%H%M%S] ", std::localtime(&t));
+	std::cout << timedef;
 }
 
 // fonction du fou pour rien
