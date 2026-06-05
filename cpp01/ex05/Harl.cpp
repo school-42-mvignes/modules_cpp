@@ -6,7 +6,7 @@
 /*   By: mvignes <mvignes@student.42.fr>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/06/04 20:14:21 by mvignes           #+#    #+#             */
-/*   Updated: 2026/06/04 21:06:17 by mvignes          ###   ########.fr       */
+/*   Updated: 2026/06/05 13:14:03 by mvignes          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -91,5 +91,17 @@ void	Harl::error( void )
 
 void	Harl::complain( std::string level )
 {
-	
+	std::string levels[4] = {"DEBUG", "INFO", "WARNING", "ERROR"};
+	// string[4] = {DEBUG, INFO, WARNING, ERROR}
+	void	(Harl::*fonction[]) (void) = {&Harl::debug, &Harl::info, &Harl::warning, &Harl::error};
+	// *fonction[] = *debug, *info, *warning, *error
+	for (int i = 0; i < 4; i++)
+	{
+		if (levels[i] == level)
+		{
+			(this->*fonction[i])();
+			return;
+		}
+	}
+	std::cout << "error name level\n";
 }
