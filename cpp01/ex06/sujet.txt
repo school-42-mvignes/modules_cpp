@@ -1,0 +1,20 @@
+Parfois, vous ne voulez pas faire attention à tout ce que dit Harl. Mettre en œuvre un
+Système pour filtrer ce que Harl dit en fonction des niveaux de journal que vous souhaitez écouter.
+Créez un programme qui prend comme paramètre l'un des quatre niveaux. Il affichera tout
+messages de ce niveau et au-dessus. Par exemple:
+
+$> ./harlFilter "WARNING"
+[ WARNING ]
+I think I deserve to have some extra bacon for free.
+I've been coming for years, whereas you started working here just last month.
+[ ERROR ]
+This is unacceptable! I want to speak to the manager now.
+$> ./harlFilter "I am not sure how tired I am today..."
+[ Probably complaining about insignificant problems ]
+
+
+Bien qu'il existe plusieurs façons de traiter avec Harl, l'une des plus efficaces est de
+ÉTEIGNEZ-le.
+Donnez le nom harlFilter à votre exécutable.
+Vous devez utiliser, et peut-être découvrir, la déclaration de changement dans cet exercice.
+

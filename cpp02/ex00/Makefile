@@ -18,7 +18,7 @@ RESET		= \033[0m
 
 
 SRCS		= main.cpp\
-			
+			Fixed.cpp\
 
 OBJS		= $(SRCS:.cpp=.o)
 
