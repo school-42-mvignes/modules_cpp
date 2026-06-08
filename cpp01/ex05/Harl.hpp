@@ -6,9 +6,12 @@
 /*   By: mvignes <mvignes@student.42.fr>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/06/04 20:10:24 by mvignes           #+#    #+#             */
-/*   Updated: 2026/06/04 21:06:10 by mvignes          ###   ########.fr       */
+/*   Updated: 2026/06/05 17:13:45 by mvignes          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
+
+#ifndef HARL_HPP
+#define HARL_HPP
 
 #pragma once
 #include <iostream>
@@ -42,3 +45,5 @@ public:
 	void		error( void );
 	void		complain( std::string level );
 };
+
+#endif
