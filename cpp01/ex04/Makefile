@@ -1,4 +1,4 @@
-NAME		= megaphone
+NAME		= Sed
 CXX			= c++
 RM			= rm -f
 CXXFLAGS	= -std=c++11 -I. #-Wall -Wextra -Werror
@@ -31,6 +31,7 @@ $(NAME): $(OBJS)
 clean:
 	@$(RM) -r $(OBJS)
 	@$(RM) vgcore.*
+	@$(RM) *.replace
 	@printf "$(RED)$(OBJS) supprimé$(RESET)\n"
 
 fclean: clean

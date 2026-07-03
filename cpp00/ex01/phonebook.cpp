@@ -6,7 +6,7 @@
 /*   By: mvignes <mvignes@student.42.fr>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/05/25 10:46:10 by mvignes           #+#    #+#             */
-/*   Updated: 2026/06/02 16:40:43 by mvignes          ###   ########.fr       */
+/*   Updated: 2026/07/03 10:05:22 by mvignes          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -98,6 +98,11 @@ void	PhoneBook::Search(void)
 	while ((!getline(std::cin, search) || search.empty()) && !std::cin.eof())
 		std:: cout << "selec correct value" << std::endl << "Selec the index: ";
 
+	if (search.length() > 1)
+	{
+		std::cout << "Invalide index" << std::endl;
+		return ;
+	}
 	int index = search[0] - '0';
 	if (index >= _count || index < 0)
 	{

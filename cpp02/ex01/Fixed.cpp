@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   Fixed.cpp                                          :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: vignesmattheu <vignesmattheu@student.42    +#+  +:+       +#+        */
+/*   By: mvignes <mvignes@student.42.fr>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/06/05 13:54:59 by mvignes           #+#    #+#             */
-/*   Updated: 2026/06/06 15:19:58 by vignesmatth      ###   ########.fr       */
+/*   Updated: 2026/07/02 11:55:57 by mvignes          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -59,7 +59,7 @@ void	Fixed::setRawBits(int const value)
 
 int Fixed::toInt(void) const
 {
-	// return value float
+	// return value int
 }
 
 float	Fixed::toFloat(void) const

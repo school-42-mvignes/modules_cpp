@@ -6,7 +6,7 @@
 /*   By: mvignes <mvignes@student.42.fr>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/05/23 18:11:18 by mvignes           #+#    #+#             */
-/*   Updated: 2026/06/04 17:53:25 by mvignes          ###   ########.fr       */
+/*   Updated: 2026/07/03 10:06:53 by mvignes          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -136,14 +136,11 @@ bool	Account::makeWithdrawal( int withdrawal )
 	}
 }
 
-
-
-
 void	Account::_displayTimestamp( void )
 {
 	time_t 			t = time(0);
+	char			timedef[20];
 
-	char	timedef[20];
 	std::strftime(timedef, sizeof(timedef), "[%Y%m%d_%H%M%S] ", std::localtime(&t));
 	std::cout << timedef;
 }
