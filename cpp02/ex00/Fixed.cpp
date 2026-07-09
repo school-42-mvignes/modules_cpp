@@ -6,7 +6,7 @@
 /*   By: mvignes <mvignes@student.42.fr>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/06/05 13:54:59 by mvignes           #+#    #+#             */
-/*   Updated: 2026/07/02 11:55:11 by mvignes          ###   ########.fr       */
+/*   Updated: 2026/07/07 14:46:21 by mvignes          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -25,7 +25,7 @@ Fixed::Fixed(const Fixed& copy)
 
 Fixed	&Fixed::operator=(const Fixed &copy)
 {
-	std::cout << "Copy assignement operator called" << std::endl;
+	std::cout << "Copy assignment operator called" << std::endl;
 	if (this != &copy)
 		_value = copy.getRawBits();
 	return (*this);
