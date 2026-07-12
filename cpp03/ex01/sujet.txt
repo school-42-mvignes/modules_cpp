@@ -1,0 +1,15 @@
+Parce que vous ne pouvez jamais avoir assez de ClapTraps, vous allez maintenant créer un robot dérivé.
+Il sera nommé ScavTrap et héritera des constructeurs et desstructeurs de ClapTrap. Cependant, ses constructeurs, destructeur et attack() vont imprimer différents messages.
+Après tout, ClapTraps est conscient de leur individualité.
+Notez que le bon enchaînement de construction/destruction doit être montré dans vos tests.
+Lorsqu'un ScavTrap est créé, le programme commence par construire un ClapTrap. la Destruction se produit dans l'ordre inverse. Pourquoi ?
+ScavTrap utilisera les attributs de ClapTrap (mettre à jour ClapTrap en conséquence) et doit les initialiser pour:
+• Nom, qui est passé comme paramètre au constructeur
+• Points de frappe (100), représentant la santé du ClapTrap
+• Points d'énergie (50)
+• Dégâts d'attaque (20)
+ScavTrap aura également sa propre capacité spéciale:
+void guardGate();
+Cette fonction membre affichera un message indiquant que ScavTrap est maintenant dans Gate
+Mode de gardien.
+N’oubliez pas d’ajouter d’autres tests à votre programme.
