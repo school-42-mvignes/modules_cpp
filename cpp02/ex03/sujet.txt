@@ -4,9 +4,10 @@ un point 2D:
 ◦ Un attribut const fixe x.																	fait
 ◦ Un attribut const fixe y.																	fait
 ◦ Tout autre chose utile.
+
 • Membres du public:
 ◦ Un constructeur par défaut qui initialise x et y à 0.										fait
-◦ Un constructeur qui prend deux nombres à virgule flottante constants comme paramètres.
+◦ Un constructeur qui prend deux nombres à virgule flottante constants comme paramètres.	fait
 Il initialise x et y avec ces paramètres.
 ◦ Un constructeur de copie.																	fait
 ◦ Une surcharge de l'opérateur d'affectation de copie.										fait

@@ -6,7 +6,7 @@
 /*   By: mvignes <mvignes@student.42.fr>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/07/09 13:23:09 by mvignes           #+#    #+#             */
-/*   Updated: 2026/07/09 15:59:28 by mvignes          ###   ########.fr       */
+/*   Updated: 2026/07/12 14:44:04 by mvignes          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -35,7 +35,16 @@ int	main(void)
 	Point	point1(0, 0);
 	Point	point2(10, 0);
 	Point	point3(0, 10);
-	bsp(point1, point2, point3, a);
-	bsp(point1, point2, point3, b);
-	bsp(point1, point2, point3, c);
+	if (bsp(point1, point2, point3, a))
+		std::cout << "c'est dans le triangle\n";
+	else
+		std::cout << "c'est pas dans le triangle\n";
+	if (bsp(point1, point2, point3, b))
+		std::cout << "c'est dans le triangle\n";
+	else
+		std::cout << "c'est pas dans le triangle\n";
+	if (bsp(point1, point2, point3, c))
+		std::cout << "c'est dans le triangle\n";
+	else
+		std::cout << "c'est pas dans le triangle\n";
 }

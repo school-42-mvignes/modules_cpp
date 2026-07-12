@@ -6,7 +6,7 @@
 /*   By: mvignes <mvignes@student.42.fr>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/06/05 13:54:59 by mvignes           #+#    #+#             */
-/*   Updated: 2026/07/09 15:52:59 by mvignes          ###   ########.fr       */
+/*   Updated: 2026/07/12 13:16:17 by mvignes          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -195,7 +195,6 @@ std::ostream&	operator<<(std::ostream& o, const Fixed& fixe)
 
 int	Fixed::getRawBits(void) const
 {
-	std::cout << "getRawBits member function called" << std::endl;
 	return (this->_value);
 }
 
