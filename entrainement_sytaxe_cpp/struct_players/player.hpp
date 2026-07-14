@@ -3,14 +3,13 @@
 /*                                                        :::      ::::::::   */
 /*   player.hpp                                         :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: mvignes <mvignes@student.42.fr>            +#+  +:+       +#+        */
+/*   By: vignesmattheu <vignesmattheu@student.42    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/05/24 13:38:38 by mvignes           #+#    #+#             */
-/*   Updated: 2026/05/24 13:43:56 by mvignes          ###   ########.fr       */
+/*   Updated: 2026/07/14 09:30:41 by vignesmatth      ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
-#pragma once
 
 #include <string>
 

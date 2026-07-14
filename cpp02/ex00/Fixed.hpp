@@ -6,14 +6,13 @@
 /*   By: vignesmattheu <vignesmattheu@student.42    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/06/05 13:55:10 by mvignes           #+#    #+#             */
-/*   Updated: 2026/06/06 15:21:38 by vignesmatth      ###   ########.fr       */
+/*   Updated: 2026/07/14 09:30:41 by vignesmatth      ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #ifndef FIXED_HPP
 #define FIXED_HPP
 
-#pragma once
 #include <string>
 #include <iostream>
 

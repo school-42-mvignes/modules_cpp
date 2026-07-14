@@ -3,17 +3,16 @@
 /*                                                        :::      ::::::::   */
 /*   HumanA.hpp                                         :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: mvignes <mvignes@student.42.fr>            +#+  +:+       +#+        */
+/*   By: vignesmattheu <vignesmattheu@student.42    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/06/02 20:22:10 by mvignes           #+#    #+#             */
-/*   Updated: 2026/06/03 14:34:01 by mvignes          ###   ########.fr       */
+/*   Updated: 2026/07/14 09:30:41 by vignesmatth      ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #ifndef HUMANA_HPP
 # define HUMANA_HPP
 
-#pragma once
 #include "Weapon.hpp"
 #include "HumanB.hpp"
 #include <iostream>

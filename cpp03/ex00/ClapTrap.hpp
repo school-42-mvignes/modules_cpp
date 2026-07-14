@@ -3,17 +3,16 @@
 /*                                                        :::      ::::::::   */
 /*   ClapTrap.hpp                                       :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: mvignes <mvignes@student.42.fr>            +#+  +:+       +#+        */
+/*   By: vignesmattheu <vignesmattheu@student.42    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/07/12 14:45:54 by mvignes           #+#    #+#             */
-/*   Updated: 2026/07/12 17:56:03 by mvignes          ###   ########.fr       */
+/*   Updated: 2026/07/14 09:46:37 by vignesmatth      ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #ifndef CLAPTRAP_HPP
 # define CLAPTRAP_HPP
 
-#pragma once
 #include <iostream>
 #include <string>
 
@@ -27,16 +26,16 @@ private:
 
 public:
 	ClapTrap();
-	ClapTrap(std::string name);
+	ClapTrap(std::string const name);
 	ClapTrap(const ClapTrap& copy);
 	ClapTrap&	operator=(const ClapTrap& copy);
 	~ClapTrap();
 
 
-	std::string	getName();
-	int			getHitPoints();
-	int			getEnergyPoints();
-	int			getAttackDamage();
+	std::string	getName() const;
+	int			getHitPoints() const;
+	int			getEnergyPoints() const;
+	int			getAttackDamage() const;
 	void		setName(std::string name);
 	void		setHitPoints(int data);
 	void		setEnergyPoints(int data);
