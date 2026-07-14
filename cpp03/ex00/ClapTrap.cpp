@@ -6,7 +6,7 @@
 /*   By: vignesmattheu <vignesmattheu@student.42    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/07/12 14:45:51 by mvignes           #+#    #+#             */
-/*   Updated: 2026/07/14 09:42:51 by vignesmatth      ###   ########.fr       */
+/*   Updated: 2026/07/14 12:17:25 by vignesmatth      ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -93,18 +93,18 @@ void	ClapTrap::attack(const std::string& target)
 	if (this->getEnergyPoints() <= 0 || this->getHitPoints() <= 0)
 		return ;
 	this->setEnergyPoints(this->getEnergyPoints() - 1);
-	std::cout << "Claptrap " << _Name << " attacks " << target << ", causing " << this->getAttackDamage() << " points of damage!\n";
+	std::cout << "Claptrap " << this->getName() << " attacks " << target << ", causing " << this->getAttackDamage() << " points of damage!\n";
 }
 
 void	ClapTrap::takeDamage(unsigned int amount)
 {
 	if (this->getHitPoints() <= 0)
 		return ;
-	std::cout << "Claptrap " << _Name << " take " << amount << " points of damage!\n";
+	std::cout << "Claptrap " << this->getName() << " take " << amount << " points of damage!\n";
 	if (amount >= (unsigned int)this->getHitPoints())
 	{
 		this->setHitPoints(0);
-		std::cout << "Claptrap " << _Name << " is dead\n";
+		std::cout << "Claptrap " << this->getName() << " is dead\n";
 	}
 	else
 		this->setHitPoints(this->getHitPoints() - (int)amount);
@@ -115,6 +115,6 @@ void	ClapTrap::beRepaired(unsigned int amount)
 	if (this->getEnergyPoints() <= 0)
 		return ;
 	this->setEnergyPoints(this->getEnergyPoints() - 1);
-	std::cout << "Claptrap " << _Name << " repaired " << amount << " hit points!\n";
+	std::cout << "Claptrap " << this->getName() << " repaired " << amount << " hit points!\n";
 	this->setHitPoints(this->getHitPoints() + amount);
 }
