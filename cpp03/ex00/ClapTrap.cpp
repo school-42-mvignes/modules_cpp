@@ -3,22 +3,30 @@
 /*                                                        :::      ::::::::   */
 /*   ClapTrap.cpp                                       :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: mvignes <mvignes@student.42.fr>            +#+  +:+       +#+        */
+/*   By: vignesmattheu <vignesmattheu@student.42    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/07/12 14:45:51 by mvignes           #+#    #+#             */
-/*   Updated: 2026/07/12 17:59:58 by mvignes          ###   ########.fr       */
+/*   Updated: 2026/07/14 09:42:51 by vignesmatth      ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 # include "ClapTrap.hpp"
 
 /*----------CONSTRUCTEUR----------*/
-ClapTrap::ClapTrap(std::string name) : _Name(name), _Hit_points(10), _Energy_points(10), _Attack_damage(0)
-{}
+ClapTrap::ClapTrap(std::string const name) : _Name(name), _Hit_points(10), _Energy_points(10), _Attack_damage(0)
+{
+	std::cout << this->getName() << ": create\n";
+}
 
-ClapTrap::ClapTrap() : _Name("bob"), _Hit_points(10), _Energy_points(10), _Attack_damage(0) {}
+ClapTrap::ClapTrap() : _Name("bob"), _Hit_points(10), _Energy_points(10), _Attack_damage(0)
+{
+	std::cout << this->getName() << ": create\n";
+}
 
-ClapTrap::~ClapTrap() {}
+ClapTrap::~ClapTrap()
+{
+	std::cout << this->getName() << ": delete\n";
+}
 
 ClapTrap::ClapTrap(const ClapTrap& copy)
 {
@@ -38,22 +46,22 @@ ClapTrap	&ClapTrap::operator=(const ClapTrap &copy)
 }
 
 /*----------UTILS----------*/
-std::string	ClapTrap::getName()
+std::string	ClapTrap::getName() const
 {
 	return (this->_Name);
 }
 
-int	ClapTrap::getHitPoints()
+int	ClapTrap::getHitPoints() const
 {
 	return (this->_Hit_points);
 }
 
-int	ClapTrap::getEnergyPoints()
+int	ClapTrap::getEnergyPoints() const
 {
 	return (this->_Energy_points);
 }
 
-int	ClapTrap::getAttackDamage()
+int	ClapTrap::getAttackDamage() const
 {
 	return (this->_Attack_damage);
 }
@@ -82,17 +90,31 @@ void		ClapTrap::setAttackDamage(int data)
 /*----------GAMEPLAY----------*/
 void	ClapTrap::attack(const std::string& target)
 {
+	if (this->getEnergyPoints() <= 0 || this->getHitPoints() <= 0)
+		return ;
+	this->setEnergyPoints(this->getEnergyPoints() - 1);
 	std::cout << "Claptrap " << _Name << " attacks " << target << ", causing " << this->getAttackDamage() << " points of damage!\n";
 }
 
 void	ClapTrap::takeDamage(unsigned int amount)
 {
+	if (this->getHitPoints() <= 0)
+		return ;
 	std::cout << "Claptrap " << _Name << " take " << amount << " points of damage!\n";
-	this->setEnergyPoints(this->getEnergyPoints() - amount);
+	if (amount >= (unsigned int)this->getHitPoints())
+	{
+		this->setHitPoints(0);
+		std::cout << "Claptrap " << _Name << " is dead\n";
+	}
+	else
+		this->setHitPoints(this->getHitPoints() - (int)amount);
 }
 
 void	ClapTrap::beRepaired(unsigned int amount)
 {
-	std::cout << "Claptrap " << _Name << " repaired " << amount << " points of energy!\n";
-	this->setEnergyPoints(this->getEnergyPoints() + amount);
+	if (this->getEnergyPoints() <= 0)
+		return ;
+	this->setEnergyPoints(this->getEnergyPoints() - 1);
+	std::cout << "Claptrap " << _Name << " repaired " << amount << " hit points!\n";
+	this->setHitPoints(this->getHitPoints() + amount);
 }

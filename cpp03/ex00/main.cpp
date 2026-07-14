@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   main.cpp                                           :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: mvignes <mvignes@student.42.fr>            +#+  +:+       +#+        */
+/*   By: vignesmattheu <vignesmattheu@student.42    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/07/12 14:45:56 by mvignes           #+#    #+#             */
-/*   Updated: 2026/07/12 16:51:30 by mvignes          ###   ########.fr       */
+/*   Updated: 2026/07/13 10:05:31 by vignesmatth      ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -26,5 +26,9 @@ int	main(void)
 	std::cout << "The EnergyPoints of ClapTrap is : " << random.getEnergyPoints() << "\n";
 	std::cout << "The AttackDamage of ClapTrap is : " << random.getAttackDamage() << "\n";
 
+	random.takeDamage(50);
+	std::cout << "The HitPoints of ClapTrap is : " << random.getHitPoints() << "\n";
+	random.takeDamage(4);
+	std::cout << "The HitPoints of ClapTrap is : " << random.getHitPoints() << "\n";
 	return (0);
 }

@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   ScavTrap.cpp                                       :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: mvignes <mvignes@student.42.fr>            +#+  +:+       +#+        */
+/*   By: vignesmattheu <vignesmattheu@student.42    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/07/12 15:24:38 by mvignes           #+#    #+#             */
-/*   Updated: 2026/07/12 18:26:14 by mvignes          ###   ########.fr       */
+/*   Updated: 2026/07/13 10:00:15 by vignesmatth      ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -80,22 +80,6 @@ void		ScavTrap::setAttackDamage(int data)
 
 
 /*----------GAMEPLAY----------*/
-void	ScavTrap::attack(const std::string& target)
-{
-	std::cout << "ScavTrap " << _Name << " attacks " << target << ", causing " << this->getAttackDamage() << " points of damage!\n";
-}
-
-void	ScavTrap::takeDamage(unsigned int amount)
-{
-	std::cout << "ScavTrap " << _Name << " take " << amount << " points of damage!\n";
-	this->setHitPoints(this->getHitPoints() - amount);
-}
-
-void	ScavTrap::beRepaired(unsigned int amount)
-{
-	std::cout << "ScavTrap " << _Name << " repaired " << amount << " points of energy!\n";
-	this->setHitPoints(this->getHitPoints() + amount);
-}
 
 void	ScavTrap::guardGate()
 {
