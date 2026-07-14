@@ -6,7 +6,7 @@
 /*   By: vignesmattheu <vignesmattheu@student.42    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/07/12 15:24:41 by mvignes           #+#    #+#             */
-/*   Updated: 2026/07/13 10:00:20 by vignesmatth      ###   ########.fr       */
+/*   Updated: 2026/07/14 12:19:12 by vignesmatth      ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -14,27 +14,13 @@
 
 class ScavTrap : public ClapTrap
 {
-private:
-	std::string	_Name;
-	int			_Hit_points;
-	int			_Energy_points;
-	int			_Attack_damage;
-
 public:
 	ScavTrap();
-	ScavTrap(std::string name);
+	ScavTrap(std::string const name);
 	ScavTrap(const ScavTrap& copy);
 	ScavTrap&	operator=(const ScavTrap& copy);
 	~ScavTrap();
 
-	std::string	getName();
-	int			getHitPoints();
-	int			getEnergyPoints();
-	int			getAttackDamage();
-	void		setName(std::string name);
-	void		setHitPoints(int data);
-	void		setEnergyPoints(int data);
-	void		setAttackDamage(int data);
-
+	void		attack(const std::string& target);
 	void		guardGate();
 };

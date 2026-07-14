@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   main.cpp                                           :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: mvignes <mvignes@student.42.fr>            +#+  +:+       +#+        */
+/*   By: vignesmattheu <vignesmattheu@student.42    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/07/12 14:45:56 by mvignes           #+#    #+#             */
-/*   Updated: 2026/07/12 18:27:16 by mvignes          ###   ########.fr       */
+/*   Updated: 2026/07/14 12:35:38 by vignesmatth      ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -37,6 +37,7 @@ int	main(void)
 	std::cout << "The HitPoints of ScavTrap is : " << Scav.getHitPoints() << "\n";
 	Scav.beRepaired(2);
 	Scav.takeDamage(20);
+	Scav.attack("Michel");
 	std::cout << "The Name of ScavTrap is : " << Scav.getName() << "\n";
 	std::cout << "The HitPoints of ScavTrap is : " << Scav.getHitPoints() << "\n";
 	std::cout << "The EnergyPoints of ScavTrap is : " << Scav.getEnergyPoints() << "\n";
