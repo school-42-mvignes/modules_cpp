@@ -6,7 +6,7 @@
 /*   By: vignesmattheu <vignesmattheu@student.42    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/07/12 15:24:38 by mvignes           #+#    #+#             */
-/*   Updated: 2026/07/14 12:39:13 by vignesmatth      ###   ########.fr       */
+/*   Updated: 2026/07/15 08:05:41 by vignesmatth      ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -33,7 +33,10 @@ ScavTrap::~ScavTrap()
 	std::cout << "ScavTrap " << this->getName() << ": delete\n";
 }
 
-ScavTrap::ScavTrap(const ScavTrap& copy) : ClapTrap(copy) {}
+ScavTrap::ScavTrap(const ScavTrap& copy) : ClapTrap(copy)
+{
+	std::cout << "ScavTrap " << this->getName() << ": create\n";
+}
 
 ScavTrap	&ScavTrap::operator=(const ScavTrap &copy)
 {

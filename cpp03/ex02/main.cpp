@@ -6,11 +6,11 @@
 /*   By: vignesmattheu <vignesmattheu@student.42    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/07/12 14:45:56 by mvignes           #+#    #+#             */
-/*   Updated: 2026/07/14 12:39:03 by vignesmatth      ###   ########.fr       */
+/*   Updated: 2026/07/15 08:08:40 by vignesmatth      ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
-#include "ScavTrap.hpp"
+#include "FragTrap.hpp"
 
 int	main(void)
 {
@@ -27,21 +27,21 @@ int	main(void)
 	std::cout << "The AttackDamage of ClapTrap is : " << random.getAttackDamage() << "\n\n\n";
 
 
-	ScavTrap	Scav("Oui-Oui");
-	Scav.guardGate();
-	std::cout << "The Name of ScavTrap is : " << Scav.getName() << "\n";
-	std::cout << "The HitPoints of ScavTrap is : " << Scav.getHitPoints() << "\n";
-	std::cout << "The EnergyPoints of ScavTrap is : " << Scav.getEnergyPoints() << "\n";
-	std::cout << "The AttackDamage of ScavTrap is : " << Scav.getAttackDamage() << "\n\n";
-	Scav.takeDamage(2);
-	std::cout << "The HitPoints of ScavTrap is : " << Scav.getHitPoints() << "\n";
-	Scav.beRepaired(2);
-	Scav.takeDamage(20);
-	Scav.attack("Michel");
-	std::cout << "The Name of ScavTrap is : " << Scav.getName() << "\n";
-	std::cout << "The HitPoints of ScavTrap is : " << Scav.getHitPoints() << "\n";
-	std::cout << "The EnergyPoints of ScavTrap is : " << Scav.getEnergyPoints() << "\n";
-	std::cout << "The AttackDamage of ScavTrap is : " << Scav.getAttackDamage() << "\n";
+	FragTrap	Frag("Oui-Oui");
+	Frag.highFivesGuys();
+	std::cout << "The Name of FragTrap is : " << Frag.getName() << "\n";
+	std::cout << "The HitPoints of FragTrap is : " << Frag.getHitPoints() << "\n";
+	std::cout << "The EnergyPoints of FragTrap is : " << Frag.getEnergyPoints() << "\n";
+	std::cout << "The AttackDamage of FragTrap is : " << Frag.getAttackDamage() << "\n\n";
+	Frag.takeDamage(2);
+	std::cout << "The HitPoints of FragTrap is : " << Frag.getHitPoints() << "\n";
+	Frag.beRepaired(2);
+	Frag.takeDamage(20);
+	Frag.attack("Michel");
+	std::cout << "The Name of FragTrap is : " << Frag.getName() << "\n";
+	std::cout << "The HitPoints of FragTrap is : " << Frag.getHitPoints() << "\n";
+	std::cout << "The EnergyPoints of FragTrap is : " << Frag.getEnergyPoints() << "\n";
+	std::cout << "The AttackDamage of FragTrap is : " << Frag.getAttackDamage() << "\n";
 
 	
 	return (0);

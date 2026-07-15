@@ -6,7 +6,7 @@
 /*   By: vignesmattheu <vignesmattheu@student.42    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/07/12 14:45:51 by mvignes           #+#    #+#             */
-/*   Updated: 2026/07/14 12:17:08 by vignesmatth      ###   ########.fr       */
+/*   Updated: 2026/07/15 08:26:18 by vignesmatth      ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -31,6 +31,7 @@ ClapTrap::~ClapTrap()
 ClapTrap::ClapTrap(const ClapTrap& copy)
 {
 	*this = copy;
+	std::cout << "ClapTrap " << this->getName() << ": create\n";
 }
 
 ClapTrap	&ClapTrap::operator=(const ClapTrap &copy)
