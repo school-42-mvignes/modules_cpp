@@ -6,9 +6,12 @@
 /*   By: vignesmattheu <vignesmattheu@student.42    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/07/14 12:41:38 by mvignes           #+#    #+#             */
-/*   Updated: 2026/07/15 08:07:39 by vignesmatth      ###   ########.fr       */
+/*   Updated: 2026/07/15 08:54:48 by vignesmatth      ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
+
+#ifndef FRAGTRAP_HPP
+# define FRAGTRAP_HPP
 
 # include "ClapTrap.hpp"
 
@@ -24,3 +27,5 @@ public:
 	void	highFivesGuys(void);
 	void	attack(const std::string& target);
 };
+
+#endif

@@ -6,9 +6,12 @@
 /*   By: vignesmattheu <vignesmattheu@student.42    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/07/12 15:24:41 by mvignes           #+#    #+#             */
-/*   Updated: 2026/07/14 12:19:12 by vignesmatth      ###   ########.fr       */
+/*   Updated: 2026/07/15 08:54:50 by vignesmatth      ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
+
+#ifndef SCAVTRAP_HPP
+# define SCAVTRAP_HPP
 
 #include "ClapTrap.hpp"
 
@@ -24,3 +27,5 @@ public:
 	void		attack(const std::string& target);
 	void		guardGate();
 };
+
+#endif
