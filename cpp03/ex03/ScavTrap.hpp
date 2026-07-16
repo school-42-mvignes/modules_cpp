@@ -6,7 +6,7 @@
 /*   By: vignesmattheu <vignesmattheu@student.42    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/07/12 15:24:41 by mvignes           #+#    #+#             */
-/*   Updated: 2026/07/15 08:54:58 by vignesmatth      ###   ########.fr       */
+/*   Updated: 2026/07/16 11:20:27 by vignesmatth      ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -16,8 +16,13 @@
 
 #include "ClapTrap.hpp"
 
-class ScavTrap : public ClapTrap
+class ScavTrap : virtual public ClapTrap
 {
+protected:
+	static const int	HIT_POINTS;
+	static const int	ENERGY_POINTS;
+	static const int	ATTACK_DAMAGE;
+
 public:
 	ScavTrap();
 	ScavTrap(std::string const name);
@@ -25,8 +30,8 @@ public:
 	ScavTrap&	operator=(const ScavTrap& copy);
 	~ScavTrap();
 
-	void		attack(const std::string& target);
 	void		guardGate();
+	void		attack(const std::string& target);
 };
 
 #endif

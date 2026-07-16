@@ -6,7 +6,7 @@
 /*   By: vignesmattheu <vignesmattheu@student.42    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/07/12 14:45:54 by mvignes           #+#    #+#             */
-/*   Updated: 2026/07/15 08:36:54 by vignesmatth      ###   ########.fr       */
+/*   Updated: 2026/07/16 11:55:30 by vignesmatth      ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -15,6 +15,13 @@
 
 #include <iostream>
 #include <string>
+# define BLUE "\033[0;34m"
+# define GREEN "\033[0;32m"
+# define CYAN "\033[0;36m"
+# define MAGENTA "\033[0;35m"
+# define GRAS "\033[1m"
+# define SOMBRE "\033[2m"
+# define RESET "\033[0m"
 
 class ClapTrap
 {
@@ -44,6 +51,8 @@ public:
 	void		attack(const std::string& target);
 	void		takeDamage(unsigned int amount);
 	void		beRepaired(unsigned int amount);
+
+	void		name();
 };
 
 #endif
