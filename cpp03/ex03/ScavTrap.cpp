@@ -6,36 +6,41 @@
 /*   By: vignesmattheu <vignesmattheu@student.42    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/07/12 15:24:38 by mvignes           #+#    #+#             */
-/*   Updated: 2026/07/15 08:36:48 by vignesmatth      ###   ########.fr       */
+/*   Updated: 2026/07/16 11:29:53 by vignesmatth      ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "ScavTrap.hpp"
 /*----------CONSTRUCTEUR----------*/
+
+const int	ScavTrap::HIT_POINTS = 100;
+const int	ScavTrap::ENERGY_POINTS = 50;
+const int	ScavTrap::ATTACK_DAMAGE = 20;
+
 ScavTrap::ScavTrap(std::string const name) : ClapTrap(name)
 {
-	this->setHitPoints(100);
-	this->setEnergyPoints(50);
-	this->setAttackDamage(20);
-	std::cout << "ScavTrap " << this->getName() << ": create\n";
+	this->setHitPoints(HIT_POINTS);
+	this->setEnergyPoints(ENERGY_POINTS);
+	this->setAttackDamage(ATTACK_DAMAGE);
+	std::cout << BLUE << "ScavTrap " << GRAS << this->getName() << RESET << ": create\n";
 }
 
 ScavTrap::ScavTrap() : ClapTrap()
 {
-	this->setHitPoints(100);
-	this->setEnergyPoints(50);
-	this->setAttackDamage(20);
-	std::cout << "ScavTrap " << this->getName() << ": create\n";
+	this->setHitPoints(HIT_POINTS);
+	this->setEnergyPoints(ENERGY_POINTS);
+	this->setAttackDamage(ATTACK_DAMAGE);
+	std::cout << BLUE << "ScavTrap " << GRAS << this->getName() << RESET << ": create\n";
 }
 
 ScavTrap::~ScavTrap()
 {
-	std::cout << "ScavTrap " << this->getName() << ": delete\n";
+	std::cout << BLUE << "ScavTrap " << GRAS << this->getName() << RESET << ": delete\n";
 }
 
 ScavTrap::ScavTrap(const ScavTrap& copy) : ClapTrap(copy)
 {
-	std::cout << "ScavTrap " << this->getName() << ": create\n";
+	std::cout << BLUE << "ScavTrap " << GRAS << this->getName() << RESET << ": create\n";
 }
 
 ScavTrap	&ScavTrap::operator=(const ScavTrap &copy)
@@ -54,10 +59,10 @@ void	ScavTrap::attack(const std::string& target)
 	if (this->getEnergyPoints() <= 0 || this->getHitPoints() <= 0)
 		return ;
 	this->setEnergyPoints(this->getEnergyPoints() - 1);
-	std::cout << "ScavTrap " << this->getName() << " attacks " << target << ", causing " << this->getAttackDamage() << " points of damage!\n";
+	std::cout << BLUE << "ScavTrap " << GRAS << this->getName() << RESET << " attacks " << target << ", causing " << this->getAttackDamage() << " points of damage!\n";
 }
 
 void	ScavTrap::guardGate()
 {
-	std::cout << "ScavTrap " << this->getName() << " is now gate keeper mode\n";
+	std::cout << BLUE << "ScavTrap " << GRAS << this->getName() << RESET << " is now gate keeper mode\n";
 }

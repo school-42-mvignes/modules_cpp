@@ -6,7 +6,7 @@
 /*   By: vignesmattheu <vignesmattheu@student.42    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/07/14 12:41:38 by mvignes           #+#    #+#             */
-/*   Updated: 2026/07/15 08:54:55 by vignesmatth      ###   ########.fr       */
+/*   Updated: 2026/07/16 11:20:23 by vignesmatth      ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -15,8 +15,13 @@
 
 # include "ClapTrap.hpp"
 
-class FragTrap : public ClapTrap
+class FragTrap : virtual public ClapTrap
 {
+protected:
+	static const int	HIT_POINTS;
+	static const int	ENERGY_POINTS;
+	static const int	ATTACK_DAMAGE;
+
 public:
 	FragTrap();
 	FragTrap(std::string const name);
