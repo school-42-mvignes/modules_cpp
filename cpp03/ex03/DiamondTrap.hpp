@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   DiamondTrap.hpp                                    :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: vignesmattheu <vignesmattheu@student.42    +#+  +:+       +#+        */
+/*   By: mvignes <mvignes@student.42.fr>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/07/15 08:44:51 by mvignes           #+#    #+#             */
-/*   Updated: 2026/07/16 11:52:15 by vignesmatth      ###   ########.fr       */
+/*   Updated: 2026/07/17 14:56:27 by mvignes          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -26,7 +26,7 @@ public:
 	DiamondTrap();
 	DiamondTrap(DiamondTrap const &copy);
 	~DiamondTrap();
-	DiamondTrap&    operator=(DiamondTrap const &copy);
+	DiamondTrap&	operator=(DiamondTrap const &copy);
 
 	std::string	getName() const;
 	void		setName(std::string name);
