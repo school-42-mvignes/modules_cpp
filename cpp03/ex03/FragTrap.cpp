@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   FragTrap.cpp                                       :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: vignesmattheu <vignesmattheu@student.42    +#+  +:+       +#+        */
+/*   By: mvignes <mvignes@student.42.fr>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/07/14 12:41:38 by mvignes           #+#    #+#             */
-/*   Updated: 2026/07/16 11:29:21 by vignesmatth      ###   ########.fr       */
+/*   Updated: 2026/07/17 11:33:15 by mvignes          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -63,5 +63,5 @@ void	FragTrap::attack(const std::string& target)
 }
 void	FragTrap::highFivesGuys(void)
 {
-    std::cout << "Yo brother, let's have a high-fives ?\n";
+	std::cout << "Yo brother, let's have a high-fives ?\n";
 }
