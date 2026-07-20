@@ -3,15 +3,16 @@
 /*                                                        :::      ::::::::   */
 /*   Dog.cpp                                            :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: mvignes <mvignes@student.42.fr>            +#+  +:+       +#+        */
+/*   By: vignesmattheu <vignesmattheu@student.42    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/07/17 11:48:49 by mvignes           #+#    #+#             */
-/*   Updated: 2026/07/17 15:54:05 by mvignes          ###   ########.fr       */
+/*   Updated: 2026/07/18 08:41:02 by vignesmatth      ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "Dog.hpp"
 
+/*----------CONSTRUCTEUR----------*/
 Dog::Dog() : Animal("Dog")
 {
 	std::cout << MAGENTA << "Dog " << GRAS << this->getType() << RESET << ": create\n";
@@ -42,6 +43,7 @@ Dog&	Dog::operator=(const Dog& copy)
 	return (*this);
 }
 
+/*----------GAMEPLAY----------*/
 void	Dog::makeSound() const
 {
 	std::cout << "Wouf Wouf\n";
