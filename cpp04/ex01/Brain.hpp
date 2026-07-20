@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   Brain.hpp                                          :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: vignesmattheu <vignesmattheu@student.42    +#+  +:+       +#+        */
+/*   By: mvignes <mvignes@student.42.fr>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/07/17 16:30:24 by mvignes           #+#    #+#             */
-/*   Updated: 2026/07/19 21:23:26 by vignesmatth      ###   ########.fr       */
+/*   Updated: 2026/07/20 17:00:13 by mvignes          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -18,6 +18,7 @@
 # define BLUE "\033[0;34m"
 # define GREEN "\033[0;32m"
 # define CYAN "\033[0;36m"
+# define YELLOW "\033[0;33m"
 # define MAGENTA "\033[0;35m"
 # define GRAS "\033[1m"
 # define SOMBRE "\033[2m"
@@ -25,14 +26,21 @@
 
 class Brain
 {
-private:
-	std::string	ideas[100];
+protected:
+	std::string		ideas[100];
+	unsigned int	_index;
 public:
+
 	Brain();
-	Brain(std::string value, unsigned int nb);
+	Brain(std::string value[], unsigned int nb);
 	Brain(const Brain &copy);
 	~Brain();
 	Brain&	operator=(const Brain &copy);
+
+	void		ModifIdea(std::string value, unsigned int index);
+	void		AddIdea(std::string value);
+	std::string	GetIdea(unsigned int index);
+	void		PrintAllIdeas();
 };
 
 #endif

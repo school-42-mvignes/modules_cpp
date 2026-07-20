@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   Cat.hpp                                            :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: vignesmattheu <vignesmattheu@student.42    +#+  +:+       +#+        */
+/*   By: mvignes <mvignes@student.42.fr>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/07/17 11:49:07 by mvignes           #+#    #+#             */
-/*   Updated: 2026/07/19 21:41:07 by vignesmatth      ###   ########.fr       */
+/*   Updated: 2026/07/20 17:42:29 by mvignes          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -28,6 +28,7 @@ public:
 	Cat& operator=(const Cat& copy);
 
 	void		makeSound() const;
+	virtual Brain*		GetBrain() const;
 };
 
 #endif

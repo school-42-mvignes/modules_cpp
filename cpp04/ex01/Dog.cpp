@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   Dog.cpp                                            :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: vignesmattheu <vignesmattheu@student.42    +#+  +:+       +#+        */
+/*   By: mvignes <mvignes@student.42.fr>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/07/17 11:48:49 by mvignes           #+#    #+#             */
-/*   Updated: 2026/07/19 21:41:42 by vignesmatth      ###   ########.fr       */
+/*   Updated: 2026/07/20 17:40:49 by mvignes          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -35,7 +35,7 @@ Dog::Dog(const Dog& copy) : Animal(copy)
 
 Dog::~Dog()
 {
-	delete _Brain;
+	delete this->_Brain;
 	std::cout << MAGENTA << "Dog " << GRAS << this->getType() << RESET << ": delete\n";
 }
 
@@ -54,3 +54,27 @@ void	Dog::makeSound() const
 {
 	std::cout << "Wouf Wouf\n";
 }
+
+Brain*	Dog::GetBrain() const
+{
+	// printf("Brain in getBrain = %p\n", this->type)
+	return (this->_Brain);
+}
+
+// void	Dog::AddIdea(std::string value, unsigned int index)
+// {
+// 	// Brain::AddIdea(value, index);
+// 	this->_Brain->ideas[index] = value;
+// }
+
+// void	Dog::PrintIdeas()
+// {
+// 	for (int i = 0; i < 100; i++)
+// 		std::cout << "ideas numero: " << i << " = " << this->_Brain->ideas[i] << "\n";
+// }
+
+// std::string	Dog::GetIdea(unsigned int index)
+// {
+// 	// this->Brain::_Brain.GetIdea(index);
+// 	return (this->_Brain->ideas[index]);
+// }

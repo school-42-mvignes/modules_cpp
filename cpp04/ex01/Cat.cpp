@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   Cat.cpp                                            :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: vignesmattheu <vignesmattheu@student.42    +#+  +:+       +#+        */
+/*   By: mvignes <mvignes@student.42.fr>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/07/17 11:49:17 by mvignes           #+#    #+#             */
-/*   Updated: 2026/07/19 21:43:11 by vignesmatth      ###   ########.fr       */
+/*   Updated: 2026/07/20 17:42:36 by mvignes          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -52,4 +52,9 @@ Cat&	Cat::operator=(const Cat& copy)
 void	Cat::makeSound() const
 {
 	std::cout << "Miaou Miaou\n";
+}
+
+Brain*	Cat::GetBrain() const
+{
+	return (this->_Brain);
 }

@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   Animal.hpp                                         :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: vignesmattheu <vignesmattheu@student.42    +#+  +:+       +#+        */
+/*   By: mvignes <mvignes@student.42.fr>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/07/17 11:34:15 by mvignes           #+#    #+#             */
-/*   Updated: 2026/07/19 21:52:48 by vignesmatth      ###   ########.fr       */
+/*   Updated: 2026/07/20 16:59:13 by mvignes          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -18,6 +18,7 @@
 # define BLUE "\033[0;34m"
 # define GREEN "\033[0;32m"
 # define CYAN "\033[0;36m"
+# define YELLOW "\033[0;33m"
 # define MAGENTA "\033[0;35m"
 # define GRAS "\033[1m"
 # define SOMBRE "\033[2m"
