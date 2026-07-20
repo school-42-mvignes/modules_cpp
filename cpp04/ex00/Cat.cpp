@@ -3,15 +3,16 @@
 /*                                                        :::      ::::::::   */
 /*   Cat.cpp                                            :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: mvignes <mvignes@student.42.fr>            +#+  +:+       +#+        */
+/*   By: vignesmattheu <vignesmattheu@student.42    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/07/17 11:49:17 by mvignes           #+#    #+#             */
-/*   Updated: 2026/07/17 15:54:21 by mvignes          ###   ########.fr       */
+/*   Updated: 2026/07/18 08:40:50 by vignesmatth      ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "Cat.hpp"
 
+/*----------CONSTRUCTEUR----------*/
 Cat::Cat() : Animal("Cat")
 {
 	std::cout << GREEN << "Cat " << GRAS << this->getType() << RESET << ": create\n";
@@ -41,6 +42,7 @@ Cat&	Cat::operator=(const Cat& copy)
 	return (*this);
 }
 
+/*----------GAMEPLAY----------*/
 void	Cat::makeSound() const
 {
 	std::cout << "Miaou Miaou\n";

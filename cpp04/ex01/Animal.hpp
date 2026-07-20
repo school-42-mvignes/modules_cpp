@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   Animal.hpp                                         :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: mvignes <mvignes@student.42.fr>            +#+  +:+       +#+        */
+/*   By: vignesmattheu <vignesmattheu@student.42    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/07/17 11:34:15 by mvignes           #+#    #+#             */
-/*   Updated: 2026/07/17 15:55:40 by mvignes          ###   ########.fr       */
+/*   Updated: 2026/07/19 21:52:48 by vignesmatth      ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -25,7 +25,7 @@
 
 class Animal
 {
-private:
+protected:
 	std::string type;
 public:
 	Animal();

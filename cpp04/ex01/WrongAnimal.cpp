@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   WrongAnimal.cpp                                    :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: mvignes <mvignes@student.42.fr>            +#+  +:+       +#+        */
+/*   By: vignesmattheu <vignesmattheu@student.42    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/07/17 14:12:19 by mvignes           #+#    #+#             */
-/*   Updated: 2026/07/17 16:02:27 by mvignes          ###   ########.fr       */
+/*   Updated: 2026/07/18 08:41:48 by vignesmatth      ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -54,6 +54,7 @@ void		WrongAnimal::SetType(std::string src)
 	this->type = src;
 }
 
+/*----------GAMEPLAY----------*/
 void	WrongAnimal::makeSound() const
 {
 	std::cout << "Humm Humm\n";

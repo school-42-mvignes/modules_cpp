@@ -3,18 +3,25 @@
 /*                                                        :::      ::::::::   */
 /*   Brain.hpp                                          :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: mvignes <mvignes@student.42.fr>            +#+  +:+       +#+        */
+/*   By: vignesmattheu <vignesmattheu@student.42    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/07/17 16:30:24 by mvignes           #+#    #+#             */
-/*   Updated: 2026/07/17 16:38:45 by mvignes          ###   ########.fr       */
+/*   Updated: 2026/07/19 21:23:26 by vignesmatth      ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #ifndef BRAIN_HPP
 # define BRAIN_HPP
 
-# include "Cat.hpp"
-# include "Dog.hpp"
+# include <iostream>
+# include <string>
+# define BLUE "\033[0;34m"
+# define GREEN "\033[0;32m"
+# define CYAN "\033[0;36m"
+# define MAGENTA "\033[0;35m"
+# define GRAS "\033[1m"
+# define SOMBRE "\033[2m"
+# define RESET "\033[0m"
 
 class Brain
 {
@@ -22,40 +29,10 @@ private:
 	std::string	ideas[100];
 public:
 	Brain();
-	Brain(/* args */);
+	Brain(std::string value, unsigned int nb);
 	Brain(const Brain &copy);
 	~Brain();
 	Brain&	operator=(const Brain &copy);
 };
-
-Brain::Brain()
-{
-	std::cout << GREEN << "Brain " << GRAS << RESET << ": create\n";
-}
-
-Brain::Brain(/* args */)
-{
-	std::cout << GREEN << "Brain " << GRAS << RESET << ": create\n";
-}
-
-Brain::Brain(const Brain &copy)
-{
-	// jsp pas copier
-	std::cout << GREEN << "Brain " << GRAS << RESET << ": create\n";
-}
-
-Brain::~Brain()
-{
-	std::cout << GREEN << "Brain " << GRAS << RESET << ": delete\n";
-}
-
-Brain&	Brain::operator=(const Brain &copy)
-{
-	if (this != &copy)
-	{
-		// copier le tableau ideas ?
-	}
-	return (*this);
-}
 
 #endif

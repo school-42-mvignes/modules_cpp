@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   Animal.cpp                                         :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: mvignes <mvignes@student.42.fr>            +#+  +:+       +#+        */
+/*   By: vignesmattheu <vignesmattheu@student.42    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/07/17 11:33:56 by mvignes           #+#    #+#             */
-/*   Updated: 2026/07/17 16:02:11 by mvignes          ###   ########.fr       */
+/*   Updated: 2026/07/18 08:40:38 by vignesmatth      ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -54,6 +54,7 @@ void		Animal::SetType(std::string src)
 	this->type = src;
 }
 
+/*----------GAMEPLAY----------*/
 void	Animal::makeSound() const
 {
 	std::cout << "Humm Humm\n";
