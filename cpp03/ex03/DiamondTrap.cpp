@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   DiamondTrap.cpp                                    :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: vignesmattheu <vignesmattheu@student.42    +#+  +:+       +#+        */
+/*   By: mvignes <mvignes@student.42.fr>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/07/15 08:44:51 by mvignes           #+#    #+#             */
-/*   Updated: 2026/07/16 12:15:29 by vignesmatth      ###   ########.fr       */
+/*   Updated: 2026/07/20 13:11:28 by mvignes          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -70,6 +70,11 @@ void		DiamondTrap::setName(std::string name)
 }
 
 /*----------GAMEPLAY----------*/
+
+void	DiamondTrap::attack(const std::string& target)
+{
+	ScavTrap::attack(target);
+}
 
 void	DiamondTrap::whoAmI()
 {

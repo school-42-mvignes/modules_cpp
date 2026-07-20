@@ -6,7 +6,7 @@
 /*   By: mvignes <mvignes@student.42.fr>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/07/15 08:44:51 by mvignes           #+#    #+#             */
-/*   Updated: 2026/07/17 14:56:27 by mvignes          ###   ########.fr       */
+/*   Updated: 2026/07/20 13:11:16 by mvignes          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -31,7 +31,7 @@ public:
 	std::string	getName() const;
 	void		setName(std::string name);
 	void		whoAmI();
-	using 		ScavTrap::attack;
+	void		attack(const std::string& target);
 };
 
 #endif

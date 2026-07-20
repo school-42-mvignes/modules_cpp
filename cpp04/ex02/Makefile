@@ -1,4 +1,4 @@
-NAME		= megaphone
+NAME		= Animal
 CXX			= c++
 RM			= rm -f
 CXXFLAGS	= -Wall -Wextra -Werror -std=c++98 -I.
@@ -18,7 +18,13 @@ RESET		= \033[0m
 
 
 SRCS		= main.cpp\
-			
+			Animal.cpp\
+			Dog.cpp\
+			Cat.cpp\
+			WrongAnimal.cpp\
+			WrongCat.cpp\
+			Brain.cpp
+
 
 OBJS		= $(SRCS:.cpp=.o)
 
