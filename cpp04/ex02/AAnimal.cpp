@@ -1,39 +1,39 @@
 /* ************************************************************************** */
 /*                                                                            */
 /*                                                        :::      ::::::::   */
-/*   Animal.cpp                                         :+:      :+:    :+:   */
+/*   AAnimal.cpp                                        :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
 /*   By: vignesmattheu <vignesmattheu@student.42    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/07/17 11:33:56 by mvignes           #+#    #+#             */
-/*   Updated: 2026/07/18 08:40:22 by vignesmatth      ###   ########.fr       */
+/*   Updated: 2026/07/20 20:49:58 by vignesmatth      ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
-#include "Animal.hpp"
+#include "AAnimal.hpp"
 
 /*----------CONSTRUCTEUR----------*/
-Animal::Animal() : type("DEFAULT")
+AAnimal::AAnimal() : type("DEFAULT")
 {
-	std::cout << BLUE << "Animal " << GRAS << this->getType() << RESET << ": create\n";
+	std::cout << BLUE << "AAnimal " << GRAS << this->getType() << RESET << ": create\n";
 }
 
-Animal::Animal(std::string src)  : type(src)
+AAnimal::AAnimal(std::string src)  : type(src)
 {
-	std::cout << BLUE << "Animal " << GRAS << this->getType() << RESET << ": create\n";
+	std::cout << BLUE << "AAnimal " << GRAS << this->getType() << RESET << ": create\n";
 }
 
-Animal::Animal(Animal const &copy) : type(copy.type)
+AAnimal::AAnimal(AAnimal const &copy) : type(copy.type)
 {
-	std::cout << BLUE << "Animal " << GRAS << this->getType() << RESET << ": create\n";
+	std::cout << BLUE << "AAnimal " << GRAS << this->getType() << RESET << ": create\n";
 }
 
-Animal::~Animal()
+AAnimal::~AAnimal()
 {
-	std::cout << BLUE << "Animal " << GRAS << this->getType() << RESET << ": delete\n";
+	std::cout << BLUE << "AAnimal " << GRAS << this->getType() << RESET << ": delete\n";
 }
 
-Animal&	Animal::operator=(const Animal& copy)
+AAnimal&	AAnimal::operator=(const AAnimal& copy)
 {
 	if (this != &copy)
 	{
@@ -44,18 +44,18 @@ Animal&	Animal::operator=(const Animal& copy)
 
 
 /*----------UTILS----------*/
-std::string	Animal::getType() const
+std::string	AAnimal::getType() const
 {
 	return (this->type);
 }
 
-void		Animal::SetType(std::string src)
+void		AAnimal::SetType(std::string src)
 {
 	this->type = src;
 }
 
 /*----------GAMEPLAY----------*/
-void	Animal::makeSound() const
+void	AAnimal::makeSound() const
 {
 	std::cout << "Humm Humm\n";
 }
