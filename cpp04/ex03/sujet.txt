@@ -1,0 +1,81 @@
+Les interfaces n’existent pas en C++98 (même pas en C++20). Cependant, les classes purement abstraites
+sont communément appelés interfaces. Ainsi, dans ce dernier exercice, essayons de mettre en œuvre des interfaces interface afin de s’assurer que vous comprenez ce module.
+Complétez la définition de la classe AMateria suivante et implémentez les éléments nécessaires fonctions membres.
+
+class AMateria
+{
+protected:
+[...]
+public:
+AMateria(std::string const & type);
+[...]
+std::string const & getType() const; //Returns the materia type
+virtual AMateria* clone() const = 0;
+virtual void use(ICharacter& target);
+};
+
+
+Implémentez les classes concrètes pour les matières : ice et cure.
+Utilisez leurs noms en minuscules (« ice » pour ice, « cure » pour cure) pour définir leurs types.
+Bien sûr, leur fonction membre clone() retournera une nouvelle instance du même type
+(c’est-à-dire que si vous clonez un Ice Materia, vous obtiendrez un nouveau Ice Materia).
+
+
+La fonction membre use(ICharacter&) affichera :
+• Glace : « * tire un projectile de glace sur <name> * »
+• Guérison : « * guérit les blessures de <name> *. »
+<name> est le nom du caractère passé en paramètre. N’imprimez pas l’angle
+crochets (< et >).
+
+			{
+			The use(ICharacter&) member function will display:
+			• Ice: "* shoots an ice bolt at <name> *"
+			• Cure: "* heals <name>’s wounds *"
+			<name> is the name of the Character passed as a parameter. Don’t print the angle
+			brackets (< and >)
+			}
+
+"Lors de l’attribution d’une Materia à une autre, copier le type n’a pas de sens"
+
+Écrivez la classe concrète Character qui implémentera l’interface suivante :
+
+class ICharacter
+{
+public:
+virtual ~ICharacter() {}
+virtual std::string const & getName() const = 0;
+virtual void equip(AMateria* m) = 0;
+virtual void unequip(int idx) = 0;
+virtual void use(int idx, ICharacter& target) = 0;
+};
+
+Le personnage possède un inventaire de 4 emplacements, ce qui signifie au plus 4 Matières.
+L’inventaire est vide lors de la construction. Ils équipent les Materia dans le premier emplacement vide qu’ils trouvent, dans l’ordre suivant : de l’emplacement 0 à l’emplacement 3.
+S’ils essaient d’ajouter une Materia à un inventaire complet, ou d’utiliser/désemballer une Materia inexistante, rien ne devrait se passer (mais les bugs sont toujours interdits).
+La fonction membre unequip() ne doit PAS supprimer la Materia !
+
+"Manipulez les feuilles que votre personnage laisse par terre comme vous le souhaitez.
+Enregistrez les adresses avant d’appeler unequip(), ou toute autre méthode, mais n’oubliez pas que vous devez éviter les fuites de mémoire."
+
+La fonction membre use(int, ICharacter&) devra utiliser la Materia à l’emplacement[idx], et passer le paramètre cible à la fonction AMateria::use.
+
+"L’inventaire de votre personnage pourra supporter n’importe quel type de AMateria."
+Votre caractère doit avoir un constructeur prenant son nom en tant parametre. Toute copie (en utilisant le constructeur de copie ou l’opérateur d’attribution de copie) d’un caractère doit être profonde.
+Lors de la copie, les Matières d’un Personnage doivent être supprimées avant que les nouvelles ne soient ajoutées à leur inventaire. Bien sûr, les Matières doivent être supprimées lorsqu’un personnage est détruit.
+Écrivez la classe concrète MateriaSource qui mettra en œuvre l’interface suivante :
+
+
+class IMateriaSource
+{
+public:
+virtual ~IMateriaSource() {}
+virtual void learnMateria(AMateria*) = 0;
+virtual AMateria* createMateria(std::string const & type) = 0;
+};
+
+*	learnMateria(AMateria*)
+Copie la Materia passée comme paramètre et la stocke en mémoire pour pouvoir la cloner plus tard.
+Comme le Personnage, la MateriaSource peut connaître au plus 4 Tangibles. Ils ne sont pas nécessairement uniques.
+*	createMateria(std::string const &)
+Renvoie une nouvelle Materia. Cette dernière est une copie de la Materia précédemment apprise par le MateriaSource dont le type est égal à celui passé en paramètre. Renvoie 0 si le type est inconnu.
+En résumé, votre MateriaSource doit être capable d’apprendre les "templates" de Materials pour les créer quand vous en avez besoin. Ensuite, vous serez capable de générer une nouvelle Materia en utilisant juste une chaîne qui identifie son type.

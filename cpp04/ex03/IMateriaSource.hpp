@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   IMateriaSource.hpp                                 :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: vignesmattheu <vignesmattheu@student.42    +#+  +:+       +#+        */
+/*   By: mvignes <mvignes@student.42.fr>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/07/17 11:48:24 by mvignes           #+#    #+#             */
-/*   Updated: 2026/07/20 21:45:51 by vignesmatth      ###   ########.fr       */
+/*   Updated: 2026/07/21 17:13:00 by mvignes          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -29,7 +29,5 @@ public:
 	virtual AMateria*	createMateria(std::string const & type) = 0;
 };
 
-IMateriaSource::IMateriaSource(/* args */)
-{}
 
 #endif
