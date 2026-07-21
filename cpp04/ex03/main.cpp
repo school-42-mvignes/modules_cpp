@@ -3,16 +3,18 @@
 /*                                                        :::      ::::::::   */
 /*   main.cpp                                           :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: vignesmattheu <vignesmattheu@student.42    +#+  +:+       +#+        */
+/*   By: mvignes <mvignes@student.42.fr>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/07/17 11:33:22 by mvignes           #+#    #+#             */
-/*   Updated: 2026/07/20 21:41:32 by vignesmatth      ###   ########.fr       */
+/*   Updated: 2026/07/21 16:34:56 by mvignes          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 # include "AMateria.hpp"
-# include "ICharacter.hpp"
-# include "IMateriaSource.hpp"
+# include "Character.hpp"
+# include "MateriaSource.hpp"
+# include "Cure.hpp"
+# include "Ice.hpp"
 
 int main(void)
 {

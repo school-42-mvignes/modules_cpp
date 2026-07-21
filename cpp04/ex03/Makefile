@@ -18,6 +18,11 @@ RESET		= \033[0m
 
 
 SRCS		= main.cpp\
+			AMateria.cpp\
+			ICharacter.cpp\
+			Character.cpp\
+			IMateriaSource.cpp\
+			MateriaSource.cpp\
 
 
 OBJS		= $(SRCS:.cpp=.o)

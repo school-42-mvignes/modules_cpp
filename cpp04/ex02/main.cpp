@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   main.cpp                                           :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: vignesmattheu <vignesmattheu@student.42    +#+  +:+       +#+        */
+/*   By: mvignes <mvignes@student.42.fr>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/07/17 11:33:22 by mvignes           #+#    #+#             */
-/*   Updated: 2026/07/20 21:38:12 by vignesmatth      ###   ########.fr       */
+/*   Updated: 2026/07/21 16:09:17 by mvignes          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -63,27 +63,29 @@ int main(void)
 		delete Cato;
 		std::cout << GRAS << "\n\nFIN DES TESTS AVEC CATO\n" << RESET;
 	}
-	// {
-	// 	int	nb_array = 10;
-	// 	Animal*	horde[nb_array];
+	{
+		int	nb_array = 10;
+		AAnimal*	horde[nb_array];
 
-	// 	std::cout << GRAS << "\nCreation de la horde la premiere moitier de la horde:\n" << RESET;
-	// 	for (int i = 0; i < nb_array / 2; i++)
-	// 		horde[i] = new Dog();
+		std::cout << GRAS << "\nCreation de la horde la premiere moitier de la horde:\n" << RESET;
+		for (int i = 0; i < nb_array / 2; i++)
+			horde[i] = new Dog();
 
-	// 	std::cout << GRAS << "\nCreation de la horde la deuxieme moitier de la horde:\n" << RESET;
-	// 	for (int i = nb_array / 2; i < nb_array; i++)
-	// 		horde[i] = new Cat();
+		std::cout << GRAS << "\nCreation de la horde la deuxieme moitier de la horde:\n" << RESET;
+		for (int i = nb_array / 2; i < nb_array; i++)
+			horde[i] = new Cat();
 
-	// 	std::cout << GRAS << "\nmakeSound de la horde:\n" << RESET;
-	// 	for (int i = 0; i < nb_array; i++)
-	// 		horde[i]->makeSound();
+		std::cout << GRAS << "\nmakeSound de la horde:\n" << RESET;
+		for (int i = 0; i < nb_array; i++)
+			horde[i]->makeSound();
 
-	// 	std::cout << GRAS << "\ndestruction de la hore:\n" << RESET;
-	// 	for (int i = 0; i < nb_array; i++)
-	// 		delete	horde[i];
-	// 	std::cout << GRAS << "FIN DES TESTS AVEC HORDE:\n" << RESET;
-	// }
+		std::cout << GRAS << "\ndestruction de la hore:\n" << RESET;
+		for (int i = 0; i < nb_array; i++)
+			delete	horde[i];
+		std::cout << GRAS << "FIN DES TESTS AVEC HORDE:\n" << RESET;
+
+		// AAnimal*	Bob = AAnimal();
+	}
 	
 	return (0);
 }
