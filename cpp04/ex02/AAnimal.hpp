@@ -3,15 +3,15 @@
 /*                                                        :::      ::::::::   */
 /*   AAnimal.hpp                                        :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: mvignes <mvignes@student.42.fr>            +#+  +:+       +#+        */
+/*   By: vignesmattheu <vignesmattheu@student.42    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/07/17 11:34:15 by mvignes           #+#    #+#             */
-/*   Updated: 2026/07/20 18:10:38 by mvignes          ###   ########.fr       */
+/*   Updated: 2026/07/20 21:03:47 by vignesmatth      ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
-#ifndef ANIMAL_HPP
-# define ANIMAL_HPP
+#ifndef AANIMAL_HPP
+# define AANIMAL_HPP
 
 # include <iostream>
 # include <string>
@@ -24,21 +24,21 @@
 # define SOMBRE "\033[2m"
 # define RESET "\033[0m"
 
-class Animal
+class AAnimal
 {
 protected:
 	std::string type;
 public:
-	Animal();
-	Animal(std::string src);
-	Animal(Animal const &copy);
-	virtual ~Animal();
-	Animal&	operator=(const Animal& copy);
+	AAnimal();
+	AAnimal(std::string src);
+	AAnimal(AAnimal const &copy);
+	virtual ~AAnimal();
+	AAnimal&	operator=(const AAnimal& copy);
 
 	std::string	getType() const;
 	void		SetType(std::string src);
 
-	virtual void		makeSound() const;
+	virtual void		makeSound() const = 0;
 };
 
 #endif

@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   Dog.hpp                                            :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: mvignes <mvignes@student.42.fr>            +#+  +:+       +#+        */
+/*   By: vignesmattheu <vignesmattheu@student.42    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/07/17 11:48:24 by mvignes           #+#    #+#             */
-/*   Updated: 2026/07/20 17:40:42 by mvignes          ###   ########.fr       */
+/*   Updated: 2026/07/20 21:00:30 by vignesmatth      ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -19,9 +19,8 @@
 class Dog : public Animal
 {
 private:
-	// Brain*	_Brain;
-public:
 	Brain*	_Brain;
+public:
 	Dog();
 	Dog(std::string src);
 	Dog(const Dog& copy);

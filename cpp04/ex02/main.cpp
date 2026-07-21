@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   main.cpp                                           :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: mvignes <mvignes@student.42.fr>            +#+  +:+       +#+        */
+/*   By: vignesmattheu <vignesmattheu@student.42    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/07/17 11:33:22 by mvignes           #+#    #+#             */
-/*   Updated: 2026/07/20 18:07:13 by mvignes          ###   ########.fr       */
+/*   Updated: 2026/07/20 21:38:12 by vignesmatth      ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -14,7 +14,6 @@
 #include "Dog.hpp"
 #include "WrongCat.hpp"
 
-#include <stdio.h>
 int main(void)
 {
 	std::cout << "TEST Brain :\n";
