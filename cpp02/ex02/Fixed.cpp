@@ -6,7 +6,7 @@
 /*   By: mvignes <mvignes@student.42.fr>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/06/05 13:54:59 by mvignes           #+#    #+#             */
-/*   Updated: 2026/07/22 11:58:51 by mvignes          ###   ########.fr       */
+/*   Updated: 2026/07/22 13:56:29 by mvignes          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -16,31 +16,31 @@
 
 Fixed::Fixed() : _value(0)
 {
-	std::cout << "Default constructor called" << std::endl;
+	std::cout << "Default constructor called" << '\n';
 	this->setRawBits(0);
 }
 
 Fixed::Fixed(const int value)
 {
-	std::cout << "Int constructor called" << std::endl;
+	std::cout << "Int constructor called" << '\n';
 	this->setRawBits(value << _fractionalBtis);
 }
 
 Fixed::Fixed(const float value)
 {
-	std::cout << "Float constructor called" << std::endl;
-	this->setRawBits(roundf(value * 256));
+	std::cout << "Float constructor called" << '\n';
+	this->setRawBits(roundf(value * (1 << Fixed::_fractionalBtis)));
 }
 
 Fixed::Fixed(const Fixed& copy)
 {
-	std::cout << "Copy constructor called" << std::endl;
+	std::cout << "Copy constructor called" << '\n';
 	*this = copy;
 }
 
 Fixed::~Fixed()
 {
-	std::cout << "Destructor called" << std::endl;
+	std::cout << "Destructor called" << '\n';
 }
 
 /*--------------------------------------------------------------------*/
@@ -49,7 +49,7 @@ Fixed::~Fixed()
 
 Fixed	&Fixed::operator=(const Fixed &copy)
 {
-	std::cout << "Copy assignement operator called" << std::endl;
+	std::cout << "Copy assignement operator called" << '\n';
 	if (this != &copy)
 		_value = copy._value;
 	return (*this);
@@ -153,14 +153,14 @@ Fixed	Fixed::operator-(const Fixed &fixe) const
 Fixed	Fixed::operator*(const Fixed &fixe) const
 {
 	Fixed tmp;
-	tmp.setRawBits((this->getRawBits() * fixe.getRawBits()) / 256);
+	tmp.setRawBits((this->getRawBits() * fixe.getRawBits()) / (1 << Fixed::_fractionalBtis));
 	return (tmp);
 }
 
 Fixed	Fixed::operator/(const Fixed &fixe) const
 {
 	Fixed	tmp;
-	tmp.setRawBits((this->getRawBits() / fixe.getRawBits()) * 256);
+	tmp.setRawBits(((this->getRawBits() << Fixed::_fractionalBtis)) / fixe.getRawBits());
 	return (tmp);
 }
 
@@ -201,7 +201,7 @@ std::ostream&	operator<<(std::ostream& o, const Fixed& fixe)
 
 int	Fixed::getRawBits(void) const
 {
-	std::cout << "getRawBits member function called" << std::endl;
+	std::cout << "getRawBits member function called" << '\n';
 	return (this->_value);
 }
 
@@ -212,14 +212,14 @@ void	Fixed::setRawBits(int const value)
 
 int Fixed::toInt(void) const
 {
-	return (_value / 256);
+	return (_value / (1 << Fixed::_fractionalBtis));
 	// decaler de 8 bit vers la droite
 	// return value int
 }
 
 float	Fixed::toFloat(void) const
 {
-	return ((float)_value / 256);
+	return ((float)_value / (1 << Fixed::_fractionalBtis));
 	// diviser 256 ou  * (1 << _bit)
 	// return value float
 }
