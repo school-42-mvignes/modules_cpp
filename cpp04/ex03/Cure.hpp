@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   Cure.hpp                                           :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: mvignes <mvignes@student.42.fr>            +#+  +:+       +#+        */
+/*   By: vignesmattheu <vignesmattheu@student.42    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/07/21 14:25:00 by mvignes           #+#    #+#             */
-/*   Updated: 2026/07/21 16:35:55 by mvignes          ###   ########.fr       */
+/*   Updated: 2026/07/22 06:40:31 by vignesmatth      ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -18,8 +18,6 @@
 
 class Cure : public AMateria
 {
-private:
-	unsigned int _index;
 public:
 	Cure();
 	Cure(Cure const& copy);

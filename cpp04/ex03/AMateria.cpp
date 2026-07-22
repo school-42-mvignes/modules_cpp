@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   AMateria.cpp                                       :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: mvignes <mvignes@student.42.fr>            +#+  +:+       +#+        */
+/*   By: vignesmattheu <vignesmattheu@student.42    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/07/17 11:34:15 by mvignes           #+#    #+#             */
-/*   Updated: 2026/07/21 17:08:39 by mvignes          ###   ########.fr       */
+/*   Updated: 2026/07/22 06:51:53 by vignesmatth      ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -16,6 +16,10 @@ AMateria::AMateria()
 {
 	this->type = "Default";
 }
+AMateria::AMateria(std::string const& type)
+{
+	this->type = type;
+}
 
 AMateria::AMateria(AMateria const& copy) : type(copy.type)
 {
@@ -24,10 +28,7 @@ AMateria::AMateria(AMateria const& copy) : type(copy.type)
 
 AMateria&	AMateria::operator=(const AMateria& copy)
 {
-	if (this != &copy)
-	{
-		this->type = copy.getType();
-	}
+	(void)copy;
 	return (*this);
 }
 
@@ -42,4 +43,9 @@ std::string const&	AMateria::getType() const
 void	AMateria::setType(std::string src)
 {
 	this->type = src;
+}
+
+void		AMateria::use(ICharacter& target)
+{
+	(void)target;
 }

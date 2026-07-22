@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   AMateria.hpp                                       :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: mvignes <mvignes@student.42.fr>            +#+  +:+       +#+        */
+/*   By: vignesmattheu <vignesmattheu@student.42    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/07/17 11:34:15 by mvignes           #+#    #+#             */
-/*   Updated: 2026/07/21 17:08:24 by mvignes          ###   ########.fr       */
+/*   Updated: 2026/07/22 06:47:24 by vignesmatth      ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -24,6 +24,7 @@ protected:
 	std::string	type;
 public:
 	AMateria();
+	AMateria(std::string const & type);
 	AMateria(AMateria const& copy);
 	virtual ~AMateria();
 	AMateria&	operator=(AMateria const& copy);

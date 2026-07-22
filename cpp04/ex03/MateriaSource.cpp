@@ -3,10 +3,85 @@
 /*                                                        :::      ::::::::   */
 /*   MateriaSource.cpp                                  :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: mvignes <mvignes@student.42.fr>            +#+  +:+       +#+        */
+/*   By: vignesmattheu <vignesmattheu@student.42    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/07/21 14:18:29 by mvignes           #+#    #+#             */
-/*   Updated: 2026/07/21 14:18:30 by mvignes          ###   ########.fr       */
+/*   Updated: 2026/07/22 06:37:05 by vignesmatth      ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
+#include "MateriaSource.hpp"
+#include "AMateria.hpp"
+
+MateriaSource::MateriaSource()  : IMateriaSource()
+{
+	this->_Index = 0;
+	for (int i = 0; i < 4; i++)
+		this->_Materias[i] = 0;
+}
+
+MateriaSource::MateriaSource(MateriaSource const& copy) : IMateriaSource()
+{
+	if (this != &copy)
+	{
+		this->_Index = copy._Index;
+		for (int i = 0; i < 4; i++)
+		{
+			if (copy._Materias[i])
+				this->_Materias[i] = copy._Materias[i]->clone();
+			else
+				this->_Materias[i] = 0;
+		}
+	}
+}
+
+MateriaSource::~MateriaSource()
+{
+	for (int i = 0; i < 4; i++)
+		if (this->_Materias[i])
+			delete this->_Materias[i];
+}
+
+MateriaSource&	MateriaSource::operator=(MateriaSource const& copy)
+{
+	if (this != &copy)
+	{
+			for (int i = 0; i < 4; i++)
+			{
+					if (this->_Materias[i])
+							delete this->_Materias[i];
+			}
+			this->_Index = copy._Index;
+			for (int i = 0; i < 4; i++)
+			{
+					if (copy._Materias[i])
+							this->_Materias[i] = copy._Materias[i]->clone();
+					else
+							this->_Materias[i] = 0;
+			}
+	}
+	return (*this);
+}
+
+void	MateriaSource::learnMateria(AMateria* m)
+{
+	for(int i = 0; i < 4; i++)
+	{
+		if (this->_Materias[i] == 0)
+		{
+			this->_Materias[i] = m->clone();
+			break;
+		}
+	}
+	delete m;
+}
+
+AMateria*	MateriaSource::createMateria(std::string const& type)
+{
+	for (int i = 0; i < 4; i++)
+	{
+		if (this->_Materias[i] && this->_Materias[i]->getType() == type)
+			return (this->_Materias[i]->clone());
+	}
+	return (0);
+}
