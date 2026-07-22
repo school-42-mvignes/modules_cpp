@@ -6,7 +6,7 @@
 /*   By: mvignes <mvignes@student.42.fr>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/07/21 14:18:29 by mvignes           #+#    #+#             */
-/*   Updated: 2026/07/22 13:07:01 by mvignes          ###   ########.fr       */
+/*   Updated: 2026/07/22 15:11:03 by mvignes          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -14,7 +14,7 @@
 #include "AMateria.hpp"
 
 /*----------CONSTRUCTEUR----------*/
-MateriaSource::MateriaSource()  : IMateriaSource()
+MateriaSource::MateriaSource() : IMateriaSource()
 {
 	this->_Index = 0;
 	for (int i = 0; i < 4; i++)
@@ -75,7 +75,12 @@ void	MateriaSource::learnMateria(AMateria* m)
 			break;
 		}
 		else if (i == 3)
-			std::cout << RED << GRAS << SOULIGNER "ERROR:" RESET << RED << GRAS << " Materias is full \n" << RESET;
+			std::cout << RED << GRAS << SOULIGNER "ERROR:" RESET << RED << GRAS << " Materias is full\n" << RESET;
+		// else if (i == 3 && this->_Materias[i] != 0)
+		// {
+		// 	std::cout << RED << GRAS << SOULIGNER "ERROR:" RESET << RED << GRAS << " Materials already inisifying\n" << RESET;
+		// 	break;
+		// }
 	}
 	delete m;
 }
@@ -87,5 +92,6 @@ AMateria*	MateriaSource::createMateria(std::string const& type)
 		if (this->_Materias[i] && this->_Materias[i]->getType() == type)
 			return (this->_Materias[i]->clone());
 	}
+	std::cout << "DEBUG\n\n";
 	return (0);
 }

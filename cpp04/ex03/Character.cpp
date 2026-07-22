@@ -6,7 +6,7 @@
 /*   By: mvignes <mvignes@student.42.fr>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/07/21 14:17:53 by mvignes           #+#    #+#             */
-/*   Updated: 2026/07/22 13:03:29 by mvignes          ###   ########.fr       */
+/*   Updated: 2026/07/22 15:17:26 by mvignes          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -101,6 +101,7 @@ void Character::equip(AMateria* m)
 	if (this->getIndex() >= 4)
 	{
 		std::cout << RED << GRAS << SOULIGNER "ERROR:" RESET << RED << GRAS << " Your inventory is full \n" << RESET;
+		delete m;
 		return ;
 	}
 	this->_Iventaire[this->getIndex()] = m;
@@ -118,7 +119,7 @@ void	Character::use(int idx, ICharacter& target)
 {
 	if (idx >= 4 || idx < 0)
 	{
-		std::cout << RED << GRAS << SOULIGNER "ERROR:" RESET << RED << GRAS << " Use tool it's no't inventory \n" << RESET;
+		std::cout << RED << GRAS << SOULIGNER "ERROR:" RESET << RED << GRAS << " You are testing an object that is not in the inventory\n" << RESET;
 		return ;
 	}
 	if (this->_Iventaire[idx])
