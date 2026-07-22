@@ -3,16 +3,17 @@
 /*                                                        :::      ::::::::   */
 /*   MateriaSource.cpp                                  :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: vignesmattheu <vignesmattheu@student.42    +#+  +:+       +#+        */
+/*   By: mvignes <mvignes@student.42.fr>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/07/21 14:18:29 by mvignes           #+#    #+#             */
-/*   Updated: 2026/07/22 06:37:05 by vignesmatth      ###   ########.fr       */
+/*   Updated: 2026/07/22 13:07:01 by mvignes          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "MateriaSource.hpp"
 #include "AMateria.hpp"
 
+/*----------CONSTRUCTEUR----------*/
 MateriaSource::MateriaSource()  : IMateriaSource()
 {
 	this->_Index = 0;
@@ -63,6 +64,7 @@ MateriaSource&	MateriaSource::operator=(MateriaSource const& copy)
 	return (*this);
 }
 
+/*----------UTILS----------*/
 void	MateriaSource::learnMateria(AMateria* m)
 {
 	for(int i = 0; i < 4; i++)
@@ -72,6 +74,8 @@ void	MateriaSource::learnMateria(AMateria* m)
 			this->_Materias[i] = m->clone();
 			break;
 		}
+		else if (i == 3)
+			std::cout << RED << GRAS << SOULIGNER "ERROR:" RESET << RED << GRAS << " Materias is full \n" << RESET;
 	}
 	delete m;
 }

@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   main.cpp                                           :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: vignesmattheu <vignesmattheu@student.42    +#+  +:+       +#+        */
+/*   By: mvignes <mvignes@student.42.fr>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/07/17 11:33:22 by mvignes           #+#    #+#             */
-/*   Updated: 2026/07/22 06:57:10 by vignesmatth      ###   ########.fr       */
+/*   Updated: 2026/07/22 13:38:42 by mvignes          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -20,7 +20,11 @@ int main(void)
 	{
 		std::cout << GRAS << "\nDEBUT TEST AVEC DOGO\n" << RESET;
 		
-		const Dog*	dogo = new Dog();
+		Dog*		dogo = new Dog();
+		Dog*		copy_dog = new Dog(*dogo);
+
+		std::cout << "adress memory is : " << dogo->GetBrain() << '\n';
+		std::cout << "adress memory is : " << copy_dog->GetBrain() << '\n';
 		Brain*		Brain_dogo = dogo->GetBrain();
 
 
@@ -39,12 +43,19 @@ int main(void)
 		
 		// delete Brain_dogo;
 		delete dogo;
+		delete copy_dog;
 		std::cout << GRAS << "\nFIN DES TESTS AVEC DOGO\n\n\n" << RESET;
+
+
 
 
 		std::cout << GRAS << "\n\n\nDEBUT TEST AVEC CATO :\n\n" << RESET;
 		
 		const Cat*	Cato = new Cat();
+		Cat*		copy_Cat = new Cat(*Cato);
+
+		std::cout << "adress memory is : " << Cato->GetBrain() << '\n';
+		std::cout << "adress memory is : " << copy_Cat->GetBrain() << '\n';
 		Brain*		Brain_Cato = Cato->GetBrain();
 
 		std::cout << Cato->getType() << "\n";
@@ -61,8 +72,13 @@ int main(void)
 		brain_cat2->PrintAllIdeas();
 		
 		delete Cato;
+		delete copy_Cat;
 		std::cout << GRAS << "\n\nFIN DES TESTS AVEC CATO\n" << RESET;
 	}
+
+
+
+	std::cout << GREEN << GRAS << "\n\n\nTEST horde :\n" << RESET;
 	{
 		const int	nb_array = 10;
 		Animal*	horde[nb_array];
@@ -84,6 +100,5 @@ int main(void)
 			delete	horde[i];
 		std::cout << GRAS << "FIN DES TESTS AVEC HORDE:\n" << RESET;
 	}
-	
 	return (0);
 }
