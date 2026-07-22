@@ -1,7 +1,7 @@
 NAME		= Materia
 CXX			= c++
 RM			= rm -f
-CXXFLAGS	= -Wall -Wextra -Werror -std=c++98 -I. #-Werror
+CXXFLAGS	= -Wall -Wextra -Werror -std=c++98 -I. -g #-Werror
 
 MAKEFLAGS	+= --no-print-directory
 
