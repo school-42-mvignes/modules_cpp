@@ -3,15 +3,16 @@
 /*                                                        :::      ::::::::   */
 /*   Cure.cpp                                           :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: vignesmattheu <vignesmattheu@student.42    +#+  +:+       +#+        */
+/*   By: mvignes <mvignes@student.42.fr>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/07/21 14:25:07 by mvignes           #+#    #+#             */
-/*   Updated: 2026/07/22 06:54:33 by vignesmatth      ###   ########.fr       */
+/*   Updated: 2026/07/22 09:52:08 by mvignes          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "Cure.hpp"
 
+/*----------CONSTRUCTEUR----------*/
 Cure::Cure() : AMateria("cure") {}
 
 Cure::Cure(Cure const& copy) : AMateria(copy) {}
@@ -26,6 +27,7 @@ Cure&	Cure::operator=(Cure const& copy)
 	return (*this);
 }
 
+/*----------UTILS----------*/
 void	Cure::use(ICharacter& target)
 {
 	std::cout << "* heals " << target.getName() << "'s wounds *\n";

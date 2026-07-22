@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   Dog.hpp                                            :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: vignesmattheu <vignesmattheu@student.42    +#+  +:+       +#+        */
+/*   By: mvignes <mvignes@student.42.fr>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/07/17 11:48:24 by mvignes           #+#    #+#             */
-/*   Updated: 2026/07/20 21:00:30 by vignesmatth      ###   ########.fr       */
+/*   Updated: 2026/07/22 13:25:34 by mvignes          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -28,7 +28,7 @@ public:
 	Dog& operator=(const Dog& copy);
 
 	void		makeSound() const;
-	virtual Brain*		GetBrain() const;
+	Brain*		GetBrain() const;
 };
 
 #endif

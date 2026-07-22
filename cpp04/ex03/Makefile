@@ -1,7 +1,7 @@
-NAME		= Animal
+NAME		= Materia
 CXX			= c++
 RM			= rm -f
-CXXFLAGS	= -Wall -Wextra -Werror -std=c++98 -I.
+CXXFLAGS	= -Wall -Wextra -Werror -std=c++98 -I. #-Werror
 
 MAKEFLAGS	+= --no-print-directory
 
@@ -19,9 +19,7 @@ RESET		= \033[0m
 
 SRCS		= main.cpp\
 			AMateria.cpp\
-			ICharacter.cpp\
 			Character.cpp\
-			IMateriaSource.cpp\
 			MateriaSource.cpp\
 			Ice.cpp\
 			Cure.cpp\

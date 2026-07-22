@@ -3,16 +3,17 @@
 /*                                                        :::      ::::::::   */
 /*   Character.cpp                                      :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: vignesmattheu <vignesmattheu@student.42    +#+  +:+       +#+        */
+/*   By: mvignes <mvignes@student.42.fr>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/07/21 14:17:53 by mvignes           #+#    #+#             */
-/*   Updated: 2026/07/22 00:11:08 by vignesmatth      ###   ########.fr       */
+/*   Updated: 2026/07/22 13:03:29 by mvignes          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "Character.hpp"
 #include "AMateria.hpp"
 
+/*----------CONSTRUCTEUR----------*/
 Character::Character() : ICharacter()
 {
 	_Name = "DEFAULT";
@@ -74,6 +75,7 @@ Character&	Character::operator=(const Character& copy)
 	return (*this);
 }
 
+/*----------UTILS----------*/
 std::string const&	Character::getName() const
 {
 	return (this->_Name);
@@ -97,7 +99,10 @@ void	Character::setIndex(int index)
 void Character::equip(AMateria* m)
 {
 	if (this->getIndex() >= 4)
+	{
+		std::cout << RED << GRAS << SOULIGNER "ERROR:" RESET << RED << GRAS << " Your inventory is full \n" << RESET;
 		return ;
+	}
 	this->_Iventaire[this->getIndex()] = m;
 	this->setIndex(this->getIndex() + 1);
 }
@@ -112,7 +117,10 @@ void Character::unequip(int idx)
 void	Character::use(int idx, ICharacter& target)
 {
 	if (idx >= 4 || idx < 0)
+	{
+		std::cout << RED << GRAS << SOULIGNER "ERROR:" RESET << RED << GRAS << " Use tool it's no't inventory \n" << RESET;
 		return ;
+	}
 	if (this->_Iventaire[idx])
 		this->_Iventaire[idx]->use(target);
 }
