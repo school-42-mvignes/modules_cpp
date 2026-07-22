@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   main.cpp                                           :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: mvignes <mvignes@student.42.fr>            +#+  +:+       +#+        */
+/*   By: vignesmattheu <vignesmattheu@student.42    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/07/17 11:33:22 by mvignes           #+#    #+#             */
-/*   Updated: 2026/07/21 13:37:07 by mvignes          ###   ########.fr       */
+/*   Updated: 2026/07/22 06:57:10 by vignesmatth      ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -64,7 +64,7 @@ int main(void)
 		std::cout << GRAS << "\n\nFIN DES TESTS AVEC CATO\n" << RESET;
 	}
 	{
-		int	nb_array = 10;
+		const int	nb_array = 10;
 		Animal*	horde[nb_array];
 
 		std::cout << GRAS << "\nCreation de la horde la premiere moitier de la horde:\n" << RESET;

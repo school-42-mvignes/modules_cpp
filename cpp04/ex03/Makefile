@@ -23,6 +23,8 @@ SRCS		= main.cpp\
 			Character.cpp\
 			IMateriaSource.cpp\
 			MateriaSource.cpp\
+			Ice.cpp\
+			Cure.cpp\
 
 
 OBJS		= $(SRCS:.cpp=.o)

@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   Ice.hpp                                            :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: mvignes <mvignes@student.42.fr>            +#+  +:+       +#+        */
+/*   By: vignesmattheu <vignesmattheu@student.42    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/07/21 14:24:40 by mvignes           #+#    #+#             */
-/*   Updated: 2026/07/21 16:35:31 by mvignes          ###   ########.fr       */
+/*   Updated: 2026/07/22 06:40:29 by vignesmatth      ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -18,8 +18,6 @@
 
 class Ice : public AMateria
 {
-private:
-	unsigned int	_index;
 public:
 	Ice();
 	Ice(Ice const& copy);

@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   MateriaSource.hpp                                  :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: mvignes <mvignes@student.42.fr>            +#+  +:+       +#+        */
+/*   By: vignesmattheu <vignesmattheu@student.42    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/07/21 14:18:35 by mvignes           #+#    #+#             */
-/*   Updated: 2026/07/21 16:34:43 by mvignes          ###   ########.fr       */
+/*   Updated: 2026/07/22 06:34:03 by vignesmatth      ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -21,28 +21,16 @@ class	AMateria;
 class MateriaSource : public IMateriaSource
 {
 private:
-	/* data */
+	AMateria*		_Materias[4];
+	unsigned int	_Index;
 public:
 	MateriaSource();
 	MateriaSource(MateriaSource const& copy);
 	~MateriaSource();
 	MateriaSource&	operator=(MateriaSource const& copy);
 
-	void		learnMateria(AMateria*);
+	void		learnMateria(AMateria* m);
 	AMateria*	createMateria(std::string const & type);
 };
-
-MateriaSource::MateriaSource()  : IMateriaSource() {}
-
-MateriaSource::MateriaSource(MateriaSource const& copy) : IMateriaSource()
-{}
-MateriaSource::~MateriaSource() {}
-
-MateriaSource&	MateriaSource::operator=(MateriaSource const& copy)
-{
-	// if (this != &copy)
-		// this->
-	// jsp se que je dois copier
-}
 
 #endif

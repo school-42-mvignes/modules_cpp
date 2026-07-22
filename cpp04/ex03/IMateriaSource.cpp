@@ -3,23 +3,12 @@
 /*                                                        :::      ::::::::   */
 /*   IMateriaSource.cpp                                 :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: mvignes <mvignes@student.42.fr>            +#+  +:+       +#+        */
+/*   By: vignesmattheu <vignesmattheu@student.42    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/07/17 11:48:24 by mvignes           #+#    #+#             */
-/*   Updated: 2026/07/21 17:13:18 by mvignes          ###   ########.fr       */
+/*   Updated: 2026/07/22 00:14:46 by vignesmatth      ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "IMateriaSource.hpp"
 
-IMateriaSource::IMateriaSource() {}
-
-void	learnMateria(AMateria*)
-{
-	// comprend un AMateria
-}
-
-AMateria*	createMateria(std::string const& type)
-{
-	// creer un AMateria
-}
