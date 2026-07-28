@@ -6,7 +6,7 @@
 /*   By: mvignes <mvignes@student.42.fr>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/05/25 10:46:10 by mvignes           #+#    #+#             */
-/*   Updated: 2026/07/28 16:03:00 by mvignes          ###   ########.fr       */
+/*   Updated: 2026/07/28 16:28:11 by mvignes          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -54,18 +54,32 @@ void	PhoneBook::addContact(void)
 	std:: cout << "First name: ";
 	while ((!std::getline(std::cin, first) || first.empty()) && !std::cin.eof())
 		std:: cout << "select correct value" << std::endl << "First name: ";
+	if (first.empty())
+		return ;
+
 	std:: cout << "Last name: ";
 	while ((!getline(std::cin, last) || last.empty()) && !std::cin.eof())
 		std:: cout << "select correct value" << std::endl << "Last name: ";
+	if (last.empty())
+		return ;
+
 	std:: cout << "Nickname : ";
 	while ((!getline(std::cin, nick) || nick.empty()) && !std::cin.eof())
 		std:: cout << "select correct value" << std::endl << "Nickname : ";
+	if (nick.empty())
+		return ;
+
 	std:: cout << "Phone nubmer: ";
 	while ((!getline(std::cin, phone) || phone.empty() || !goodValuePhoneNumber(phone)) && !std::cin.eof())
 		std:: cout << "select correct value" << std::endl << "Phone nubmer: ";
+	if (phone.empty())
+		return ;
+
 	std:: cout << "Darkest secret: ";
 	while ((!getline(std::cin, secret) || secret.empty()) && !std::cin.eof())
 		std:: cout << "select correct value" << std::endl << "Darkest secret: ";
+	if (secret.empty())
+		return ;
 	_contacts[_index % 8].setContact(first, last, nick, phone, secret);
 	_count++;
 	_index++;
