@@ -6,7 +6,7 @@
 /*   By: mvignes <mvignes@student.42.fr>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/05/23 18:11:18 by mvignes           #+#    #+#             */
-/*   Updated: 2026/06/29 17:42:12 by mvignes          ###   ########.fr       */
+/*   Updated: 2026/07/28 15:42:29 by mvignes          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -22,7 +22,7 @@ void	Contact::setContact(const std::string& firstName, const std::string& lastNa
 	setDarkestSecret(darkestSecret);
 }
 
-void	Contact::Print_One_Contact()
+void	Contact::printOneContact()
 {
 	std:: cout << "First name = " << getFirstName() << std::endl;
 	std:: cout << "Last name = " << getLastName() << std::endl;
@@ -32,7 +32,7 @@ void	Contact::Print_One_Contact()
 	std:: cout << std::endl;
 }
 
-void	Contact::Print_One_Contact_Search()
+void	Contact::printOneContactSearch()
 {
 	std::string	first = getFirstName();
 	if (first.length() > 10)

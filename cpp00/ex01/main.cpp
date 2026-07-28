@@ -6,7 +6,7 @@
 /*   By: mvignes <mvignes@student.42.fr>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/05/24 16:05:08 by mvignes           #+#    #+#             */
-/*   Updated: 2026/06/01 18:27:14 by mvignes          ###   ########.fr       */
+/*   Updated: 2026/07/28 15:41:02 by mvignes          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -23,9 +23,9 @@ int	main(void)
 		if (!std::getline(std::cin, input))
 			break ;
 		if (input == "ADD")
-			book.Add_Contact();
+			book.addContact();
 		else if (input == "SEARCH")
-			book.Search();
+			book.search();
 		else if (input == "EXIT")
 			break ;
 	}
