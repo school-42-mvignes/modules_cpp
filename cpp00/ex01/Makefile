@@ -18,8 +18,8 @@ RESET		= \033[0m
 
 
 SRCS		= main.cpp\
-			phonebook.cpp\
-			contact.cpp\
+			Phonebook.cpp\
+			Contact.cpp\
 
 OBJS		= $(SRCS:.cpp=.o)
 
