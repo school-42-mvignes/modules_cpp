@@ -25,8 +25,8 @@ public:
 	Weapon(std::string name);
 	~Weapon();
 
-	void		setType(std::string name);
-	std::string	getType();
+	void				setType(std::string name);
+	const std::string&	getType() const;
 };
 
 #endif

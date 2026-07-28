@@ -71,21 +71,25 @@ void	Harl::setError(std::string str)
 
 void	Harl::debug( void )
 {
+	std::cout << "[ DEBUG ]" << std::endl;
 	std::cout << _debug << std::endl;
 }
 
 void	Harl::info( void )
 {
+	std::cout << "[ INFO ]" << std::endl;
 	std::cout << _info << std::endl;
 }
 
 void	Harl::warning( void )
 {
+	std::cout << "[ WARNING ]" << std::endl;
 	std::cout << _warning << std::endl;
 }
 
 void	Harl::error( void )
 {
+	std::cout << "[ ERROR ]" << std::endl;
 	std::cout << _error << std::endl;
 }
 
@@ -93,25 +97,28 @@ void	Harl::complain( std::string level )
 {
 	std::string levels[4] = {"DEBUG", "INFO", "WARNING", "ERROR"};
 	std::string::size_type	i = 0;
-	while (levels[i] != level && i < 4)
+	while (i < 4 && levels[i] != level)
 		i++;
 	// std::cout << "i est egal a: " << i << std::endl;
 	switch (i)
 	{
 	case 0: // DEBUG
 			(this->Harl::debug)();
+			std::cout << std::endl;
 		/* fall through */
 	case 1: // INFO
 			(this->Harl::info)();
+			std::cout << std::endl;
 		/* fall through */
 	case 2: // WARNING
 			(this->Harl::warning)();
+			std::cout << std::endl;
 		/* fall through */
 	case 3: // ERROR
 			(this->Harl::error)();
 		break;
 	default:
-			std::cout << "error name level\n";
+			std::cout << "[ Probably complaining about insignificant problems ]" << std::endl;
 		break;
 	}
 }

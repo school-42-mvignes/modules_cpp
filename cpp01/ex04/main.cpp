@@ -63,7 +63,7 @@ int main(int ac, char **av)
 	while (getline(file, line))
 	{
 		buf += line;
-		if (!std::cin.eof())
+		if (!file.eof())
 			buf += '\n';
 	}
 	file.close();

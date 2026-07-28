@@ -92,6 +92,6 @@ AMateria*	MateriaSource::createMateria(std::string const& type)
 		if (this->_Materias[i] && this->_Materias[i]->getType() == type)
 			return (this->_Materias[i]->clone());
 	}
-	std::cout << "DEBUG\n\n";
+	// std::cout << "DEBUG\n\n";
 	return (0);
 }

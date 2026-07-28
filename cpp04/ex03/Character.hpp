@@ -31,7 +31,6 @@ class AMateria;
 class Character : public ICharacter
 {
 protected:
-	unsigned int	_Index;
 	std::string		_Name;
 	AMateria*		_Iventaire[4];
 public:
@@ -43,8 +42,6 @@ public:
 
 	void				setName(std::string name);
 	std::string const &	getName() const;
-	void				setIndex(int index);
-	int					getIndex();
 
 	void equip(AMateria* m);
 	void unequip(int idx);

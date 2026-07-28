@@ -12,6 +12,8 @@
 
 #include "contact.hpp"
 #include "phonebook.hpp"
+#include <cstdlib>
+#include <cctype>
 
 PhoneBook::PhoneBook()
 	: _contacts()
@@ -98,12 +100,15 @@ void	PhoneBook::Search(void)
 	while ((!getline(std::cin, search) || search.empty()) && !std::cin.eof())
 		std:: cout << "selec correct value" << std::endl << "Selec the index: ";
 
-	if (search.length() > 1 && !isdigit(search[0]))
+	for (size_t i = 0; i < search.length(); i++)
 	{
-		std::cout << "Invalide index" << std::endl;
-		return ;
+		if (!isdigit(search[i]))
+		{
+			std::cout << "Invalide index" << std::endl;
+			return ;
+		}
 	}
-	int index = search[0] - '0';
+	int index = std::atoi(search.c_str());
 	if (index >= _count || index < 0)
 	{
 		std::cout << "Invalide index" << std::endl;

@@ -19,8 +19,8 @@
 class Point
 {
 private:
-	Fixed	x;
-	Fixed	y;
+	Fixed const	x;
+	Fixed const	y;
 
 public:
 	Point();
@@ -28,8 +28,8 @@ public:
 	Point(const float& xx, const float &yy);
 	Point(const Point& copy);
 	~Point();
-	Fixed	getValueX();
-	Fixed	getValueY();
+	Fixed	getValueX() const;
+	Fixed	getValueY() const;
 	void	setValueX(float xx);
 	void	setValueY(float yy);
 	Point&	operator=(const Point& copy);
