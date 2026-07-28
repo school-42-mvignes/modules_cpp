@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   bsp.cpp                                            :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: mvignes <mvignes@student.42.fr>            +#+  +:+       +#+        */
+/*   By: vignesmattheu <vignesmattheu@student.42    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/07/09 13:31:42 by mvignes           #+#    #+#             */
-/*   Updated: 2026/07/12 14:42:27 by mvignes          ###   ########.fr       */
+/*   Updated: 2026/07/28 11:18:21 by vignesmatth      ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -48,8 +48,7 @@ bool	bsp( Point const a, Point const b, Point const c, Point const point)
 
 	if (xbc == 0.0f || axc == 0.0f || abx == 0.0f)
 		return (false);
-
-	if (area_triangle == (xbc + axc + abx))
+	if (std::abs(area_triangle - (xbc + axc + abx)) < 0.01f)
 		return (true);
 	return (false);
 }

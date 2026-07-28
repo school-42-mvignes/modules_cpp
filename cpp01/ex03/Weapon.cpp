@@ -22,7 +22,7 @@ void	Weapon::setType(std::string name)
 	_name = name;
 }
 
-std::string	Weapon::getType()
+const std::string&	Weapon::getType() const
 {
 	return (_name);
 }

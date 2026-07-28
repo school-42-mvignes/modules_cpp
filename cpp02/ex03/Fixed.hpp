@@ -44,10 +44,10 @@ public:
 	Fixed	operator-(const Fixed& fixe) const;
 	Fixed	operator*(const Fixed& fixe) const;
 	Fixed	operator/(const Fixed& fixe) const;
-	static const Fixed	max(Fixed& fixe1, Fixed& fixe2);
-	static const Fixed	min(Fixed& fixe1, Fixed& fixe2);
-	static const Fixed	max(const Fixed& fixe1, const Fixed& fixe2);
-	static const Fixed	min(const Fixed& fixe1, const Fixed& fixe2);
+	static Fixed&		max(Fixed& fixe1, Fixed& fixe2);
+	static Fixed&		min(Fixed& fixe1, Fixed& fixe2);
+	static const Fixed&	max(const Fixed& fixe1, const Fixed& fixe2);
+	static const Fixed&	min(const Fixed& fixe1, const Fixed& fixe2);
 	~Fixed();
 	
 	int		getRawBits(void) const;

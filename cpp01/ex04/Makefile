@@ -1,7 +1,7 @@
 NAME		= Sed
 CXX			= c++
 RM			= rm -f
-CXXFLAGS	= -std=c++11 -I. #-Wall -Wextra -Werror
+CXXFLAGS	= -Wall -Wextra -Werror -std=c++98 -I.
 
 MAKEFLAGS	+= --no-print-directory
 

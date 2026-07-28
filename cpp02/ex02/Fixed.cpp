@@ -102,33 +102,29 @@ bool	Fixed::operator!=(const Fixed &fixe) const
 
 /*----------OPERATOR-MIN/MAX----------*/
 
-const Fixed	Fixed::max(const Fixed& fixe1, const Fixed& fixe2)
+const Fixed&	Fixed::max(const Fixed& fixe1, const Fixed& fixe2)
 {
-
 	if (fixe1 < fixe2)
 		return (fixe2);
 	return (fixe1);
 }
 
-const Fixed	Fixed::max(Fixed& fixe1, Fixed& fixe2)
+Fixed&	Fixed::max(Fixed& fixe1, Fixed& fixe2)
 {
-
 	if (fixe1 < fixe2)
 		return (fixe2);
 	return (fixe1);
 }
 
-const Fixed	Fixed::min(const Fixed& fixe1, const Fixed& fixe2)
+const Fixed&	Fixed::min(const Fixed& fixe1, const Fixed& fixe2)
 {
-
 	if (fixe1 < fixe2)
 		return (fixe1);
 	return (fixe2);
 }
 
-const Fixed	Fixed::min(Fixed& fixe1, Fixed& fixe2)
+Fixed&	Fixed::min(Fixed& fixe1, Fixed& fixe2)
 {
-
 	if (fixe1 < fixe2)
 		return (fixe1);
 	return (fixe2);

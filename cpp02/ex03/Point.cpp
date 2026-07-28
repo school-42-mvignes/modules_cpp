@@ -11,25 +11,15 @@
 /* ************************************************************************** */
 
 #include "Point.hpp"
+#include <new>
 
 Point::Point() : x(0), y(0) {}
 
-Point::Point(const Fixed& xx, const Fixed& yy)
-{
-	x = xx;
-	y = yy;
-}
+Point::Point(const Fixed& xx, const Fixed& yy) : x(xx), y(yy) {}
 
-Point::Point(const float& xx, const float &yy)
-{
-	x = xx;
-	y = yy;
-}
+Point::Point(const float& xx, const float &yy) : x(xx), y(yy) {}
 
-Point::Point(const Point& copy)
-{
-	*this = copy;
-}
+Point::Point(const Point& copy) : x(copy.x), y(copy.y) {}
 
 Point::~Point() {}
 
@@ -37,30 +27,30 @@ Point	&Point::operator=(const Point& copy)
 {
 	if (this != &copy)
 	{
-		x = copy.x;
-		y = copy.y;
+		this->~Point();
+		new (this) Point(copy);
 	}
 	return (*this);
 }
 
-Fixed	Point::getValueX()
+Fixed	Point::getValueX() const
 {
 	return (this->x);
 }
 
-Fixed	Point::getValueY()
+Fixed	Point::getValueY() const
 {
 	return (this->y);
 }
 
 void	Point::setValueX(float xx)
 {
-	Fixed	tmp(xx);
-	this->x = tmp;
+	Point	tmp(xx, this->y.toFloat());
+	*this = tmp;
 }
 
 void	Point::setValueY(float yy)
 {
-	Fixed	tmp(yy);
-	this->y = tmp;
+	Point	tmp(this->x.toFloat(), yy);
+	*this = tmp;
 }

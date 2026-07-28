@@ -17,7 +17,6 @@
 Character::Character() : ICharacter()
 {
 	_Name = "DEFAULT";
-	_Index = 0;
 	for (int i = 0; i < 4; i++)
 		this->_Iventaire[i] = 0;
 }
@@ -25,7 +24,6 @@ Character::Character() : ICharacter()
 Character::Character(std::string name) : ICharacter()
 {
 	_Name = name;
-	_Index = 0;
 	for (int i = 0; i < 4; i++)
 		this->_Iventaire[i] = 0;
 }
@@ -35,7 +33,6 @@ Character::Character(Character const& copy) : ICharacter()
 	if (this != &copy)
 	{
 		this->_Name = copy._Name;
-		this->_Index = copy._Index;
 		for (int i = 0; i < 4; i++)
 		{
 			if (copy._Iventaire[i])
@@ -63,7 +60,6 @@ Character&	Character::operator=(const Character& copy)
 							delete this->_Iventaire[i];
 			}
 			this->_Name = copy._Name;
-			this->_Index = copy._Index;
 			for (int i = 0; i < 4; i++)
 			{
 					if (copy._Iventaire[i])
@@ -86,26 +82,18 @@ void	Character::setName(std::string name)
 	this->_Name = name;
 }
 
-int	Character::getIndex()
-{
-	return (this->_Index);
-}
-
-void	Character::setIndex(int index)
-{
-	this->_Index = index;
-}
-
 void Character::equip(AMateria* m)
 {
-	if (this->getIndex() >= 4)
+	for (int i = 0; i < 4; i++)
 	{
-		std::cout << RED << GRAS << SOULIGNER "ERROR:" RESET << RED << GRAS << " Your inventory is full \n" << RESET;
-		delete m;
-		return ;
+		if (this->_Iventaire[i] == 0)
+		{
+			this->_Iventaire[i] = m;
+			return ;
+		}
 	}
-	this->_Iventaire[this->getIndex()] = m;
-	this->setIndex(this->getIndex() + 1);
+	std::cout << RED << GRAS << SOULIGNER "ERROR:" RESET << RED << GRAS << " Your inventory is full \n" << RESET;
+	delete m;
 }
 
 void Character::unequip(int idx)

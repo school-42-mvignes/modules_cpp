@@ -94,18 +94,18 @@ void	ClapTrap::attack(const std::string& target)
 	if (this->getEnergyPoints() <= 0 || this->getHitPoints() <= 0)
 		return ;
 	this->setEnergyPoints(this->getEnergyPoints() - 1);
-	std::cout << MAGENTA << "Claptrap " << GRAS << this->getName() << RESET << " attacks " << target << ", causing " << this->getAttackDamage() << " points of damage!\n";
+	std::cout << MAGENTA << "ClapTrap " << GRAS << this->getName() << RESET << " attacks " << target << ", causing " << this->getAttackDamage() << " points of damage!\n";
 }
 
 void	ClapTrap::takeDamage(unsigned int amount)
 {
 	if (this->getHitPoints() <= 0)
 		return ;
-	std::cout << MAGENTA << "Claptrap " << GRAS << this->getName() << RESET << " take " << amount << " points of damage!\n";
+	std::cout << MAGENTA << "ClapTrap " << GRAS << this->getName() << RESET << " take " << amount << " points of damage!\n";
 	if (amount >= (unsigned int)this->getHitPoints())
 	{
 		this->setHitPoints(0);
-		std::cout << MAGENTA << "Claptrap " << GRAS << this->getName() << RESET << " is dead\n";
+		std::cout << MAGENTA << "ClapTrap " << GRAS << this->getName() << RESET << " is dead\n";
 	}
 	else
 		this->setHitPoints(this->getHitPoints() - (int)amount);
@@ -113,9 +113,9 @@ void	ClapTrap::takeDamage(unsigned int amount)
 
 void	ClapTrap::beRepaired(unsigned int amount)
 {
-	if (this->getEnergyPoints() <= 0)
+	if (this->getEnergyPoints() <= 0 || this->getHitPoints() <= 0)
 		return ;
 	this->setEnergyPoints(this->getEnergyPoints() - 1);
-	std::cout << MAGENTA << "Claptrap " << GRAS << this->getName() << RESET << " repaired " << amount << " hit points!\n";
+	std::cout << MAGENTA << "ClapTrap " << GRAS << this->getName() << RESET << " repaired " << amount << " hit points!\n";
 	this->setHitPoints(this->getHitPoints() + amount);
 }
