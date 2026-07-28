@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   phonebook.cpp                                      :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: vignesmattheu <vignesmattheu@student.42    +#+  +:+       +#+        */
+/*   By: mvignes <mvignes@student.42.fr>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/05/25 10:46:10 by mvignes           #+#    #+#             */
-/*   Updated: 2026/07/16 12:31:45 by vignesmatth      ###   ########.fr       */
+/*   Updated: 2026/07/28 15:56:56 by mvignes          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -25,8 +25,25 @@ PhoneBook::PhoneBook()
 PhoneBook::~PhoneBook()
 {
 }
+static bool	goodValuePhoneNumber(std::string phone)
+{
+	for (int i = 0; phone[i]; i++)
+	{
+		if (!phone[i])
+			break;
+		if (!isdigit(phone[i]))
+		{
+			if (phone[i] != '.')
+			{
+				std::cout << "Error phone number\n";
+				return (false);
+			}
+		}
+	}
+	return (true);
+}
 
-void	PhoneBook::Add_Contact(void)
+void	PhoneBook::addContact(void)
 {
 	std::string	first;
 	std::string	last;
@@ -36,19 +53,19 @@ void	PhoneBook::Add_Contact(void)
 
 	std:: cout << "First name: ";
 	while ((!std::getline(std::cin, first) || first.empty()) && !std::cin.eof())
-		std:: cout << "selec correct value" << std::endl << "First name: ";
+		std:: cout << "select correct value" << std::endl << "First name: ";
 	std:: cout << "Last name: ";
 	while ((!getline(std::cin, last) || last.empty()) && !std::cin.eof())
-		std:: cout << "selec correct value" << std::endl << "Last name: ";
+		std:: cout << "select correct value" << std::endl << "Last name: ";
 	std:: cout << "Nickname : ";
 	while ((!getline(std::cin, nick) || nick.empty()) && !std::cin.eof())
-		std:: cout << "selec correct value" << std::endl << "Nickname : ";
+		std:: cout << "select correct value" << std::endl << "Nickname : ";
 	std:: cout << "Phone nubmer: ";
-	while ((!getline(std::cin, phone) || phone.empty()) && !std::cin.eof())
-		std:: cout << "selec correct value" << std::endl << "Phone nubmer: ";
+	while ((!getline(std::cin, phone) || phone.empty() || !goodValuePhoneNumber(phone)) && !std::cin.eof())
+		std:: cout << "select correct value" << std::endl << "Phone nubmer: ";
 	std:: cout << "Darkest secret: ";
 	while ((!getline(std::cin, secret) || secret.empty()) && !std::cin.eof())
-		std:: cout << "selec correct value" << std::endl << "Darkest secret: ";
+		std:: cout << "select correct value" << std::endl << "Darkest secret: ";
 	_contacts[_index % 8].setContact(first, last, nick, phone, secret);
 	_count++;
 	_index++;
@@ -56,7 +73,7 @@ void	PhoneBook::Add_Contact(void)
 		_count = 8;
 }
 
-void	PhoneBook::Print_All_Contact(void)
+void	PhoneBook::printAllContact(void)
 {
 	for (int i = 0; i < 8;i++)
 	{
@@ -70,12 +87,12 @@ void	PhoneBook::Print_All_Contact(void)
 	}
 }
 
-Contact	PhoneBook::Search_Contact(int i)
+Contact	PhoneBook::searchContact(int i)
 {
 	return (_contacts[i]);
 }
 
-void	PhoneBook::Search(void)
+void	PhoneBook::search(void)
 {
 	if (!_count)
 	{
@@ -92,14 +109,17 @@ void	PhoneBook::Search(void)
 	for (int index = 0; index < _count; index++)
 	{
 		std:: cout << "*" << std::setw(10) << index << "|";
-		_contacts[index].Print_One_Contact_Search();
+		_contacts[index].printOneContactSearch();
 	}
 	std:: cout << "*********************************************" << std::endl;
 
-	std::cout << "Selec the index: ";
-	while ((!getline(std::cin, search) || search.empty()) && !std::cin.eof())
-		std:: cout << "selec correct value" << std::endl << "Selec the index: ";
-
+	std::cout << "Select the index: ";
+	while ((!getline(std::cin, search) || search.empty()) && std::cin.eof())
+	{
+		if (std::cin.eof())
+			return ;
+		std:: cout << "select correct value" << std::endl << "Select the index: ";
+	}
 	for (size_t i = 0; i < search.length(); i++)
 	{
 		if (!isdigit(search[i]))
@@ -111,9 +131,9 @@ void	PhoneBook::Search(void)
 	int index = std::atoi(search.c_str());
 	if (index >= _count || index < 0)
 	{
-		std::cout << "Invalide index" << std::endl;
+		std::cout << "Invalid index" << std::endl;
 		return ;
 	}
 	else
-		_contacts[index].Print_One_Contact();
+		_contacts[index].printOneContact();
 }

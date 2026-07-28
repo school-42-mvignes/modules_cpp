@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   contact.hpp                                        :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: vignesmattheu <vignesmattheu@student.42    +#+  +:+       +#+        */
+/*   By: mvignes <mvignes@student.42.fr>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/05/24 16:04:28 by mvignes           #+#    #+#             */
-/*   Updated: 2026/07/14 09:30:28 by vignesmatth      ###   ########.fr       */
+/*   Updated: 2026/07/28 15:42:39 by mvignes          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -27,8 +27,8 @@ class Contact
 		void			setNickName(const std::string& nickName);
 		void			setPhoneNumber(const std::string& phoneNumber);
 		void			setDarkestSecret(const std::string& darkestSecret);
-		void			Print_One_Contact_Search();
-		void			Print_One_Contact();
+		void			printOneContactSearch();
+		void			printOneContact();
 
 		// std::string		getAllContact();
 
