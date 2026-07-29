@@ -6,7 +6,7 @@
 /*   By: mvignes <mvignes@student.42.fr>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/07/21 14:18:03 by mvignes           #+#    #+#             */
-/*   Updated: 2026/07/22 13:00:37 by mvignes          ###   ########.fr       */
+/*   Updated: 2026/07/29 12:48:34 by mvignes          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -42,6 +42,7 @@ public:
 
 	void				setName(std::string name);
 	std::string const &	getName() const;
+	AMateria*			getAmateria(int index);
 
 	void equip(AMateria* m);
 	void unequip(int idx);

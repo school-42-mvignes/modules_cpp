@@ -6,7 +6,7 @@
 /*   By: mvignes <mvignes@student.42.fr>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/06/04 20:14:21 by mvignes           #+#    #+#             */
-/*   Updated: 2026/07/29 12:13:37 by mvignes          ###   ########.fr       */
+/*   Updated: 2026/07/29 12:18:05 by mvignes          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -71,25 +71,25 @@ void	Harl::setError(std::string str)
 
 void	Harl::debug( void )
 {
-	std::cout << "[ DEBUG ]" << std::endl;
+	std::cout << BLUE << GRAS << "[ DEBUG ]" << RESET << std::endl;
 	std::cout << _debug << std::endl;
 }
 
 void	Harl::info( void )
 {
-	std::cout << "[ INFO ]" << std::endl;
+	std::cout << BLUE << GRAS << "[ INFO ]" << RESET << std::endl;
 	std::cout << _info << std::endl;
 }
 
 void	Harl::warning( void )
 {
-	std::cout << "[ WARNING ]" << std::endl;
+	std::cout<< BLUE << GRAS  << "[ WARNING ]" << RESET << std::endl;
 	std::cout << _warning << std::endl;
 }
 
 void	Harl::error( void )
 {
-	std::cout << "[ ERROR ]" << std::endl;
+	std::cout << BLUE << GRAS << "[ ERROR ]" << RESET << std::endl;
 	std::cout << _error << std::endl;
 }
 

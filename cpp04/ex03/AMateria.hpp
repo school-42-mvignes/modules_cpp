@@ -6,7 +6,7 @@
 /*   By: mvignes <mvignes@student.42.fr>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/07/17 11:34:15 by mvignes           #+#    #+#             */
-/*   Updated: 2026/07/22 13:00:39 by mvignes          ###   ########.fr       */
+/*   Updated: 2026/07/29 12:45:46 by mvignes          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -41,6 +41,7 @@ public:
 
 	std::string const&	getType() const;
 	void				setType(std::string type);
+	// AMateria&			getAmateria(AMateria& src);
 	virtual AMateria*	clone() const = 0;
 	virtual void		use(ICharacter& target);
 };
