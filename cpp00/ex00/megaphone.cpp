@@ -6,7 +6,7 @@
 /*   By: mvignes <mvignes@student.42.fr>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/05/23 15:45:33 by mvignes           #+#    #+#             */
-/*   Updated: 2026/07/28 15:18:46 by mvignes          ###   ########.fr       */
+/*   Updated: 2026/07/29 11:44:31 by mvignes          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -26,6 +26,7 @@ int main(int ac, char **av)
 	while (i < ac)
 	{
 		std::string	str = av[i++];
+		j = 0;
 		while (j < str.length())
 			std::cout << (char)std::toupper(str[j++]);
 	}
