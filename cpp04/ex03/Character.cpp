@@ -6,7 +6,7 @@
 /*   By: mvignes <mvignes@student.42.fr>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/07/21 14:17:53 by mvignes           #+#    #+#             */
-/*   Updated: 2026/07/22 15:17:26 by mvignes          ###   ########.fr       */
+/*   Updated: 2026/07/29 12:48:39 by mvignes          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -77,6 +77,12 @@ std::string const&	Character::getName() const
 	return (this->_Name);
 }
 
+AMateria*	Character::getAmateria(int index)
+{
+	return (this->_Iventaire[index]);
+}
+
+
 void	Character::setName(std::string name)
 {
 	this->_Name = name;
@@ -93,13 +99,16 @@ void Character::equip(AMateria* m)
 		}
 	}
 	std::cout << RED << GRAS << SOULIGNER "ERROR:" RESET << RED << GRAS << " Your inventory is full \n" << RESET;
-	delete m;
+	// delete m; // <----- Amodifier car pas bon // faire un getamateria pour le recupere avant de le delete
 }
 
 void Character::unequip(int idx)
 {
 	if (idx >= 4 || idx < 0)
+	{
+		std::cout << RED << GRAS << SOULIGNER "ERROR:" RESET << RED << GRAS << " Your index unequip inventory it's not correct \n" << RESET;
 		return ;
+	}
 	this->_Iventaire[idx] = NULL;
 }
 

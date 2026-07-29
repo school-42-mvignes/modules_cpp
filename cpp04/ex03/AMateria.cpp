@@ -6,7 +6,7 @@
 /*   By: mvignes <mvignes@student.42.fr>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/07/17 11:34:15 by mvignes           #+#    #+#             */
-/*   Updated: 2026/07/22 09:51:21 by mvignes          ###   ########.fr       */
+/*   Updated: 2026/07/29 12:45:51 by mvignes          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -40,6 +40,11 @@ std::string const&	AMateria::getType() const
 {
 	return (this->type);
 }
+
+// AMateria&	AMateria::getAmateria(AMateria& src)
+// {
+// 	return (*this);
+// }
 
 void	AMateria::setType(std::string src)
 {

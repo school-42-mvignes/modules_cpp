@@ -6,7 +6,7 @@
 /*   By: mvignes <mvignes@student.42.fr>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/06/04 20:10:24 by mvignes           #+#    #+#             */
-/*   Updated: 2026/07/29 12:13:41 by mvignes          ###   ########.fr       */
+/*   Updated: 2026/07/29 12:17:11 by mvignes          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -15,6 +15,13 @@
 
 #include <iostream>
 #include <string>
+# define BLUE "\033[0;34m"
+# define GREEN "\033[0;32m"
+# define CYAN "\033[0;36m"
+# define MAGENTA "\033[0;35m"
+# define GRAS "\033[1m"
+# define SOMBRE "\033[2m"
+# define RESET "\033[0m"
 
 class Harl
 {
