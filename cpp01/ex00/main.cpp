@@ -6,7 +6,7 @@
 /*   By: mvignes <mvignes@student.42.fr>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/06/02 18:15:52 by mvignes           #+#    #+#             */
-/*   Updated: 2026/06/02 18:56:03 by mvignes          ###   ########.fr       */
+/*   Updated: 2026/07/29 11:52:27 by mvignes          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -15,15 +15,18 @@
 int	main(void)
 {
 	{
-		std::cout << "create newZombie:" << std::endl;
+		std::cout << BLUE << GRAS  << "create newZombie:\n" << RESET;
 		Zombie *z = newZombie("Bob");
 		z->announce();
 		delete z;
+		std::cout << GREEN << GRAS << "End of the test newZombie\n" << RESET;
 	}
 
 	{
-		std::cout << std::endl << "create Zombie:" << std::endl;
+		std::cout << std::endl << BLUE << GRAS << "create Zombie:\n" << RESET;
 		randomChump("Charlie");
+		std::cout << GREEN << GRAS << "End of the test randomChump\n" << RESET;
 	}
+	std::cout << GREEN << GRAS << "End of the test\n" << RESET;
 	return (0);
 }

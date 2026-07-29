@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   Weapon.hpp                                         :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: vignesmattheu <vignesmattheu@student.42    +#+  +:+       +#+        */
+/*   By: mvignes <mvignes@student.42.fr>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/06/02 20:22:53 by mvignes           #+#    #+#             */
-/*   Updated: 2026/07/14 09:30:41 by vignesmatth      ###   ########.fr       */
+/*   Updated: 2026/07/29 11:59:27 by mvignes          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -19,13 +19,13 @@
 class Weapon
 {
 private:
-	std::string	_name;
+	std::string	type;
 
 public:
-	Weapon(std::string name);
+	Weapon(std::string value);
 	~Weapon();
 
-	void				setType(std::string name);
+	void				setType(std::string value);
 	const std::string&	getType() const;
 };
 

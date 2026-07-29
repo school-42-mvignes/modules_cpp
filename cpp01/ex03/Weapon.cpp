@@ -6,23 +6,23 @@
 /*   By: mvignes <mvignes@student.42.fr>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/06/02 20:22:37 by mvignes           #+#    #+#             */
-/*   Updated: 2026/06/15 12:58:09 by mvignes          ###   ########.fr       */
+/*   Updated: 2026/07/29 11:59:43 by mvignes          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "Weapon.hpp"
 
-Weapon::Weapon(std::string name): _name(name) {}
+Weapon::Weapon(std::string value): type(value) {}
 
 Weapon::~Weapon()
 {}
 
-void	Weapon::setType(std::string name)
+void	Weapon::setType(std::string value)
 {
-	_name = name;
+	type = value;
 }
 
 const std::string&	Weapon::getType() const
 {
-	return (_name);
+	return (type);
 }

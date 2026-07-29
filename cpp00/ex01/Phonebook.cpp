@@ -6,7 +6,7 @@
 /*   By: mvignes <mvignes@student.42.fr>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/05/25 10:46:10 by mvignes           #+#    #+#             */
-/*   Updated: 2026/07/28 16:28:11 by mvignes          ###   ########.fr       */
+/*   Updated: 2026/07/28 16:42:30 by mvignes          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -31,11 +31,13 @@ static bool	goodValuePhoneNumber(std::string phone)
 	{
 		if (!phone[i])
 			break;
+		if (i == 0 && phone[i] == '+')
+			continue;
 		if (!isdigit(phone[i]))
 		{
 			if (phone[i] != '.')
 			{
-				std::cout << "Error phone number\n";
+				std::cout << "Error with the phone number, put numbers or '.' or a '+' at first\n";
 				return (false);
 			}
 		}
