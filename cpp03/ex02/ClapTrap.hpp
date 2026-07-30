@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   ClapTrap.hpp                                       :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: vignesmattheu <vignesmattheu@student.42    +#+  +:+       +#+        */
+/*   By: mvignes <mvignes@student.42.fr>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/07/12 14:45:54 by mvignes           #+#    #+#             */
-/*   Updated: 2026/07/16 11:06:16 by vignesmatth      ###   ########.fr       */
+/*   Updated: 2026/07/30 20:02:09 by mvignes          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -25,7 +25,7 @@
 
 class ClapTrap
 {
-private:
+protected:
 	std::string	_Name;
 	int			_Hit_points;
 	int			_Energy_points;
