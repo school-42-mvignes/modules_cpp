@@ -6,7 +6,7 @@
 /*   By: mvignes <mvignes@student.42.fr>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/07/15 08:44:51 by mvignes           #+#    #+#             */
-/*   Updated: 2026/07/22 11:54:27 by mvignes          ###   ########.fr       */
+/*   Updated: 2026/07/30 20:14:06 by mvignes          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -78,6 +78,6 @@ void	DiamondTrap::attack(const std::string& target)
 
 void	DiamondTrap::whoAmI()
 {
-	this->name();
+	// this->name();
 	std::cout << "This name of DiamondTrap is : " << GRAS << this->getName() << RESET << "\n";
 }
