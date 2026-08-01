@@ -20,7 +20,6 @@ RESET		= \033[0m
 SRCS		= main.cpp\
 			Bureaucrat.cpp\
 			Form.cpp
-			
 
 OBJS		= $(SRCS:.cpp=.o)
 

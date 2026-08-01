@@ -3,14 +3,15 @@
 /*                                                        :::      ::::::::   */
 /*   main.cpp                                           :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: vignesmattheu <vignesmattheu@student.42    +#+  +:+       +#+        */
+/*   By: mvignes <mvignes@student.42.fr>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/07/22 16:20:13 by mvignes           #+#    #+#             */
-/*   Updated: 2026/07/26 17:16:12 by vignesmatth      ###   ########.fr       */
+/*   Updated: 2026/08/01 13:50:49 by mvignes          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "Bureaucrat.hpp"
+#include "Form.hpp"
 
 /* int	main()
 {
@@ -47,23 +48,23 @@
 int	main()
 {
 	std::cout << BLUE << GRAS << SOULIGNER << "Test Valide:\n"<< RESET;
-	try
-	{
-		Bureaucrat	Pierre = Bureaucrat("Pierre", 42);
-		Bureaucrat	Paul = Bureaucrat("Paul", 148);
-		Bureaucrat	Jacque = Bureaucrat("Jacque", 2);
+	// try
+	// {
+	Bureaucrat	Pierre = Bureaucrat("Pierre", 42);
+	Bureaucrat	Paul = Bureaucrat("Paul", 148);
+	Bureaucrat	Jacque = Bureaucrat("Jacque", 2);
 
-		std::cout << Pierre << Paul << Jacque;
-		Paul.incrementGrade();
-		std::cout << Paul;
+	std::cout << Pierre << Paul << Jacque;
+	Paul.incrementGrade();
+	std::cout << Paul;
 
-		Jacque.decrementGrade();
-		std::cout << Jacque;
-	}
-	catch(const std::exception& e)
-	{
-		std::cerr << "Not error, it's valides" << e.what() << '\n';
-	}
+	Jacque.decrementGrade();
+	std::cout << Jacque;
+	// }
+	// catch(const std::exception& e)
+	// {
+	// 	std::cerr << "Not error, it's valides" << e.what() << '\n';
+	// }
 
 	std::cout << BLUE << GRAS << SOULIGNER << "Test Erreur avec José:\n"<< RESET;
 	try
@@ -103,6 +104,21 @@ int	main()
 	{
 		Bureaucrat	Bottom = Bureaucrat("Bottom", 150);
 		Bottom.decrementGrade();
+	}
+	catch(const std::exception& e)
+	{
+		std::cerr << "Error waited: " << e.what() << '\n';
+	}
+
+
+	std::cout << BLUE << GRAS << SOULIGNER << "Test form avec pierre, paul, jacque:\n"<< RESET;
+
+	try
+	{
+		Form	Caces = Form("caces mini pelle", 50, 40);
+		Pierre.signForm(Caces);
+		Jacque.signForm(Caces);
+		Paul.signForm(Caces);
 	}
 	catch(const std::exception& e)
 	{

@@ -1,0 +1,86 @@
+/* ************************************************************************** */
+/*                                                                            */
+/*                                                        :::      ::::::::   */
+/*   Bureaucrat.cpp                                     :+:      :+:    :+:   */
+/*                                                    +:+ +:+         +:+     */
+/*   By: mvignes <mvignes@student.42.fr>            +#+  +:+       +#+        */
+/*                                                +#+#+#+#+#+   +#+           */
+/*   Created: 2026/07/22 16:20:37 by mvignes           #+#    #+#             */
+/*   Updated: 2026/08/01 13:31:51 by mvignes          ###   ########.fr       */
+/*                                                                            */
+/* ************************************************************************** */
+
+#include "Bureaucrat.hpp"
+#include "Form.hpp"
+
+/*----------CONSTRUTOR----------*/ // throw agis comme un exit, les lignes d'apres seront jamais executé
+Bureaucrat::Bureaucrat(std::string name, int grade) : _Name(name)
+{
+	if (grade < 1)
+		throw GradeTooHighException();
+	else if (grade > 150)
+		throw GradeTooLowException();
+	else
+		this->_Grade = grade;
+}
+
+Bureaucrat::Bureaucrat(const Bureaucrat& copy) : _Name(copy._Name)
+{
+	if (this != &copy)
+		this->_Grade = copy._Grade;
+}
+
+Bureaucrat::~Bureaucrat()
+{}
+
+Bureaucrat&	Bureaucrat::operator=(const Bureaucrat& copy)
+{
+	if (this != &copy)
+		this->_Grade = copy._Grade;
+	return (*this);
+}
+
+/*----------UTILS----------*/
+std::string	Bureaucrat::getName() const
+{
+	return (this->_Name);
+}
+
+int	Bureaucrat::getGrade() const
+{
+	return (this->_Grade);
+}
+
+
+Bureaucrat&	Bureaucrat::decrementGrade()
+{
+	if (this->_Grade + 1 > 150)
+		throw GradeTooLowException();
+	this->_Grade++;
+	return (*this);
+}
+
+Bureaucrat&	Bureaucrat::incrementGrade()
+{
+	if (this->_Grade - 1 < 1)
+		throw GradeTooHighException();
+	this->_Grade--;
+	return (*this);
+}
+
+void	Bureaucrat::signForm(Form &form)
+{
+	form.beSigned(*this);
+	// if (this->_Grade <= form.getGradeToSigned())
+	if (form.getToSigned())
+		std::cout << this->_Name << " signed " << form.getName() << '\n';
+	else
+		throw Form::GradeTooLowException();
+}
+
+
+std::ostream&	operator<<(std::ostream& o, const Bureaucrat& value)
+{
+	o << value.getName() << ", bureaucrat grade " << value.getGrade() << ".\n";
+	return (o);
+}
