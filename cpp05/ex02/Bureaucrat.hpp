@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   Bureaucrat.hpp                                     :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: vignesmattheu <vignesmattheu@student.42    +#+  +:+       +#+        */
+/*   By: mvignes <mvignes@student.42.fr>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/07/22 16:21:01 by mvignes           #+#    #+#             */
-/*   Updated: 2026/07/26 19:50:13 by vignesmatth      ###   ########.fr       */
+/*   Updated: 2026/08/01 18:06:31 by mvignes          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -26,7 +26,7 @@
 # define SOULIGNER "\033[4m"
 # define RESET "\033[0m"
 
-class Form;
+class AForm;
 
 class Bureaucrat
 {
@@ -43,7 +43,8 @@ public:
 	int			getGrade() const;
 	Bureaucrat&	incrementGrade();
 	Bureaucrat&	decrementGrade();
-	void		signForm(Form &form);
+	void		signForm(AForm &form);
+	void		executeForm(AForm const& form) const;
 
 	class GradeTooHighException : public std::exception
 	{

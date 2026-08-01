@@ -6,7 +6,7 @@
 /*   By: mvignes <mvignes@student.42.fr>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/07/26 16:20:37 by mvignes           #+#    #+#             */
-/*   Updated: 2026/08/01 14:08:51 by mvignes          ###   ########.fr       */
+/*   Updated: 2026/08/01 18:35:12 by mvignes          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -75,6 +75,7 @@ int	AForm::getGradeToExecute() const
 {
 	return (this->_GradeToExecute);
 }
+
 bool	AForm::getToSigned() const
 {
 	return (this->_Signed);
@@ -88,6 +89,13 @@ void	AForm::beSigned(Bureaucrat const& bureaucrat)
 		this->_Signed = true;
 }
 
+void	AForm::execute(Bureaucrat const& executor) const
+{
+	if (!this->getToSigned())
+		throw FormNoSignedException();
+	if (executor.getGrade() > this->getGradeToExecute())
+		throw AForm::GradeTooLowException();
+}
 
 std::ostream&	operator<<(std::ostream& o, const AForm& value)
 {

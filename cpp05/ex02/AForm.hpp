@@ -6,7 +6,7 @@
 /*   By: mvignes <mvignes@student.42.fr>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/07/26 16:21:01 by mvignes           #+#    #+#             */
-/*   Updated: 2026/08/01 14:07:16 by mvignes          ###   ########.fr       */
+/*   Updated: 2026/08/01 18:34:56 by mvignes          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -46,7 +46,8 @@ public:
 	int					getGradeToSigned() const;
 	int					getGradeToExecute() const;
 	bool				getToSigned() const;
-	virtual void		beSigned(Bureaucrat const& bureaucrat) = 0;
+	virtual void		beSigned(Bureaucrat const& bureaucrat);
+	virtual void		execute(Bureaucrat const& executor) const;
 
 	class GradeTooHighException : public std::exception
 	{
@@ -63,6 +64,15 @@ public:
 		const char* what() const throw()
 		{
 			return ("Grade too low.");
+		}
+	};
+	
+	class FormNoSignedException : public std::exception
+	{
+	public:
+		const char* what() const throw()
+		{
+			return ("Form No Signed.");
 		}
 	};
 	

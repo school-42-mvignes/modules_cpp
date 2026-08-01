@@ -6,7 +6,7 @@
 /*   By: mvignes <mvignes@student.42.fr>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/08/01 13:56:14 by mvignes           #+#    #+#             */
-/*   Updated: 2026/08/01 14:27:03 by mvignes          ###   ########.fr       */
+/*   Updated: 2026/08/01 18:07:34 by mvignes          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -25,7 +25,9 @@ ShrubberyCreationForm&	ShrubberyCreationForm::operator=(ShrubberyCreationForm co
 }
 
 ShrubberyCreationForm::ShrubberyCreationForm(Bureaucrat const &target) : AForm("ShrubberyCreationForm", 145, 137)
-{}
+{
+	(void)target;
+}
 
 ShrubberyCreationForm::~ShrubberyCreationForm()
 {}
