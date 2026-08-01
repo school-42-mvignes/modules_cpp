@@ -3,14 +3,15 @@
 /*                                                        :::      ::::::::   */
 /*   ShrubberyCreationForm.cpp                          :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: mvignes <mvignes@student.42.fr>            +#+  +:+       +#+        */
+/*   By: vignesmattheu <vignesmattheu@student.42    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/08/01 13:56:14 by mvignes           #+#    #+#             */
-/*   Updated: 2026/08/01 18:07:34 by mvignes          ###   ########.fr       */
+/*   Updated: 2026/08/01 23:27:29 by vignesmatth      ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "ShrubberyCreationForm.hpp"
+#include <fstream>
 
 ShrubberyCreationForm::ShrubberyCreationForm() : AForm()
 {}
@@ -24,10 +25,18 @@ ShrubberyCreationForm&	ShrubberyCreationForm::operator=(ShrubberyCreationForm co
 	return (*this);
 }
 
-ShrubberyCreationForm::ShrubberyCreationForm(Bureaucrat const &target) : AForm("ShrubberyCreationForm", 145, 137)
-{
-	(void)target;
-}
+ShrubberyCreationForm::ShrubberyCreationForm(std::string const &target) : AForm("ShrubberyCreationForm", 145, 137, target)
+{}
 
 ShrubberyCreationForm::~ShrubberyCreationForm()
 {}
+
+void	ShrubberyCreationForm::action() const
+{
+	std::string		name = this->getTarget();
+	std::string		value = name.substr(0, name.length()) + " Plante des arbres";
+	std::string		outfile = name.substr(0, name.length()) + "_shrubbery";
+
+	std::ofstream ofs(outfile.c_str());
+	ofs << value;
+}

@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   RobotomyRequestForm.hpp                            :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: mvignes <mvignes@student.42.fr>            +#+  +:+       +#+        */
+/*   By: vignesmattheu <vignesmattheu@student.42    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/08/01 13:56:30 by mvignes           #+#    #+#             */
-/*   Updated: 2026/08/01 14:26:18 by mvignes          ###   ########.fr       */
+/*   Updated: 2026/08/01 22:57:01 by vignesmatth      ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -20,10 +20,11 @@ class RobotomyRequestForm : public AForm
 public:
 	RobotomyRequestForm();
 	RobotomyRequestForm(RobotomyRequestForm const& copy);
-	RobotomyRequestForm(Bureaucrat const &target);
+	RobotomyRequestForm(std::string const &target);
 	~RobotomyRequestForm();
 
 	RobotomyRequestForm&	operator=(RobotomyRequestForm const& copy);
+	void		action() const;
 };
 
 #endif

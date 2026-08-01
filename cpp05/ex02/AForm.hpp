@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   AForm.hpp                                          :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: mvignes <mvignes@student.42.fr>            +#+  +:+       +#+        */
+/*   By: vignesmattheu <vignesmattheu@student.42    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/07/26 16:21:01 by mvignes           #+#    #+#             */
-/*   Updated: 2026/08/01 18:34:56 by mvignes          ###   ########.fr       */
+/*   Updated: 2026/08/01 22:50:51 by vignesmatth      ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -33,11 +33,13 @@ class AForm
 private:
 	std::string const	_Name;
 	bool				_Signed;
-	int					_GradeToSigned;
-	int					_GradeToExecute;
+	int const			_GradeToSigned;
+	int const			_GradeToExecute;
+	static int			verifGrade(int grade);
+	std::string const	_target;
 public:
 	AForm();
-	AForm(std::string name, int grade_signed, int grade_exec);
+	AForm(std::string name, int grade_signed, int grade_exec, std::string const& target);
 	AForm(const AForm& copy);
 	virtual ~AForm();
 	AForm&	operator=(const AForm& copy);
@@ -46,8 +48,11 @@ public:
 	int					getGradeToSigned() const;
 	int					getGradeToExecute() const;
 	bool				getToSigned() const;
-	virtual void		beSigned(Bureaucrat const& bureaucrat);
-	virtual void		execute(Bureaucrat const& executor) const;
+ 	std::string			getTarget() const;
+
+	void				beSigned(Bureaucrat const& bureaucrat);
+	void				execute(Bureaucrat const& executor) const;
+	virtual	void		action() const = 0;
 
 	class GradeTooHighException : public std::exception
 	{

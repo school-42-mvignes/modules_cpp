@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   RobotomyRequestForm.cpp                            :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: mvignes <mvignes@student.42.fr>            +#+  +:+       +#+        */
+/*   By: vignesmattheu <vignesmattheu@student.42    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/08/01 13:56:36 by mvignes           #+#    #+#             */
-/*   Updated: 2026/08/01 18:07:48 by mvignes          ###   ########.fr       */
+/*   Updated: 2026/08/01 23:09:19 by vignesmatth      ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -24,10 +24,18 @@ RobotomyRequestForm&	RobotomyRequestForm::operator=(RobotomyRequestForm const& c
 	return (*this);
 }
 
-RobotomyRequestForm::RobotomyRequestForm(Bureaucrat const &target) : AForm("RobotomyRequestForm", 72, 45)
-{
-	(void)target;
-}
+RobotomyRequestForm::RobotomyRequestForm(std::string const &target) : AForm("RobotomyRequestForm", 72, 45, target)
+{}
 
 RobotomyRequestForm::~RobotomyRequestForm()
 {}
+
+
+void	RobotomyRequestForm::action() const
+{
+	std::cout << "* some drilling noises :\n";
+	if (rand() % 2 == 0)
+		std::cout << this->getTarget() << " has been robotomized successfully.\n";
+	else
+		std::cout << "Robotomy of " << this->getTarget() << " failed.\n";
+}

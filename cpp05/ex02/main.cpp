@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   main.cpp                                           :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: mvignes <mvignes@student.42.fr>            +#+  +:+       +#+        */
+/*   By: vignesmattheu <vignesmattheu@student.42    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/07/22 16:20:13 by mvignes           #+#    #+#             */
-/*   Updated: 2026/08/01 18:35:04 by mvignes          ###   ########.fr       */
+/*   Updated: 2026/08/01 23:22:29 by vignesmatth      ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -15,38 +15,6 @@
 #include "ShrubberyCreationForm.hpp"
 #include "RobotomyRequestForm.hpp"
 #include "PresidentialPardonForm.hpp"
-
-/* int	main()
-{
-	Bureaucrat	Pierre = Bureaucrat("Pierre", 42);
-	Bureaucrat	Paul = Bureaucrat("Paul", 148);
-	Bureaucrat	Jacque = Bureaucrat("Jacque", 2);
-
-	try
-	{
-		std::cout << BLUE << GRAS << SOULIGNER << "Test Pierre:\n"<< RESET;
-		std::cout << Pierre;
-		//std::cout << BLUE << GRAS << SOULIGNER << "Test José:\n";
-		//Bureaucrat	José = Bureaucrat("José", 0);
-		std::cout << BLUE << GRAS << SOULIGNER << "Test Paul:\n"<< RESET;
-		std::cout<< Paul;
-		Paul.decrementGrade();
-		std::cout<< Paul;
-		Paul.decrementGrade();
-		std::cout<< Paul;
-		//Paul.decrementGrade();
-		std::cout << BLUE << GRAS << SOULIGNER << "Test Jacque:\n" << RESET;
-		std::cout<< Jacque;
-		Jacque.incrementGrade();
-		std::cout<< Jacque;
-		//Jacque.incrementGrade();
-
-	}
-	catch(const std::exception& e)
-	{
-		std::cerr << "Erreur: " << e.what() << '\n';
-	}
-} */
 
 int	main()
 {
@@ -60,10 +28,15 @@ int	main()
 	Jacque.decrementGrade();
 	std::cout << SOMBRE << Jacque << RESET;
 
+
+	AForm*	Shrubbery = new ShrubberyCreationForm("home");
+	AForm*	Robotomy = new RobotomyRequestForm("Bender");
+	AForm*	PresidentialPardon = new PresidentialPardonForm("Pardon");
+
 	std::cout << BLUE << GRAS << SOULIGNER << "\nTest avec Pierre:\n"<< RESET;
 	try
 	{
-		AForm*	Shrubbery = new ShrubberyCreationForm(Pierre);
+		// AForm*	Shrubbery = new ShrubberyCreationForm("home");
 		Pierre.signForm(*Shrubbery);
 		Pierre.executeForm(*Shrubbery);
 	}
@@ -73,9 +46,9 @@ int	main()
 	}
 	try
 	{
-		AForm*	Shrubbery = new RobotomyRequestForm(Pierre);
-		Pierre.signForm(*Shrubbery);
-		Pierre.executeForm(*Shrubbery);
+		// AForm*	Robotomy = new RobotomyRequestForm("Bender");
+		Pierre.signForm(*Robotomy);
+		Pierre.executeForm(*Robotomy);
 	}
 	catch(const std::exception& e)
 	{
@@ -83,9 +56,9 @@ int	main()
 	}
 	try
 	{
-		AForm*	Shrubbery = new PresidentialPardonForm(Pierre);
-		Pierre.signForm(*Shrubbery);
-		Pierre.executeForm(*Shrubbery);
+		// AForm*	PresidentialPardon = new PresidentialPardonForm("Pardon");
+		Pierre.signForm(*PresidentialPardon);
+		Pierre.executeForm(*PresidentialPardon);
 	}
 	catch(const std::exception& e)
 	{
@@ -95,7 +68,7 @@ int	main()
 	std::cout << BLUE << GRAS << SOULIGNER << "\nTest avec Paul:\n"<< RESET;
 	try
 	{
-		AForm*	Shrubbery = new ShrubberyCreationForm(Paul);
+		// AForm*	Shrubbery = new ShrubberyCreationForm("home");
 		Paul.signForm(*Shrubbery);
 		Paul.executeForm(*Shrubbery);
 	}
@@ -105,9 +78,9 @@ int	main()
 	}
 	try
 	{
-		AForm*	Shrubbery = new RobotomyRequestForm(Paul);
-		Paul.signForm(*Shrubbery);
-		Paul.executeForm(*Shrubbery);
+		// AForm*	Robotomy = new RobotomyRequestForm("Bender");
+		Paul.signForm(*Robotomy);
+		Paul.executeForm(*Robotomy);
 	}
 	catch(const std::exception& e)
 	{
@@ -115,9 +88,9 @@ int	main()
 	}
 	try
 	{
-		AForm*	Shrubbery = new PresidentialPardonForm(Paul);
-		Paul.signForm(*Shrubbery);
-		Paul.executeForm(*Shrubbery);
+		// AForm*	PresidentialPardon = new PresidentialPardonForm("Pardon");
+		Paul.signForm(*PresidentialPardon);
+		Paul.executeForm(*PresidentialPardon);
 	}
 	catch(const std::exception& e)
 	{
@@ -127,7 +100,7 @@ int	main()
 	std::cout << BLUE << GRAS << SOULIGNER << "\nTest avec Jacque:\n"<< RESET;
 	try
 	{
-		AForm*	Shrubbery = new ShrubberyCreationForm(Jacque);
+		// AForm*	Shrubbery = new ShrubberyCreationForm("home");
 		Jacque.signForm(*Shrubbery);
 		Jacque.executeForm(*Shrubbery);
 	}
@@ -137,9 +110,9 @@ int	main()
 	}
 	try
 	{
-		AForm*	Shrubbery = new RobotomyRequestForm(Jacque);
-		Jacque.signForm(*Shrubbery);
-		Jacque.executeForm(*Shrubbery);
+		// AForm*	Robotomy = new RobotomyRequestForm("Bender");
+		Jacque.signForm(*Robotomy);
+		Jacque.executeForm(*Robotomy);
 	}
 	catch(const std::exception& e)
 	{
@@ -147,13 +120,17 @@ int	main()
 	}
 	try
 	{
-		AForm*	Shrubbery = new PresidentialPardonForm(Jacque);
-		Jacque.signForm(*Shrubbery);
-		Jacque.executeForm(*Shrubbery);
+		// AForm*	PresidentialPardon = new PresidentialPardonForm("Pardon");
+		Jacque.signForm(*PresidentialPardon);
+		Jacque.executeForm(*PresidentialPardon);
 	}
 	catch(const std::exception& e)
 	{
 		std::cerr << RED << GRAS << "Error waited: " << RESET << RED << e.what() << RESET << '\n';
 	}
+
+	delete Shrubbery;
+	delete Robotomy;
+	delete PresidentialPardon;
 	return (0);
 }

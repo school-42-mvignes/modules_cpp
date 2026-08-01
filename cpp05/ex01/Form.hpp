@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   Form.hpp                                           :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: mvignes <mvignes@student.42.fr>            +#+  +:+       +#+        */
+/*   By: vignesmattheu <vignesmattheu@student.42    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/07/26 16:21:01 by mvignes           #+#    #+#             */
-/*   Updated: 2026/08/01 14:09:08 by mvignes          ###   ########.fr       */
+/*   Updated: 2026/08/01 21:35:04 by vignesmatth      ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -33,8 +33,9 @@ class Form
 private:
 	std::string const	_Name;
 	bool				_Signed;
-	int					_GradeToSigned;
-	int					_GradeToExecute;
+	int const			_GradeToSigned;
+	int const			_GradeToExecute;
+	static int			verifGrade(int grade);
 public:
 	Form();
 	Form(std::string name, int grade_signed, int grade_exec);
