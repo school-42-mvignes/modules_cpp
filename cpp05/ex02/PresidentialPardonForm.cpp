@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   PresidentialPardonForm.cpp                         :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: mvignes <mvignes@student.42.fr>            +#+  +:+       +#+        */
+/*   By: vignesmattheu <vignesmattheu@student.42    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/08/01 13:56:54 by mvignes           #+#    #+#             */
-/*   Updated: 2026/08/01 18:07:58 by mvignes          ###   ########.fr       */
+/*   Updated: 2026/08/01 23:08:42 by vignesmatth      ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -24,10 +24,14 @@ PresidentialPardonForm&	PresidentialPardonForm::operator=(PresidentialPardonForm
 	return (*this);
 }
 
-PresidentialPardonForm::PresidentialPardonForm(Bureaucrat const &target) : AForm("PresidentialPardonForm", 25, 5)
-{
-	(void)target;
-}
+PresidentialPardonForm::PresidentialPardonForm(std::string const &target) : AForm("PresidentialPardonForm", 25, 5, target)
+{}
 
 PresidentialPardonForm::~PresidentialPardonForm()
 {}
+
+
+void	PresidentialPardonForm::action() const
+{
+	std::cout << "With all the power I possess, I declare that " << this->getTarget() << " is pardoned.\n";
+}

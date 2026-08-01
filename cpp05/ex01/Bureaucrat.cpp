@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   Bureaucrat.cpp                                     :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: mvignes <mvignes@student.42.fr>            +#+  +:+       +#+        */
+/*   By: vignesmattheu <vignesmattheu@student.42    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/07/22 16:20:37 by mvignes           #+#    #+#             */
-/*   Updated: 2026/08/01 13:31:51 by mvignes          ###   ########.fr       */
+/*   Updated: 2026/08/01 21:45:57 by vignesmatth      ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -70,12 +70,15 @@ Bureaucrat&	Bureaucrat::incrementGrade()
 
 void	Bureaucrat::signForm(Form &form)
 {
-	form.beSigned(*this);
-	// if (this->_Grade <= form.getGradeToSigned())
-	if (form.getToSigned())
+	try
+	{
+		form.beSigned(*this);
 		std::cout << this->_Name << " signed " << form.getName() << '\n';
-	else
-		throw Form::GradeTooLowException();
+	}
+	catch(const std::exception& e)
+	{
+		std::cout << this->getName() << " couldn't sign " << form.getName() << " because " << e.what() << "\n";
+	}
 }
 
 

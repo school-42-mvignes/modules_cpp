@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   PresidentialPardonForm.hpp                         :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: mvignes <mvignes@student.42.fr>            +#+  +:+       +#+        */
+/*   By: vignesmattheu <vignesmattheu@student.42    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/08/01 13:56:47 by mvignes           #+#    #+#             */
-/*   Updated: 2026/08/01 14:26:36 by mvignes          ###   ########.fr       */
+/*   Updated: 2026/08/01 22:57:21 by vignesmatth      ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -19,10 +19,11 @@ class PresidentialPardonForm : public AForm
 public:
 	PresidentialPardonForm();
 	PresidentialPardonForm(PresidentialPardonForm const& copy);
-	PresidentialPardonForm(Bureaucrat const &target);
+	PresidentialPardonForm(std::string const &target);
 	~PresidentialPardonForm();
 
 	PresidentialPardonForm&	operator=(PresidentialPardonForm const& copy);
+	void		action() const;
 };
 
 #endif

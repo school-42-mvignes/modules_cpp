@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   ShrubberyCreationForm.hpp                          :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: mvignes <mvignes@student.42.fr>            +#+  +:+       +#+        */
+/*   By: vignesmattheu <vignesmattheu@student.42    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/08/01 13:56:08 by mvignes           #+#    #+#             */
-/*   Updated: 2026/08/01 18:00:44 by mvignes          ###   ########.fr       */
+/*   Updated: 2026/08/01 22:45:32 by vignesmatth      ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -20,10 +20,11 @@ class ShrubberyCreationForm : public AForm
 public:
 	ShrubberyCreationForm();
 	ShrubberyCreationForm(ShrubberyCreationForm const& copy);
-	ShrubberyCreationForm(Bureaucrat const &target);
+	ShrubberyCreationForm(std::string const &target);
 	~ShrubberyCreationForm();
 
 	ShrubberyCreationForm&	operator=(ShrubberyCreationForm const& copy);
+	void		action() const;
 };
 
 #endif

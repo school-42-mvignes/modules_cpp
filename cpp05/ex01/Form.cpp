@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   Form.cpp                                           :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: mvignes <mvignes@student.42.fr>            +#+  +:+       +#+        */
+/*   By: vignesmattheu <vignesmattheu@student.42    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/07/26 16:20:37 by mvignes           #+#    #+#             */
-/*   Updated: 2026/08/01 14:09:40 by mvignes          ###   ########.fr       */
+/*   Updated: 2026/08/01 22:36:41 by vignesmatth      ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -14,35 +14,27 @@
 #include "Bureaucrat.hpp"
 
 /*----------CONSTRUTOR----------*/
-Form::Form() : _Name("Random")
+Form::Form() :
+	_Name("Random"),
+	_GradeToSigned(150),
+	_GradeToExecute(150)
 {
-	this->_GradeToSigned = 0;
-	this->_GradeToExecute = 0;
 	this->_Signed = false;
 }
 
-Form::Form(std::string name, int grade_signed, int grade_exec) : _Name(name)
+Form::Form(std::string name, int grade_signed, int grade_exec) :
+	_Name(name),
+	_GradeToSigned(Form::verifGrade(grade_signed)),
+	_GradeToExecute(Form::verifGrade(grade_exec))
 {
-	if (grade_signed < 1)
-		throw GradeTooHighException();
-	else if (grade_signed > 150)
-		throw GradeTooLowException();
-	else
-		this->_GradeToSigned = grade_signed;
-	if (grade_exec < 1)
-		throw GradeTooHighException();
-	else if (grade_exec > 150)
-		throw GradeTooLowException();
-	else
-		this->_GradeToExecute = grade_exec;
 	this->_Signed = false;
 }
 
-Form::Form(const Form& copy) : _Name(copy._Name)
+Form::Form(const Form& copy) :
+	_Name(copy._Name),
+	_GradeToSigned(Form::verifGrade(copy._GradeToSigned)),
+	_GradeToExecute(Form::verifGrade(copy._GradeToExecute))
 {
-	if (this != &copy)
-		this->_GradeToExecute = copy._GradeToExecute;
-	this->_GradeToSigned = copy._GradeToSigned;
 	this->_Signed = copy._Signed;
 }
 
@@ -51,16 +43,21 @@ Form::~Form()
 
 Form&	Form::operator=(const Form& copy)
 {
-	if (this != &copy)
-	{
-		this->_GradeToExecute = copy._GradeToExecute;
-		this->_GradeToSigned = copy._GradeToSigned;
-	}
 	this->_Signed = copy._Signed;
 	return (*this);
 }
 
 /*----------UTILS----------*/
+int	Form::verifGrade(int grade)
+{
+	if (grade < 1)
+		throw GradeTooHighException();
+	else if (grade > 150)
+		throw GradeTooLowException();
+	else
+		return (grade);
+}
+
 std::string	Form::getName() const
 {
 	return (this->_Name);
@@ -91,6 +88,6 @@ void	Form::beSigned(Bureaucrat const& bureaucrat)
 
 std::ostream&	operator<<(std::ostream& o, const Form& value)
 {
-	o << value.getName() << ", Form grade " << value.getGradeToExecute() << ".\n";
+	o << value.getName() << ", is signed: " << value.getToSigned() << ", grade to sign: " << value.getGradeToSigned() << ", grade to execute: " << value.getGradeToExecute() << ".\n";
 	return (o);
 }
