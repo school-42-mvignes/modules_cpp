@@ -6,12 +6,12 @@
 /*   By: mvignes <mvignes@student.42.fr>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/07/22 16:20:37 by mvignes           #+#    #+#             */
-/*   Updated: 2026/08/01 13:31:51 by mvignes          ###   ########.fr       */
+/*   Updated: 2026/08/01 18:28:59 by mvignes          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "Bureaucrat.hpp"
-#include "Form.hpp"
+#include "AForm.hpp"
 
 /*----------CONSTRUTOR----------*/ // throw agis comme un exit, les lignes d'apres seront jamais executé
 Bureaucrat::Bureaucrat(std::string name, int grade) : _Name(name)
@@ -68,14 +68,27 @@ Bureaucrat&	Bureaucrat::incrementGrade()
 	return (*this);
 }
 
-void	Bureaucrat::signForm(Form &form)
+void	Bureaucrat::signForm(AForm &form)
 {
 	form.beSigned(*this);
 	// if (this->_Grade <= form.getGradeToSigned())
 	if (form.getToSigned())
-		std::cout << this->_Name << " signed " << form.getName() << '\n';
+		std::cout << BLUE << this->_Name << " signed " << form.getName() << RESET << '\n';
 	else
-		throw Form::GradeTooLowException();
+		throw AForm::GradeTooLowException();
+}
+
+void	Bureaucrat::executeForm(AForm const& form) const
+{
+	try
+	{
+		form.execute(*this);
+		std::cout << GREEN << this->getName() << " execute " << form.getName() << RESET << '\n';
+	}
+	catch (std::exception& e)
+	{
+		std::cerr << RED << GRAS << "Error waited: " << RESET << RED << e.what() << RESET << '\n';
+	}
 }
 
 

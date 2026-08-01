@@ -6,7 +6,7 @@
 /*   By: mvignes <mvignes@student.42.fr>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/08/01 13:56:36 by mvignes           #+#    #+#             */
-/*   Updated: 2026/08/01 14:27:01 by mvignes          ###   ########.fr       */
+/*   Updated: 2026/08/01 18:07:48 by mvignes          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -25,7 +25,9 @@ RobotomyRequestForm&	RobotomyRequestForm::operator=(RobotomyRequestForm const& c
 }
 
 RobotomyRequestForm::RobotomyRequestForm(Bureaucrat const &target) : AForm("RobotomyRequestForm", 72, 45)
-{}
+{
+	(void)target;
+}
 
 RobotomyRequestForm::~RobotomyRequestForm()
 {}

@@ -6,7 +6,7 @@
 /*   By: mvignes <mvignes@student.42.fr>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/08/01 13:56:54 by mvignes           #+#    #+#             */
-/*   Updated: 2026/08/01 14:26:54 by mvignes          ###   ########.fr       */
+/*   Updated: 2026/08/01 18:07:58 by mvignes          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -25,7 +25,9 @@ PresidentialPardonForm&	PresidentialPardonForm::operator=(PresidentialPardonForm
 }
 
 PresidentialPardonForm::PresidentialPardonForm(Bureaucrat const &target) : AForm("PresidentialPardonForm", 25, 5)
-{}
+{
+	(void)target;
+}
 
 PresidentialPardonForm::~PresidentialPardonForm()
 {}
