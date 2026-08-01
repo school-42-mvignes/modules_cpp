@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   Form.hpp                                           :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: vignesmattheu <vignesmattheu@student.42    +#+  +:+       +#+        */
+/*   By: mvignes <mvignes@student.42.fr>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/07/26 16:21:01 by mvignes           #+#    #+#             */
-/*   Updated: 2026/07/26 19:52:17 by vignesmatth      ###   ########.fr       */
+/*   Updated: 2026/08/01 14:09:08 by mvignes          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -36,6 +36,7 @@ private:
 	int					_GradeToSigned;
 	int					_GradeToExecute;
 public:
+	Form();
 	Form(std::string name, int grade_signed, int grade_exec);
 	Form(const Form& copy);
 	~Form();
@@ -44,6 +45,7 @@ public:
 	std::string	getName() const;
 	int			getGradeToSigned() const;
 	int			getGradeToExecute() const;
+	bool		getToSigned() const;
 	void		beSigned(Bureaucrat const& bureaucrat);
 
 	class GradeTooHighException : public std::exception

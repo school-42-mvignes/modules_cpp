@@ -6,7 +6,7 @@
 /*   By: mvignes <mvignes@student.42.fr>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/07/17 11:33:22 by mvignes           #+#    #+#             */
-/*   Updated: 2026/07/17 16:08:27 by mvignes          ###   ########.fr       */
+/*   Updated: 2026/07/31 12:16:30 by mvignes          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -21,9 +21,9 @@ int main(void)
 		const Animal*	meta = new Animal();
 		const Animal*	j = new Dog();
 		const Animal*	i = new Cat();
-		std::cout << "The type of meta is : " << meta->getType() << " " << std::endl;
-		std::cout << "The type of j is : " << j->getType() << " " << std::endl;
-		std::cout << "The type of i is : " << i->getType() << " " << std::endl;
+		std::cout << "The type of meta is : " << meta->getType() << '\n';
+		std::cout << "The type of j is : " << j->getType() << '\n';
+		std::cout << "The type of i is : " << i->getType() << '\n';
 		meta->makeSound();
 		j->makeSound();
 		i->makeSound();
@@ -36,8 +36,8 @@ int main(void)
 	{
 		const WrongAnimal*	meta = new WrongAnimal();
 		const WrongAnimal*	i = new WrongCat();
-		std::cout << "The type of meta is : " << meta->getType() << " " << std::endl;
-		std::cout << "The type of i is : " << i->getType() << " " << std::endl;
+		std::cout << "The type of meta is : " << meta->getType() << '\n';
+		std::cout << "The type of i is : " << i->getType() << '\n';
 		meta->makeSound();
 		i->makeSound();
 
