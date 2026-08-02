@@ -6,7 +6,7 @@
 /*   By: mvignes <mvignes@student.42.fr>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/08/01 13:56:14 by mvignes           #+#    #+#             */
-/*   Updated: 2026/08/02 17:48:11 by mvignes          ###   ########.fr       */
+/*   Updated: 2026/08/02 17:53:08 by mvignes          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -80,7 +80,6 @@ std::string	randTree()
 void	ShrubberyCreationForm::action() const
 {
 	std::string		name = this->getTarget();
-	// std::string		value = name.substr(0, name.length()) + " Plante des arbres";
 	std::string		value = randTree();
 	std::string		outfile = name.substr(0, name.length()) + "_shrubbery";
 
