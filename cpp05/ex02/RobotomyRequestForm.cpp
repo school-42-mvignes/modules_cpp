@@ -6,11 +6,12 @@
 /*   By: mvignes <mvignes@student.42.fr>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/08/01 13:56:36 by mvignes           #+#    #+#             */
-/*   Updated: 2026/08/02 17:49:15 by mvignes          ###   ########.fr       */
+/*   Updated: 2026/08/02 18:11:21 by mvignes          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "RobotomyRequestForm.hpp"
+#include <cstdlib>
 
 /*----------CONSTRUTOR----------*/
 RobotomyRequestForm::RobotomyRequestForm() : AForm()
