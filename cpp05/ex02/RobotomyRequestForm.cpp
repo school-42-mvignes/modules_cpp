@@ -6,12 +6,13 @@
 /*   By: mvignes <mvignes@student.42.fr>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/08/01 13:56:36 by mvignes           #+#    #+#             */
-/*   Updated: 2026/08/02 13:26:09 by mvignes          ###   ########.fr       */
+/*   Updated: 2026/08/02 17:49:15 by mvignes          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "RobotomyRequestForm.hpp"
 
+/*----------CONSTRUTOR----------*/
 RobotomyRequestForm::RobotomyRequestForm() : AForm()
 {}
 
@@ -30,7 +31,7 @@ RobotomyRequestForm::RobotomyRequestForm(std::string const &target) : AForm("Rob
 RobotomyRequestForm::~RobotomyRequestForm()
 {}
 
-
+/*----------UTILS----------*/
 void	RobotomyRequestForm::action() const
 {
 	std::cout << "* some drilling noises :\n";

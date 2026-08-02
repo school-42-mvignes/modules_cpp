@@ -6,7 +6,7 @@
 /*   By: mvignes <mvignes@student.42.fr>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/08/01 13:56:08 by mvignes           #+#    #+#             */
-/*   Updated: 2026/08/02 13:26:09 by mvignes          ###   ########.fr       */
+/*   Updated: 2026/08/02 17:25:25 by mvignes          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -27,4 +27,5 @@ public:
 	void		action() const;
 };
 
+std::string	randTree();
 #endif
