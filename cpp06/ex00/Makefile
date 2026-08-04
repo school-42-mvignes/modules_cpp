@@ -18,6 +18,7 @@ RESET		= \033[0m
 
 
 SRCS		= main.cpp\
+			ScalarConverter.cpp
 			
 
 OBJS		= $(SRCS:.cpp=.o)

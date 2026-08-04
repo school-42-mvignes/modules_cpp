@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   ScalarConverter.hpp                                :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: mvignes <mvignes@student.42.fr>            +#+  +:+       +#+        */
+/*   By: vignesmattheu <vignesmattheu@student.42    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/08/03 10:43:04 by mvignes           #+#    #+#             */
-/*   Updated: 2026/08/03 16:26:23 by mvignes          ###   ########.fr       */
+/*   Updated: 2026/08/04 10:27:02 by vignesmatth      ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -16,6 +16,10 @@
 #include <iostream>
 #include <string>
 #include <cctype>
+#include <limits>
+#include <cstdlib>
+#include <cmath>
+#include <cerrno>
 # define RED "\033[0;31m"
 # define BLUE "\033[0;34m"
 # define GREEN "\033[0;32m"
@@ -30,49 +34,52 @@
 class ScalarConverter
 {
 private:
-	void	ScalarConverter::printType(char value);
-	bool	ScalarConverter::isPrint(char value);
+	static double		parcingInput(std::string value);
+	static bool			isPossiblePrintChar(double pivot);
+	static bool			isPossiblePrintInt(double pivot);
+	static bool			isPossiblePrintFloat(double pivot);
+	static bool			isPossiblePrintDouble(double pivot);
+	static void			printChar(double pivot);
+	static void			printInt(double pivot);
+	static void			printFloat(double pivot);
+	static void			printDouble(double pivot);
+	static void			printType(double pivot);
+	
+	ScalarConverter();
+	ScalarConverter(ScalarConverter const&);
+	~ScalarConverter();
+	ScalarConverter&	operator=(ScalarConverter const&);
 
 public:
-	ScalarConverter();
-	ScalarConverter(/* argsa */);
-	ScalarConverter(ScalarConverter const& copy);
-	~ScalarConverter();
 
-	ScalarConverter&	operator=(ScalarConverter const& copy);
-	static void			convert(char value);
+	static void			convert(std::string value);
+
+
+	class ValueNoCorrect : public std::exception
+	{
+	public:
+		const char* what() const throw()
+		{
+			return ("écrivé un char, int, float ou double");
+		}
+	};
+
+	class Impossible : public std::exception
+	{
+	public:
+		const char* what() const throw()
+		{
+			return (" impossible");
+		}
+	};
+	class NotDisplayable : public std::exception
+	{
+	public:
+		const char* what() const throw()
+		{
+			return (" non displayable");
+		}
+	};
 };
-
-ScalarConverter::ScalarConverter()
-{}
-
-ScalarConverter::ScalarConverter(/* argsa */)
-{}
-
-ScalarConverter::ScalarConverter(ScalarConverter const& copy)
-{}
-
-ScalarConverter::~ScalarConverter()
-{}
-
-ScalarConverter&	ScalarConverter::operator=(ScalarConverter const& copy)
-{}
-
-bool	ScalarConverter::isPrint(char value)
-{}
-
-void	ScalarConverter::printType(char value)
-{
-	if (this->isPrint(value))
-		std::cout << "in char:" static_cast<char>(value);
-	else
-		std::
-}
-
-void	ScalarConverter::convert(char value)
-{
-	std::cout << value;
-}
-
 
 #endif
