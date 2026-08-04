@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   Intern.cpp                                         :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: mvignes <mvignes@student.42.fr>            +#+  +:+       +#+        */
+/*   By: vignesmattheu <vignesmattheu@student.42    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/08/02 13:31:03 by mvignes           #+#    #+#             */
-/*   Updated: 2026/08/02 16:06:22 by mvignes          ###   ########.fr       */
+/*   Updated: 2026/08/03 00:27:39 by vignesmatth      ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -30,6 +30,7 @@ Intern::Intern(std::string* nameForm, unsigned int nbForm)
 	{
 		for (unsigned int i = 0; i < nbForm; i++)
 			this->addNameForm(nameForm[i], i);
+		this->_nbForm = nbForm;
 	}
 	catch(const std::exception& e)
 	{
@@ -41,7 +42,7 @@ Intern::Intern(Intern const& copy)
 {
 	if (this != &copy)
 	{
-		for (int i = 0; copy._nbForm; i++)
+		for (unsigned int i = 0; i < copy._nbForm; i++)
 			this->addNameForm(copy._nameForm[i], i);
 		this->_nbForm = copy._nbForm;
 	}
@@ -54,7 +55,7 @@ Intern&	Intern::operator=(Intern const& copy)
 {
 	if (this != &copy)
 	{
-		for (int i = 0; copy._nbForm; i++)
+		for (unsigned int i = 0; i < copy._nbForm; i++)
 			this->addNameForm(copy._nameForm[i], i);
 		this->_nbForm = copy._nbForm;
 	}
@@ -104,6 +105,7 @@ AForm*	Intern::makeForm(std::string nameForm, std::string target)
 	{
 		if (i < 3 && nameForm == this->_nameForm[i])
 		{
+			std::cout << GRAS << "Intern creates " << nameForm << RESET << '\n';
 			return ((this->*fonction[i])(target));
 		}
 		if (i > 2 && nameForm == this->_nameForm[i])
