@@ -6,7 +6,7 @@
 /*   By: mvignes <mvignes@student.42.fr>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/08/02 13:31:16 by mvignes           #+#    #+#             */
-/*   Updated: 2026/08/02 15:26:51 by mvignes          ###   ########.fr       */
+/*   Updated: 2026/08/04 15:36:01 by mvignes          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -38,38 +38,25 @@ public:
 	class internGoneIntoABurnout : public std::exception
 	{
 	public:
-		const char* what() const throw()
-		{
-			// traduction : Bravo, tu as donné une charge de travail beaucoup trop élevée et le stagiaire est parti en burn-out alors qu'il n'est pas payé, il veut te faire passer au prud'homme (c'est ça les stagiaires de la gens Z)
-			return ("Congratulations, you gave the workload way too much and the intern went into burnout even though he doesn’t get paid; he wants to put you through the labor tribunal (that’s what people Z interns do).");
-		}
+		const char* what() const throw();
 	};
 
 	class threeFirstNameNoCorrect : public std::exception
 	{
 	public:
-		const char* what() const throw()
-		{
-			return ("the 3 first name is no correct.");
-		}
+		const char* what() const throw();
 	};
 
 	class nameNoCorrectFormCreateForm : public std::exception
 	{
 	public:
-		const char* what() const throw()
-		{
-			return ("There is no form under that name.");
-		}
+		const char* what() const throw();
 	};
 
 	class formNoCreate : public std::exception
 	{
 	public:
-		const char* what() const throw()
-		{
-			return ("This form does not exist; the intern cannot create it.");
-		}
+		const char* what() const throw();
 	};
 };
 

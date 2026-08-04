@@ -6,7 +6,7 @@
 /*   By: mvignes <mvignes@student.42.fr>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/07/26 16:20:37 by mvignes           #+#    #+#             */
-/*   Updated: 2026/08/02 13:26:09 by mvignes          ###   ########.fr       */
+/*   Updated: 2026/08/04 15:28:23 by mvignes          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -90,4 +90,15 @@ std::ostream&	operator<<(std::ostream& o, const Form& value)
 {
 	o << value.getName() << ", is signed: " << value.getToSigned() << ", grade to sign: " << value.getGradeToSigned() << ", grade to execute: " << value.getGradeToExecute() << ".\n";
 	return (o);
+}
+
+/*----------Exeception----------*/
+const char* Form::GradeTooHighException::what() const throw()
+{
+	return ("Grade too high.");
+}
+
+const char* Form::GradeTooLowException::what() const throw()
+{
+	return ("Grade too low.");
 }

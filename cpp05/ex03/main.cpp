@@ -6,7 +6,7 @@
 /*   By: mvignes <mvignes@student.42.fr>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/07/22 16:20:13 by mvignes           #+#    #+#             */
-/*   Updated: 2026/08/02 18:04:44 by mvignes          ###   ########.fr       */
+/*   Updated: 2026/08/04 15:37:53 by mvignes          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -19,12 +19,12 @@ int	main()
 	std::cout << BLUE << GRAS << SOULIGNER << "Test Valide:\n"<< RESET;
 	Bureaucrat	Pierre = Bureaucrat("Pierre", 48);
 	Bureaucrat	Paul = Bureaucrat("Paul", 148);
-	Bureaucrat	Jacque = Bureaucrat("Jacque", 2);
-	std::cout << SOMBRE << Pierre << Paul << Jacque << RESET;
+	Bureaucrat	Jacques = Bureaucrat("Jacques", 2);
+	std::cout << SOMBRE << Pierre << Paul << Jacques << RESET;
 	Paul.incrementGrade();
 	std::cout << SOMBRE << Paul << RESET;
-	Jacque.decrementGrade();
-	std::cout << SOMBRE << Jacque << RESET;
+	Jacques.decrementGrade();
+	std::cout << SOMBRE << Jacques << RESET;
 
 
 	Intern	Michel = Intern();
@@ -32,8 +32,8 @@ int	main()
 	// ShrubberyPierre = Michel.makeForm("Shrubbery", "home Pierre");
 	AForm*	ShrubberyPaul = NULL;
 	// ShrubberyPaul = Michel.makeForm("Shrubbery", "home Paul");
-	AForm*	ShrubberyJacque = NULL;
-	// ShrubberyJacque = Michel.makeForm("Shrubbery", "home Jacque");
+	AForm*	ShrubberyJacques = NULL;
+	// ShrubberyJacques = Michel.makeForm("Shrubbery", "home Jacques");
 	AForm*	Robotomy = NULL;
 	// Robotomy = Michel.makeForm("Robotomy", "Bender");
 	AForm*	PresidentialPardon = NULL;
@@ -127,26 +127,26 @@ int	main()
 		PresidentialPardon = NULL;
 	}
 
-	std::cout << BLUE << GRAS << SOULIGNER << "\nTest avec Jacque:\n"<< RESET;
+	std::cout << BLUE << GRAS << SOULIGNER << "\nTest avec Jacques:\n"<< RESET;
 	try
 	{
-		ShrubberyJacque = Michel.makeForm("Shrubbery", "home Jacque");
-		Jacque.signForm(*ShrubberyJacque);
-		Jacque.executeForm(*ShrubberyJacque);
-		delete ShrubberyJacque;
-		ShrubberyJacque = NULL;
+		ShrubberyJacques = Michel.makeForm("Shrubbery", "home Jacques");
+		Jacques.signForm(*ShrubberyJacques);
+		Jacques.executeForm(*ShrubberyJacques);
+		delete ShrubberyJacques;
+		ShrubberyJacques = NULL;
 	}
 	catch(const std::exception& e)
 	{
 		std::cerr << RED << GRAS << "Error waited: " << RESET << RED << e.what() << RESET << '\n';
-		delete ShrubberyJacque;
-		ShrubberyJacque = NULL;
+		delete ShrubberyJacques;
+		ShrubberyJacques = NULL;
 	}
 	try
 	{
 		Robotomy = Michel.makeForm("Robotomy", "Bender");
-		Jacque.signForm(*Robotomy);
-		Jacque.executeForm(*Robotomy);
+		Jacques.signForm(*Robotomy);
+		Jacques.executeForm(*Robotomy);
 		delete Robotomy;
 		Robotomy = NULL;
 	}
@@ -159,8 +159,8 @@ int	main()
 	try
 	{
 		PresidentialPardon = Michel.makeForm("PresidentialPardon", "Pardon");
-		Jacque.signForm(*PresidentialPardon);
-		Jacque.executeForm(*PresidentialPardon);
+		Jacques.signForm(*PresidentialPardon);
+		Jacques.executeForm(*PresidentialPardon);
 		delete PresidentialPardon;
 		PresidentialPardon = NULL;
 	}
@@ -173,7 +173,7 @@ int	main()
 
 	delete ShrubberyPierre;
 	delete ShrubberyPaul;
-	delete ShrubberyJacque;
+	delete ShrubberyJacques;
 	delete Robotomy;
 	delete PresidentialPardon;
 

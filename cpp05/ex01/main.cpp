@@ -6,7 +6,7 @@
 /*   By: mvignes <mvignes@student.42.fr>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/07/22 16:20:13 by mvignes           #+#    #+#             */
-/*   Updated: 2026/08/01 13:50:49 by mvignes          ###   ########.fr       */
+/*   Updated: 2026/08/04 15:37:53 by mvignes          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -17,7 +17,7 @@
 {
 	Bureaucrat	Pierre = Bureaucrat("Pierre", 42);
 	Bureaucrat	Paul = Bureaucrat("Paul", 148);
-	Bureaucrat	Jacque = Bureaucrat("Jacque", 2);
+	Bureaucrat	Jacques = Bureaucrat("Jacques", 2);
 
 	try
 	{
@@ -32,11 +32,11 @@
 		Paul.decrementGrade();
 		std::cout<< Paul;
 		//Paul.decrementGrade();
-		std::cout << BLUE << GRAS << SOULIGNER << "Test Jacque:\n" << RESET;
-		std::cout<< Jacque;
-		Jacque.incrementGrade();
-		std::cout<< Jacque;
-		//Jacque.incrementGrade();
+		std::cout << BLUE << GRAS << SOULIGNER << "Test Jacques:\n" << RESET;
+		std::cout<< Jacques;
+		Jacques.incrementGrade();
+		std::cout<< Jacques;
+		//Jacques.incrementGrade();
 
 	}
 	catch(const std::exception& e)
@@ -52,14 +52,14 @@ int	main()
 	// {
 	Bureaucrat	Pierre = Bureaucrat("Pierre", 42);
 	Bureaucrat	Paul = Bureaucrat("Paul", 148);
-	Bureaucrat	Jacque = Bureaucrat("Jacque", 2);
+	Bureaucrat	Jacques = Bureaucrat("Jacques", 2);
 
-	std::cout << Pierre << Paul << Jacque;
+	std::cout << Pierre << Paul << Jacques;
 	Paul.incrementGrade();
 	std::cout << Paul;
 
-	Jacque.decrementGrade();
-	std::cout << Jacque;
+	Jacques.decrementGrade();
+	std::cout << Jacques;
 	// }
 	// catch(const std::exception& e)
 	// {
@@ -111,13 +111,13 @@ int	main()
 	}
 
 
-	std::cout << BLUE << GRAS << SOULIGNER << "Test form avec pierre, paul, jacque:\n"<< RESET;
+	std::cout << BLUE << GRAS << SOULIGNER << "Test form avec pierre, paul, Jacques:\n"<< RESET;
 
 	try
 	{
 		Form	Caces = Form("caces mini pelle", 50, 40);
 		Pierre.signForm(Caces);
-		Jacque.signForm(Caces);
+		Jacques.signForm(Caces);
 		Paul.signForm(Caces);
 	}
 	catch(const std::exception& e)

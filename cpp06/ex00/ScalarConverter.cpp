@@ -3,34 +3,28 @@
 /*                                                        :::      ::::::::   */
 /*   ScalarConverter.cpp                                :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: vignesmattheu <vignesmattheu@student.42    +#+  +:+       +#+        */
+/*   By: mvignes <mvignes@student.42.fr>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/08/03 10:32:59 by mvignes           #+#    #+#             */
-/*   Updated: 2026/08/04 10:26:15 by vignesmatth      ###   ########.fr       */
+/*   Updated: 2026/08/04 17:45:35 by mvignes          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "ScalarConverter.hpp"
 
 
-ScalarConverter::ScalarConverter()
-{}
+ScalarConverter::ScalarConverter() {}
 
-ScalarConverter::ScalarConverter(ScalarConverter const&)
-{}
+ScalarConverter::ScalarConverter(ScalarConverter const&) {}
 
-ScalarConverter::~ScalarConverter()
-{}
+ScalarConverter::~ScalarConverter() {}
 
 ScalarConverter&	ScalarConverter::operator=(ScalarConverter const&)
 {
 	return (*this);
 }
 
-
-
-
-
+/*----------UTILS----------*/
 bool	ScalarConverter::isPossiblePrintChar(double pivot)
 {
 	if (std::isnan(pivot) || std::isinf(pivot))

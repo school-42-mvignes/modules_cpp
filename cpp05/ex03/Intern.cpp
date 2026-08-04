@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   Intern.cpp                                         :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: vignesmattheu <vignesmattheu@student.42    +#+  +:+       +#+        */
+/*   By: mvignes <mvignes@student.42.fr>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/08/02 13:31:03 by mvignes           #+#    #+#             */
-/*   Updated: 2026/08/03 00:27:39 by vignesmatth      ###   ########.fr       */
+/*   Updated: 2026/08/04 17:41:34 by mvignes          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -112,4 +112,26 @@ AForm*	Intern::makeForm(std::string nameForm, std::string target)
 			throw Intern::formNoCreate();
 	}
 	throw Intern::nameNoCorrectFormCreateForm();
+}
+
+/*----------Exeception----------*/
+const char*	Intern::internGoneIntoABurnout::what() const throw()
+{
+	// traduction : Bravo, tu as donné une charge de travail beaucoup trop élevée et le stagiaire est parti en burn-out alors qu'il n'est pas payé, il veut te faire passer au prud'homme (c'est ça les stagiaires de la gens Z)
+	return ("Congratulations, you gave the workload way too much and the intern went into burnout even though he doesn’t get paid; he wants to put you through the labor tribunal (that’s what people Z interns do).");
+}
+
+const char* Intern::threeFirstNameNoCorrect::what() const throw()
+{
+	return ("the 3 first name is no correct.");
+}
+
+const char* Intern::nameNoCorrectFormCreateForm::what() const throw()
+{
+	return ("There is no form under that name.");
+}
+
+const char* Intern::formNoCreate::what() const throw()
+{
+	return ("This form does not exist; the intern cannot create it.");
 }

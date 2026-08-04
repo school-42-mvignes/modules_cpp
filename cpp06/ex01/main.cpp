@@ -1,3 +1,14 @@
+/* ************************************************************************** */
+/*                                                                            */
+/*                                                        :::      ::::::::   */
+/*   main.cpp                                           :+:      :+:    :+:   */
+/*                                                    +:+ +:+         +:+     */
+/*   By: mvignes <mvignes@student.42.fr>            +#+  +:+       +#+        */
+/*                                                +#+#+#+#+#+   +#+           */
+/*   Created: 2026/08/04 14:33:46 by mvignes           #+#    #+#             */
+/*   Updated: 2026/08/04 15:10:35 by mvignes          ###   ########.fr       */
+/*                                                                            */
+/* ************************************************************************** */
 
 #include "Serializer.hpp"
 
@@ -26,8 +37,8 @@ int	main(void)
 	ptr = Serializer::serialize(&data_test_alpha);
 	std::cout << BLUE << GRAS << "ptr = " << RESET << ptr << "\n\n";
 
-//	if (data_test_beta == &data_test_alpha)
-//		std::cout << "OK, pointeurs identiques\n";
-//	else
-//		std::cout << "FAIL\n";
+	if (data_test_beta == &data_test_alpha)
+		std::cout << GREEN << GRAS << "OK, pointeurs identiques\n" << RESET;
+	else
+		std::cout << RED << GRAS << "FAIL\n" << RESET;
 }

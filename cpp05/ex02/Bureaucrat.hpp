@@ -6,7 +6,7 @@
 /*   By: mvignes <mvignes@student.42.fr>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/07/22 16:21:01 by mvignes           #+#    #+#             */
-/*   Updated: 2026/08/01 18:06:31 by mvignes          ###   ########.fr       */
+/*   Updated: 2026/08/04 15:29:06 by mvignes          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -49,21 +49,14 @@ public:
 	class GradeTooHighException : public std::exception
 	{
 	public:
-		const char* what() const throw()
-		{
-			return ("Grade too high.");
-		}
+		const char* what() const throw();
 	};
 
 	class GradeTooLowException : public std::exception
 	{
 	public:
-		const char* what() const throw()
-		{
-			return ("Grade too low.");
-		}
+		const char* what() const throw();
 	};
-	
 };
 
 std::ostream&	operator<<(std::ostream& o, const Bureaucrat &value);
