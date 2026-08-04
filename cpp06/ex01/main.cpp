@@ -6,8 +6,6 @@ int	main(void)
 	Data		data_test_alpha;
 	Data		*data_test_beta;
 	uintptr_t	ptr;
-	(void)data_test_beta;
-	(void)ptr;
 
 	data_test_alpha.valueint = 42;
 	data_test_alpha.valuestr = "On va faire un burn out avec ces cpp";
@@ -27,4 +25,9 @@ int	main(void)
 
 	ptr = Serializer::serialize(&data_test_alpha);
 	std::cout << BLUE << GRAS << "ptr = " << RESET << ptr << "\n\n";
+
+//	if (data_test_beta == &data_test_alpha)
+//		std::cout << "OK, pointeurs identiques\n";
+//	else
+//		std::cout << "FAIL\n";
 }
