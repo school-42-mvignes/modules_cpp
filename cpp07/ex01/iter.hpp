@@ -6,7 +6,7 @@
 /*   By: mvignes <mvignes@student.42.fr>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/08/05 11:11:36 by mvignes           #+#    #+#             */
-/*   Updated: 2026/08/05 11:16:04 by mvignes          ###   ########.fr       */
+/*   Updated: 2026/08/05 12:11:12 by mvignes          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -27,9 +27,15 @@
 # define SOULIGNER "\033[4m"
 # define RESET "\033[0m"
 
-
 template <typename T, typename F>
 void	iter(T* tab, size_t const size, F f)
+{
+	for (size_t i = 0; i < size; i++)
+		f(tab[i]);
+}
+
+template <typename T, typename F>
+void	iter(T const* tab, size_t const size, F f)
 {
 	for (size_t i = 0; i < size; i++)
 		f(tab[i]);
