@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   main.cpp                                           :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: mvignes <mvignes@student.42.fr>            +#+  +:+       +#+        */
+/*   By: vignesmattheu <vignesmattheu@student.42    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/08/03 10:33:35 by mvignes           #+#    #+#             */
-/*   Updated: 2026/08/03 16:06:25 by mvignes          ###   ########.fr       */
+/*   Updated: 2026/08/04 23:39:22 by vignesmatth      ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -19,6 +19,7 @@ int	main(int ac, char **av)
 		std::cout << RED << GRAS << "Error number waiting\n" << RESET;
 		return (0);
 	}
+	system("clear");
 	ScalarConverter::convert(av[1]);
 	return (0);
 }

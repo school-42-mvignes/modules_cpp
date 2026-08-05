@@ -69,7 +69,7 @@ public:
 	public:
 		const char* what() const throw()
 		{
-			return (" impossible");
+			return ("impossible");
 		}
 	};
 	class NotDisplayable : public std::exception
@@ -77,7 +77,7 @@ public:
 	public:
 		const char* what() const throw()
 		{
-			return (" non displayable");
+			return ("non displayable");
 		}
 	};
 };
