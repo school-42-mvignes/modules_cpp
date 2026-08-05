@@ -1,4 +1,4 @@
-NAME		= megaphone
+NAME		= Array
 CXX			= c++
 RM			= rm -f
 CXXFLAGS	= -Wall -Wextra -Werror -std=c++98 -I.
