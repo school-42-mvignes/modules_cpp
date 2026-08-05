@@ -6,7 +6,7 @@
 /*   By: mvignes <mvignes@student.42.fr>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/08/03 10:32:59 by mvignes           #+#    #+#             */
-/*   Updated: 2026/08/04 17:45:35 by mvignes          ###   ########.fr       */
+/*   Updated: 2026/08/05 10:47:50 by mvignes          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -158,9 +158,9 @@ double	ScalarConverter::parcingInput(std::string value)
 	{
 		return (std::numeric_limits<double>::quiet_NaN());
 	}
-	else if (value == "+inf" || value == "-inf" || value == "+inff" || value == "-inff")
+	else if (value == "+inf" || value == "-inf" || value == "+inff" || value == "-inff" || value == "inff" || value == "inf")
 	{
-		if (value == "+inf" || value == "+inff")
+		if (value == "+inf" || value == "+inff" || value == "inff" || value == "inf")
 			return (+std::numeric_limits<double>::infinity());
 		else
 			return (-std::numeric_limits<double>::infinity());
@@ -199,3 +199,15 @@ void	ScalarConverter::convert(std::string value)
 	printType(pivot);
 }
 
+const char* ScalarConverter::ValueNoCorrect::what() const throw()
+{
+	return ("Write a char, int, float ou double");
+}
+const char* ScalarConverter::Impossible::what() const throw()
+{
+	return ("impossible");
+}
+const char* ScalarConverter::NotDisplayable::what() const throw()
+{
+	return ("non displayable");
+}

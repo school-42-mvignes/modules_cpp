@@ -6,7 +6,7 @@
 /*   By: mvignes <mvignes@student.42.fr>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/08/03 10:43:04 by mvignes           #+#    #+#             */
-/*   Updated: 2026/08/04 15:17:22 by mvignes          ###   ########.fr       */
+/*   Updated: 2026/08/05 10:46:58 by mvignes          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -58,27 +58,18 @@ public:
 	class ValueNoCorrect : public std::exception
 	{
 	public:
-		const char* what() const throw()
-		{
-			return ("écrivé un char, int, float ou double");
-		}
+		const char* what() const throw();
 	};
 
 	class Impossible : public std::exception
 	{
 	public:
-		const char* what() const throw()
-		{
-			return ("impossible");
-		}
+		const char* what() const throw();
 	};
 	class NotDisplayable : public std::exception
 	{
 	public:
-		const char* what() const throw()
-		{
-			return ("non displayable");
-		}
+		const char* what() const throw();
 	};
 };
 

@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   main.cpp                                           :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: vignesmattheu <vignesmattheu@student.42    +#+  +:+       +#+        */
+/*   By: mvignes <mvignes@student.42.fr>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/08/04 17:45:52 by mvignes           #+#    #+#             */
-/*   Updated: 2026/08/04 23:44:15 by vignesmatth      ###   ########.fr       */
+/*   Updated: 2026/08/05 10:52:42 by mvignes          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -14,28 +14,28 @@
 
 int	main()
 {
-	srand((unsigned)time(0));
-	Base	*Premier;
-	Base	*Deuxieme;
-	Base	*Troisieme;
+	srand((unsigned)time(NULL));
+	Base	*one;
+	Base	*two;
+	Base	*three;
 
-	Premier = generate();
-	Deuxieme = generate();
-	Troisieme = generate();
+	one = generate();
+	two = generate();
+	three = generate();
 
 	system("clear");
-	std::cout << BLUE << GRAS << "Premier fois identify utiliser sur des pointeurs:\n" << RESET;
-	identity(Premier);
-	identity(Deuxieme);
-	identity(Troisieme);
+	std::cout << BLUE << GRAS << "First time identify used on pointers:\n" << RESET;
+	identity(one);
+	identity(two);
+	identity(three);
 
-	std::cout << BLUE << GRAS << "\nPremier fois identify utiliser sur des references:\n" << RESET;
-	identity(*Premier);
-	identity(*Deuxieme);
-	identity(*Troisieme);
+	std::cout << BLUE << GRAS << "\nFirst time identify used on references:\n" << RESET;
+	identity(*one);
+	identity(*two);
+	identity(*three);
 
 
-	delete Premier;
-	delete Deuxieme;
-	delete Troisieme;
+	delete one;
+	delete two;
+	delete three;
 }
