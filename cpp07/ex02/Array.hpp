@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   Array.hpp                                          :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: vignesmattheu <vignesmattheu@student.42    +#+  +:+       +#+        */
+/*   By: mvignes <mvignes@student.42.fr>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/08/05 12:17:17 by mvignes           #+#    #+#             */
-/*   Updated: 2026/08/06 10:15:40 by vignesmatth      ###   ########.fr       */
+/*   Updated: 2026/08/06 12:16:34 by mvignes          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -30,8 +30,8 @@ template<typename T>
 class Array
 {
 private:
-	T*				_tab;  // Pointeur vers le tableau d'elements T
-	unsigned int	_size; // Taille du tableau
+	T*				_tab;
+	unsigned int	_size;
 
 public:
 	Array();
@@ -41,7 +41,6 @@ public:
 
 	Array&  operator=(Array const& copy);
 
-	// Accès aux éléments : renvoie T& et non Array&
 	T&			operator[](unsigned int index);
 	const T&	operator[](unsigned int index) const;
 
@@ -66,7 +65,7 @@ Array<T>::Array(Array const& copy) : _tab(NULL), _size(0)
 template<typename T>
 Array<T>::~Array()
 {
-	delete[] _tab; // Libération de la mémoire allouée
+	delete[] _tab;
 }
 
 /****************************/
@@ -77,7 +76,7 @@ Array<T>& Array<T>::operator=(Array const& copy)
 {
 	if (this != &copy)
 	{
-		delete[] _tab; // Nettoyage de l'ancienne mémoire
+		delete[] _tab;
 		_size = copy._size;
 		_tab = new T[_size];
 		for (unsigned int i = 0; i < _size; i++)

@@ -1,7 +1,7 @@
 NAME		= Iter
 CXX			= c++
 RM			= rm -f
-CXXFLAGS	= -Wall -Wextra -Werror -std=c++98 -I.
+CXXFLAGS	= -Wall -Wextra -Werror -std=c++98 -I. -MMD -MP
 
 MAKEFLAGS	+= --no-print-directory
 
@@ -21,6 +21,7 @@ SRCS		= main.cpp\
 			
 
 OBJS		= $(SRCS:.cpp=.o)
+DEP			= $(SRCS:.cpp=.d)
 
 all: $(NAME)
 
@@ -28,14 +29,16 @@ $(NAME): $(OBJS)
 	$(CXX) $(CXXFLAGS) -o $(NAME) $(OBJS)
 	@echo "$(NAME) is ready!"
 
+-include $(DEP)
+
 clean:
-	@$(RM) -r $(OBJS)
+	@$(RM) $(OBJS) $(DEP)
 	@$(RM) vgcore.*
-	@printf "$(RED)$(OBJS) supprimé$(RESET)\n"
+	@printf "Fichiers objets et dépendances supprimés\n"
 
 fclean: clean
 	@$(RM) $(NAME)
-	@printf "$(RED)$(NAME) supprimé$(RESET)\n"
+	@printf "$(NAME) supprimé\n"
 
 re: fclean all
 
