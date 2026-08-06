@@ -3,100 +3,28 @@
 /*                                                        :::      ::::::::   */
 /*   Array.hpp                                          :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: mvignes <mvignes@student.42.fr>            +#+  +:+       +#+        */
+/*   By: vignesmattheu <vignesmattheu@student.42    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/08/05 12:17:17 by mvignes           #+#    #+#             */
-/*   Updated: 2026/08/05 21:23:21 by mvignes          ###   ########.fr       */
+/*   Updated: 2026/08/06 10:15:40 by vignesmatth      ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #ifndef ARRAY_HPP
 # define ARRAY_HPP
 
-// #include <iostream>
-// #include <string>
-
-// template<typename T>
-// class Array
-// {
-// private:
-// 	T*				_tab;
-// 	// unsigned int	_size;
-// public:
-// 	Array();
-// 	Array(unsigned int n);
-// 	Array(Array const& copy);
-// 	~Array();
-	
-// 	Array&	operator=(Array const& copy);
-// 	T&	operator[](size_t index);
-// 	size_t	size();
-// };
-
-
-// /********************************/
-// /**********Constructeur**********/
-// /********************************/
-// template<typename T> Array<T>::Array() : T(NULL) {}
-
-// template<typename T>
-// Array<T>::Array(unsigned int n)
-// {
-// 	_tab = new T[n];
-// }
-
-// template<typename T>
-// Array<T>::Array(Array const& copy)
-// {
-// 	if (this != &copy)
-// 	{
-// 		this->_tab = new T[copy.size()];
-// 		for (int i = 0; i < copy.size(); i++)
-// 			this->_tab[i] = copy._tab[i];
-// 	}
-// }
-
-// template<typename T>
-// Array<T>::~Array() {}
-
-// /****************************/
-// /**********Operator**********/
-// /****************************/
-// template<typename T>
-// Array<T>&	Array<T>::operator=(Array const& copy) 
-// {
-// 	if (this != &copy)
-// 	{
-// 		this->_tab = new T[copy.size()];
-// 		for (int i = 0; i < copy.size(); i++)
-// 			this->_tab[i] = copy._tab[i];
-// 	}
-// 	reutrn (*this);
-// }
-
-// template<typename T>
-// T&	Array<T>::operator[](size_t index) 
-// {
-// 	if (index >= Array::size())
-// 		throw std::out_of_range("Indice hors des limites !");
-// 	return (_tab[index]);
-// }
-
-
-// /***************************/
-// /***********Utils***********/
-// /***************************/
-// template<typename T>
-// size_t	Array<T>::size()
-// {
-// 	size_t	i = 0;
-// 	while (this->_tab[i])
-// 		i++;
-// 	return (i);
-// }
-
 #include <iostream>
 #include <stdexcept>
+# define RED "\033[0;31m"
+# define BLUE "\033[0;34m"
+# define GREEN "\033[0;32m"
+# define CYAN "\033[0;36m"
+# define MAGENTA "\033[0;35m"
+# define GRAS "\033[1m"
+# define SOMBRE "\033[2m"
+# define ITALIQUE "\033[3m"
+# define SOULIGNER "\033[4m"
+# define RESET "\033[0m"
 
 template<typename T>
 class Array
@@ -117,7 +45,6 @@ public:
 	T&			operator[](unsigned int index);
 	const T&	operator[](unsigned int index) const;
 
-	// Prototype impose par le sujet : aucun argument, ne modifie pas l'instance (const)
 	unsigned int size() const;
 };
 
@@ -165,7 +92,7 @@ template<typename T>
 T& Array<T>::operator[](unsigned int index)
 {
 	if (index >= _size)
-		throw std::out_of_range("Indice hors des limites !");
+		throw std::out_of_range("\033[0;31mIndice hors des limites !\033[0m");
 	return _tab[index];
 }
 
@@ -173,7 +100,7 @@ template<typename T>
 const T& Array<T>::operator[](unsigned int index) const
 {
 	if (index >= _size)
-		throw std::out_of_range("Indice hors des limites !");
+		throw std::out_of_range("\033[0;31mIndice hors des limites !\033[0m");
 	return _tab[index];
 }
 
