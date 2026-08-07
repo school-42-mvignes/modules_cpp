@@ -1,4 +1,4 @@
-NAME		= Array
+NAME		= Span
 CXX			= c++
 RM			= rm -f
 # -MMD : génère un fichier .d pour chaque .cpp

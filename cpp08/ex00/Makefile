@@ -1,4 +1,4 @@
-NAME		= Array
+NAME		= easyfind
 CXX			= c++
 RM			= rm -f
 # -MMD : génère un fichier .d pour chaque .cpp
