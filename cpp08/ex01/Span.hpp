@@ -6,7 +6,7 @@
 /*   By: mvignes <mvignes@student.42.fr>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/08/07 19:00:12 by mvignes           #+#    #+#             */
-/*   Updated: 2026/08/08 15:16:21 by mvignes          ###   ########.fr       */
+/*   Updated: 2026/08/08 17:02:20 by mvignes          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -15,6 +15,7 @@
 
 #include <iostream>
 #include <string>
+#include <vector>
 
 # define RED "\033[0;31m"
 # define BLUE "\033[0;34m"
@@ -27,13 +28,12 @@
 # define SOULIGNER "\033[4m"
 # define RESET "\033[0m"
 
-// template<typename T>
+// template<typename T, typename Iterator>
 class Span
 {
 private:
-	int*			_tab;
-	unsigned int	_index;
-	unsigned int	_size;
+	std::vector<int>*	_tab;
+	unsigned int		_size;
 
 public:
 	Span();
@@ -44,9 +44,10 @@ public:
 	Span&	operator=(Span const& copy);
 
 	void	addNumber(int nb);
-	void	addNumbers(int nb);
-	void	sortestSpan();
-	void	longestSpan();
+	template <typename Iterator>
+	void	addNumbers(Iterator first, Iterator end);
+	int		shortestSpan();
+	int		longestSpan();
 	
 	class notValue : public std::exception
 	{

@@ -3,7 +3,7 @@ CXX			= c++
 RM			= rm -f
 # -MMD : génère un fichier .d pour chaque .cpp
 # -MP  : évite les erreurs si un header est supprimé ou renommé
-CXXFLAGS	= -Wall -Wextra -Werror -std=c++98 -I. -MMD -MP
+CXXFLAGS	= -Wall -Wextra -Werror -std=c++98 -I. -MMD -MP -g
 
 MAKEFLAGS	+= --no-print-directory
 
@@ -18,7 +18,8 @@ CYAN		= \033[0;36m
 GRAS		= \033[1m
 RESET		= \033[0m
 
-SRCS		= main.cpp
+SRCS		= main.cpp\
+			Span.cpp
 OBJS		= $(SRCS:.cpp=.o)
 DEP			= $(SRCS:.cpp=.d)
 
