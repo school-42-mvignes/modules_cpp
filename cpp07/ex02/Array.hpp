@@ -6,7 +6,7 @@
 /*   By: mvignes <mvignes@student.42.fr>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/08/05 12:17:17 by mvignes           #+#    #+#             */
-/*   Updated: 2026/08/06 12:16:34 by mvignes          ###   ########.fr       */
+/*   Updated: 2026/08/08 14:39:27 by mvignes          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -39,7 +39,7 @@ public:
 	Array(Array const& copy);
 	~Array();
 
-	Array&  operator=(Array const& copy);
+	Array&	operator=(Array const& copy);
 
 	T&			operator[](unsigned int index);
 	const T&	operator[](unsigned int index) const;

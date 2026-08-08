@@ -6,28 +6,43 @@
 /*   By: mvignes <mvignes@student.42.fr>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/08/07 15:29:30 by mvignes           #+#    #+#             */
-/*   Updated: 2026/08/07 17:51:18 by mvignes          ###   ########.fr       */
+/*   Updated: 2026/08/07 19:56:30 by mvignes          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #ifndef EASYFIND_HPP
 # define EASYFIND_HPP
 
-#include <iostream>
-#include <string>
-#include <vector>
-#include <list>
-#include <map>
+// #include <string>
+// #include <iterator>
+// #include <list>
+// #include <map>
+#include <algorithm>
+#include <stdexcept>
+
+# define RED "\033[0;31m"
+# define BLUE "\033[0;34m"
+# define GREEN "\033[0;32m"
+# define CYAN "\033[0;36m"
+# define MAGENTA "\033[0;35m"
+# define GRAS "\033[1m"
+# define SOMBRE "\033[2m"
+# define ITALIQUE "\033[3m"
+# define SOULIGNER "\033[4m"
+# define RESET "\033[0m"
 
 template<typename T>
 typename T::const_iterator	easyfind(T const& tab, int value)
 {
-	for(typename T::const_iterator it = tab.begin() ; it != tab.end(); ++it)
-	{
-		if (*it == value)
-			return (it);
-	}
-	return (tab.end());
+	typename T::const_iterator it = std::find(tab.begin(), tab.end(), value);
+	if (it == tab.end())
+		throw std::runtime_error("Error value no trouver");
+	// for(typename T::const_iterator it = tab.begin() ; it != tab.end(); ++it)
+	// {
+	// 	if (*it == value)
+	// 		return (it);
+	// }
+	return (it);
 }
 
 #endif
