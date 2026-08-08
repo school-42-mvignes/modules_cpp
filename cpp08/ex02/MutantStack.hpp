@@ -6,7 +6,7 @@
 /*   By: mvignes <mvignes@student.42.fr>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/08/07 17:03:20 by mvignes           #+#    #+#             */
-/*   Updated: 2026/08/08 17:45:02 by mvignes          ###   ########.fr       */
+/*   Updated: 2026/08/08 18:40:49 by mvignes          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -32,7 +32,6 @@ class MutantStack : public std::stack<T>
 private:
 
 public:
-
 	MutantStack();
 	MutantStack(MutantStack const& copy);
 	~MutantStack();

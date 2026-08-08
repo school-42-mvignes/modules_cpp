@@ -1,4 +1,4 @@
-NAME		= Array
+NAME		= RPN
 CXX			= c++
 RM			= rm -f
 # -MMD : génère un fichier .d pour chaque .cpp
@@ -18,7 +18,8 @@ CYAN		= \033[0;36m
 GRAS		= \033[1m
 RESET		= \033[0m
 
-SRCS		= main.cpp
+SRCS		= main.cpp\
+			RPN.cpp
 OBJS		= $(SRCS:.cpp=.o)
 DEP			= $(SRCS:.cpp=.d)
 

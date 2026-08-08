@@ -6,7 +6,7 @@
 /*   By: mvignes <mvignes@student.42.fr>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/08/07 19:00:12 by mvignes           #+#    #+#             */
-/*   Updated: 2026/08/08 17:02:20 by mvignes          ###   ########.fr       */
+/*   Updated: 2026/08/08 18:55:56 by mvignes          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -53,17 +53,16 @@ public:
 	{
 	public:
 		const char* what() const throw();
-		// {
-		// 	std::cout << "Value enter is NULL\n";
-		// }
 	};
 	class tabIsFull : public std::exception
 	{
 	public:
 		const char* what() const throw();
-		// {
-		// 	std::cout << "Tab of int is full\n";
-		// }
+	};
+	class numberNotIsPossibleSort : public std::exception
+	{
+	public:
+		const char* what() const throw();
 	};
 };
 

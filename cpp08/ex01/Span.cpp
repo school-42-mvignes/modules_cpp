@@ -6,18 +6,18 @@
 /*   By: mvignes <mvignes@student.42.fr>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/08/07 17:02:37 by mvignes           #+#    #+#             */
-/*   Updated: 2026/08/08 17:32:13 by mvignes          ###   ########.fr       */
+/*   Updated: 2026/08/08 18:58:47 by mvignes          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "Span.hpp"
-#include <cstddef>
 #include <vector>
 #include <algorithm>
 
 // template<typename T>
 Span::Span()
 {
+	this->_size = 0;
 	throw notValue();
 }
 
@@ -41,7 +41,8 @@ Span::Span(Span const& copy)
 // template<typename T>
 Span::~Span()
 {
-	// delete this->_tab;
+	// if (this->_tab)
+	delete[] this->_tab;
 }
 Span&	Span::operator=(Span const& copy)
 {
@@ -53,17 +54,6 @@ Span&	Span::operator=(Span const& copy)
 	return (*this);
 }
 
-// Span&	Span::operator=(Span const& copy)
-// {
-// 	if (this != &copy)
-// 	{
-// 		this->_index = copy._index;
-// 		// for (typename T::const_iterator it = copy._tab.begin() ; it != tab.end(); ++it)
-// 		for(unsigned int i = 0; i < this->_index; i++)
-// 			this->_tab[i] = copy._tab[i];
-// 	}
-// }
-
 const char* Span::notValue::what() const throw()
 {
 	return ("Value enter is NULL\n");
@@ -72,6 +62,11 @@ const char* Span::notValue::what() const throw()
 const char* Span::tabIsFull::what() const throw()
 {
 	return ("Tab of int is full\n");
+}
+
+const char* Span::numberNotIsPossibleSort::what() const throw()
+{
+	return ("Number is not possibility sort because same value\n");
 }
 
 void	Span::addNumber(int nb)
@@ -92,6 +87,8 @@ int	Span::shortestSpan()
 {
 	std::vector<int>* vecSort(this->_tab);
 	std::sort(vecSort->begin(), vecSort->end());
+	if (vecSort->begin() == vecSort->end())
+		throw numberNotIsPossibleSort();
 
 	int	shortest = vecSort[0][1] - vecSort[0][0];
 	int	size = vecSort->size();
@@ -104,6 +101,7 @@ int	Span::shortestSpan()
 			shortest = difference;
 		}
 	}
+	// delete vecSort;
 	return (shortest);
 }
 
