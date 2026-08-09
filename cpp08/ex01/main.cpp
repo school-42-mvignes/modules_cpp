@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   main.cpp                                           :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: vignesmattheu <vignesmattheu@student.42    +#+  +:+       +#+        */
+/*   By: mvignes <mvignes@student.42.fr>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/08/07 17:02:24 by mvignes           #+#    #+#             */
-/*   Updated: 2026/08/09 17:59:07 by vignesmatth      ###   ########.fr       */
+/*   Updated: 2026/08/09 18:17:50 by mvignes          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -27,8 +27,8 @@ int	main()
 		sp.addNumber(17);
 		sp.addNumber(9);
 		sp.addNumber(11);
-		std::cout << "shortestSpan = " << sp.shortestSpan() << std::endl;
-		std::cout << "longestSpan  = " << sp.longestSpan() << std::endl;
+		std::cout << "shortestSpan = " << sp.shortestSpan() << '\n';
+		std::cout << "longestSpan  = " << sp.longestSpan() << '\n';
 	}
 	catch (const std::exception& e)
 	{
@@ -53,7 +53,7 @@ int	main()
 	{
 		Span sp(5);
 		sp.addNumber(42);
-		std::cout << sp.shortestSpan() << std::endl;
+		std::cout << sp.shortestSpan() << '\n';
 	}
 	catch (const std::exception& e)
 	{
@@ -71,8 +71,8 @@ int	main()
 
 		Span sp(4);
 		sp.addNumbers(vec.begin(), vec.end());
-		std::cout << "shortestSpan = " << sp.shortestSpan() << std::endl;
-		std::cout << "longestSpan  = " << sp.longestSpan() << std::endl;
+		std::cout << "shortestSpan = " << sp.shortestSpan() << '\n';
+		std::cout << "longestSpan  = " << sp.longestSpan() << '\n';
 	}
 	catch (const std::exception& e)
 	{
@@ -89,8 +89,8 @@ int	main()
 
 		Span sp(3);
 		sp.addNumbers(lst.begin(), lst.end());
-		std::cout << "shortestSpan = " << sp.shortestSpan() << std::endl;
-		std::cout << "longestSpan  = " << sp.longestSpan() << std::endl;
+		std::cout << "shortestSpan = " << sp.shortestSpan() << '\n';
+		std::cout << "longestSpan  = " << sp.longestSpan() << '\n';
 	}
 	catch (const std::exception& e)
 	{
@@ -106,8 +106,8 @@ int	main()
 		Span sp2(sp1);
 		Span sp3(10);
 		sp3 = sp1;
-		std::cout << "sp2 shortestSpan = " << sp2.shortestSpan() << std::endl;
-		std::cout << "sp3 shortestSpan = " << sp3.shortestSpan() << std::endl;
+		std::cout << "sp2 shortestSpan = " << sp2.shortestSpan() << '\n';
+		std::cout << "sp3 shortestSpan = " << sp3.shortestSpan() << '\n';
 	}
 	catch (const std::exception& e)
 	{
@@ -124,8 +124,8 @@ int	main()
 
 		Span bigSpan(1000);
 		bigSpan.addNumbers(big.begin(), big.end());
-		std::cout << "shortestSpan = " << bigSpan.shortestSpan() << std::endl;
-		std::cout << "longestSpan  = " << bigSpan.longestSpan() << std::endl;
+		std::cout << "shortestSpan = " << bigSpan.shortestSpan() << '\n';
+		std::cout << "longestSpan  = " << bigSpan.longestSpan() << '\n';
 	}
 	catch (const std::exception& e)
 	{

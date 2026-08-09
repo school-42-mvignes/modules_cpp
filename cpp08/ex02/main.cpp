@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   main.cpp                                           :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: vignesmattheu <vignesmattheu@student.42    +#+  +:+       +#+        */
+/*   By: mvignes <mvignes@student.42.fr>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/08/07 17:02:58 by mvignes           #+#    #+#             */
-/*   Updated: 2026/08/09 18:05:00 by vignesmatth      ###   ########.fr       */
+/*   Updated: 2026/08/09 18:17:33 by mvignes          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -22,9 +22,9 @@ int main()
 		MutantStack<int> mstack;
 		mstack.push(5);
 		mstack.push(17);
-		std::cout << mstack.top() << std::endl;
+		std::cout << mstack.top() << '\n';
 		mstack.pop();
-		std::cout << mstack.size() << std::endl;
+		std::cout << mstack.size() << '\n';
 		mstack.push(3);
 		mstack.push(5);
 		mstack.push(737);
@@ -36,7 +36,7 @@ int main()
 		--it;
 		while (it != ite)
 		{
-			std::cout << *it << std::endl;
+			std::cout << *it << '\n';
 			++it;
 		}
 		std::stack<int> s(mstack);
@@ -52,7 +52,7 @@ int main()
 		MutantStack<int>::reverse_iterator rite = mstack.rend();
 		while (rit != rite)
 		{
-			std::cout << *rit << std::endl;
+			std::cout << *rit << '\n';
 			++rit;
 		}
 	}
@@ -68,7 +68,7 @@ int main()
 		MutantStack<int>::const_iterator ite = cstack.end();
 		while (it != ite)
 		{
-			std::cout << *it << std::endl;
+			std::cout << *it << '\n';
 			++it;
 		}
 	}
@@ -83,8 +83,8 @@ int main()
 		assign.push(42);
 		assign = mstack;
 
-		std::cout << "copy.size()   = " << copy.size() << std::endl;
-		std::cout << "assign.size() = " << assign.size() << std::endl;
+		std::cout << "copy.size()   = " << copy.size() << '\n';
+		std::cout << "assign.size() = " << assign.size() << '\n';
 	}
 
 	std::cout << GREEN << GRAS << "\n\nTest avec std::string\n" << RESET;
@@ -94,7 +94,7 @@ int main()
 		mstack.push("deux");
 		mstack.push("trois");
 		for (MutantStack<std::string>::iterator it = mstack.begin(); it != mstack.end(); ++it)
-			std::cout << *it << std::endl;
+			std::cout << *it << '\n';
 	}
 
 	return 0;
