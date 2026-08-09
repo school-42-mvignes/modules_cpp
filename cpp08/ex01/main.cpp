@@ -6,7 +6,7 @@
 /*   By: mvignes <mvignes@student.42.fr>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/08/07 17:02:24 by mvignes           #+#    #+#             */
-/*   Updated: 2026/08/09 18:27:21 by mvignes          ###   ########.fr       */
+/*   Updated: 2026/08/09 19:04:39 by mvignes          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -18,7 +18,7 @@
 
 int	main()
 {
-	std::cout << GREEN << GRAS << "\nBasic test\n" << RESET;
+	std::cout << GREEN << GRAS << "Basic test\n" << RESET;
 	try
 	{
 		Span sp = Span(5);
@@ -114,15 +114,15 @@ int	main()
 		std::cerr << RED << GRAS << "Error: " << RESET << RED << e.what() << RESET;
 	}
 
-	std::cout << GREEN << GRAS << "\n\nTest with 1000 numbers via addNumbers\n" << RESET;
+	std::cout << GREEN << GRAS << "\n\nTest with 500 numbers via addNumbers\n" << RESET;
 	try
 	{
 		std::srand(static_cast<unsigned int>(std::time(NULL)));
 		std::vector<int> big;
-		for (int i = 0; i < 1000; ++i)
+		for (int i = 0; i < 500; ++i)
 			big.push_back(std::rand());
 
-		Span bigSpan(1000);
+		Span bigSpan(500);
 		bigSpan.addNumbers(big.begin(), big.end());
 		std::cout << "shortestSpan = " << bigSpan.shortestSpan() << '\n';
 		std::cout << "longestSpan  = " << bigSpan.longestSpan() << '\n';

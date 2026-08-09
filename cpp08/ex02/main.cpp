@@ -6,7 +6,7 @@
 /*   By: mvignes <mvignes@student.42.fr>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/08/07 17:02:58 by mvignes           #+#    #+#             */
-/*   Updated: 2026/08/09 18:29:03 by mvignes          ###   ########.fr       */
+/*   Updated: 2026/08/09 19:02:26 by mvignes          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -17,7 +17,7 @@
 
 int main()
 {
-	std::cout << GREEN << GRAS << "\n\nThis is an example of the subject\n" << RESET;
+	std::cout << GREEN << GRAS << "This is an example of the subject\n" << RESET;
 	{
 		MutantStack<int> mstack;
 		mstack.push(5);

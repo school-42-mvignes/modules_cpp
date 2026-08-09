@@ -6,7 +6,7 @@
 /*   By: mvignes <mvignes@student.42.fr>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/08/07 17:02:37 by mvignes           #+#    #+#             */
-/*   Updated: 2026/08/09 18:22:42 by mvignes          ###   ########.fr       */
+/*   Updated: 2026/08/09 19:04:12 by mvignes          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -84,6 +84,7 @@ int	Span::longestSpan()
 		throw numberArgIsToLow();
 	int min = *std::min_element(this->_tab.begin(), this->_tab.end());
 	int max = *std::max_element(this->_tab.begin(), this->_tab.end());
+	// std::cout << SOMBRE << "{"  << min << ", " << max << "}\n" << RESET;
 	return (max - min);
 }
 

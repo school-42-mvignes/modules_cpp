@@ -6,7 +6,7 @@
 /*   By: mvignes <mvignes@student.42.fr>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/08/07 15:29:19 by mvignes           #+#    #+#             */
-/*   Updated: 2026/08/09 18:28:21 by mvignes          ###   ########.fr       */
+/*   Updated: 2026/08/09 19:04:44 by mvignes          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -20,7 +20,7 @@
 
 int	main()
 {
-	std::cout << GREEN << GRAS << "\n\nTest with the container set\n" << RESET;
+	std::cout << GREEN << GRAS << "Test with the container set\n" << RESET;
 	try
 	{
 		std::set<int>	v1;
