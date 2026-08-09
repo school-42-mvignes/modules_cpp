@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   Span.cpp                                           :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: mvignes <mvignes@student.42.fr>            +#+  +:+       +#+        */
+/*   By: vignesmattheu <vignesmattheu@student.42    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/08/07 17:02:37 by mvignes           #+#    #+#             */
-/*   Updated: 2026/08/08 19:03:57 by mvignes          ###   ########.fr       */
+/*   Updated: 2026/08/09 18:00:04 by vignesmatth      ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -23,7 +23,6 @@ Span::Span()
 Span::Span(unsigned int n)
 {
 	this->_size = n;
-	this->_tab = new std::vector<int>[n];
 }
 
 Span::Span(Span const& copy)
@@ -35,10 +34,7 @@ Span::Span(Span const& copy)
 	}
 }
 
-Span::~Span()
-{
-	delete[] this->_tab;
-}
+Span::~Span() {}
 
 Span&	Span::operator=(Span const& copy)
 {
@@ -52,44 +48,42 @@ Span&	Span::operator=(Span const& copy)
 
 void	Span::addNumber(int nb)
 {
-	if (_tab->size() == this->_size)
+	if (this->_tab.size() == this->_size)
 		throw tabIsFull();
-	this->_tab->push_back(nb);
+	this->_tab.push_back(nb);
 }
 
-template <typename Iterator>
-void	Span::addNumbers(Iterator first, Iterator end)
-{
-	for (Iterator it = first; it != end; ++it)
-		addNumber(*it);
-}
 // template <typename Iterator>
 int	Span::shortestSpan()
 {
-	std::vector<int>* vecSort(this->_tab);
-	std::sort(vecSort->begin(), vecSort->end());
-	if (vecSort->begin() == vecSort->end())
+	if (this->_tab.size() < 2)
+		throw numberArgIsToLow();
+	std::vector<int> vecSort(this->_tab);
+	std::sort(vecSort.begin(), vecSort.end());
+	if (vecSort.begin() == vecSort.end())
 		throw numberNotIsPossibleSort();
 
-	int	shortest = vecSort[0][1] - vecSort[0][0];
-	int	size = vecSort->size();
+	int	shortest = vecSort[1] - vecSort[0];
+	int	size = vecSort.size();
 	for (int i = 0; i + 1 < size; ++i)
 	{
-		int	difference = vecSort[0][i + 1] - vecSort[0][i];
+		int	difference = vecSort[i + 1] - vecSort[i];
 
 		if ( difference < shortest)
 		{
 			shortest = difference;
 		}
+		// std::cout << SOMBRE << "{"  << vecSort[i] << ", " << vecSort[i + 1] << "}\n" << RESET;
 	}
-	// delete vecSort;
 	return (shortest);
 }
 
 int	Span::longestSpan()
 {
-	int min = *std::min_element(this->_tab->begin(), this->_tab->end());
-	int max = *std::max_element(this->_tab->begin(), this->_tab->end());
+	if (this->_tab.size() < 2)
+		throw numberArgIsToLow();
+	int min = *std::min_element(this->_tab.begin(), this->_tab.end());
+	int max = *std::max_element(this->_tab.begin(), this->_tab.end());
 	return (max - min);
 }
 
@@ -106,4 +100,9 @@ const char* Span::tabIsFull::what() const throw()
 const char* Span::numberNotIsPossibleSort::what() const throw()
 {
 	return ("Number is not possibility sort because same value\n");
+}
+
+const char* Span::numberArgIsToLow::what() const throw()
+{
+	return ("Il n'y a pas asser de valeur pour testé\n");
 }

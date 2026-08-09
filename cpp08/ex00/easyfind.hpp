@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   easyfind.hpp                                       :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: mvignes <mvignes@student.42.fr>            +#+  +:+       +#+        */
+/*   By: vignesmattheu <vignesmattheu@student.42    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/08/07 15:29:30 by mvignes           #+#    #+#             */
-/*   Updated: 2026/08/07 19:56:30 by mvignes          ###   ########.fr       */
+/*   Updated: 2026/08/09 17:47:13 by vignesmatth      ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -36,7 +36,7 @@ typename T::const_iterator	easyfind(T const& tab, int value)
 {
 	typename T::const_iterator it = std::find(tab.begin(), tab.end(), value);
 	if (it == tab.end())
-		throw std::runtime_error("Error value no trouver");
+		throw std::runtime_error("\033[0;31mError value no trouver\033[0m");
 	// for(typename T::const_iterator it = tab.begin() ; it != tab.end(); ++it)
 	// {
 	// 	if (*it == value)

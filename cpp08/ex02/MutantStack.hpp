@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   MutantStack.hpp                                    :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: mvignes <mvignes@student.42.fr>            +#+  +:+       +#+        */
+/*   By: vignesmattheu <vignesmattheu@student.42    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/08/07 17:03:20 by mvignes           #+#    #+#             */
-/*   Updated: 2026/08/08 18:40:49 by mvignes          ###   ########.fr       */
+/*   Updated: 2026/08/09 17:26:21 by vignesmatth      ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -36,8 +36,26 @@ public:
 	MutantStack(MutantStack const& copy);
 	~MutantStack();
 	MutantStack&	operator=(MutantStack const& copy);
-	typename T::const_iterator	begin();
-	typename T::const_iterator	end();
+
+	typedef typename std::stack<T>::container_type 				container_type;
+	typedef typename container_type::iterator					iterator;
+	typedef typename container_type::const_iterator				const_iterator;
+	typedef typename container_type::reverse_iterator			reverse_iterator;
+	typedef typename container_type::const_reverse_iterator		const_reverse_iterator;
+
+	/* typename container_type:: */iterator	begin();
+	/* typename container_type:: */iterator	end();
+
+	/* typename container_type:: */const_iterator	begin() const;
+	/* typename container_type:: */const_iterator	end() const;
+
+	/* typename container_type:: */reverse_iterator	rbegin();
+	/* typename container_type:: */reverse_iterator	rend();
+
+	/* typename container_type:: */const_reverse_iterator	rbegin() const;
+	/* typename container_type:: */const_reverse_iterator	rend()const;
 };
+
+#include "MutantStack.tpp"
 
 #endif

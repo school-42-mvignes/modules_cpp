@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   Span.hpp                                           :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: mvignes <mvignes@student.42.fr>            +#+  +:+       +#+        */
+/*   By: vignesmattheu <vignesmattheu@student.42    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/08/07 19:00:12 by mvignes           #+#    #+#             */
-/*   Updated: 2026/08/08 18:55:56 by mvignes          ###   ########.fr       */
+/*   Updated: 2026/08/09 15:21:39 by vignesmatth      ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -32,7 +32,7 @@
 class Span
 {
 private:
-	std::vector<int>*	_tab;
+	std::vector<int>	_tab;
 	unsigned int		_size;
 
 public:
@@ -64,6 +64,13 @@ public:
 	public:
 		const char* what() const throw();
 	};
+	class numberArgIsToLow : public std::exception
+	{
+	public:
+		const char* what() const throw();
+	};
 };
+
+#include "Span.tpp"
 
 #endif
