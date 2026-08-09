@@ -6,7 +6,7 @@
 /*   By: mvignes <mvignes@student.42.fr>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/08/07 17:02:58 by mvignes           #+#    #+#             */
-/*   Updated: 2026/08/09 18:17:33 by mvignes          ###   ########.fr       */
+/*   Updated: 2026/08/09 18:29:03 by mvignes          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -17,7 +17,7 @@
 
 int main()
 {
-	std::cout << GREEN << GRAS << "\n\nTest exemple du sujet\n" << RESET;
+	std::cout << GREEN << GRAS << "\n\nThis is an example of the subject\n" << RESET;
 	{
 		MutantStack<int> mstack;
 		mstack.push(5);
@@ -57,7 +57,7 @@ int main()
 		}
 	}
 
-	std::cout << GREEN << GRAS << "\n\nTest const_iterator sur un MutantStack const\n" << RESET;
+	std::cout << GREEN << GRAS << "\n\nTest const_iterator on a MutantStack const\n" << RESET;
 	{
 		MutantStack<int> mstack;
 		mstack.push(10);
@@ -73,7 +73,7 @@ int main()
 		}
 	}
 
-	std::cout << GREEN << GRAS << "\n\nTest constructeur de copie et operator=\n" << RESET;
+	std::cout << GREEN << GRAS << "\n\nTest copy builder and operator=\n" << RESET;
 	{
 		MutantStack<int> mstack;
 		mstack.push(1);
@@ -83,11 +83,11 @@ int main()
 		assign.push(42);
 		assign = mstack;
 
-		std::cout << "copy.size()   = " << copy.size() << '\n';
+		std::cout << "copy.size() = " << copy.size() << '\n';
 		std::cout << "assign.size() = " << assign.size() << '\n';
 	}
 
-	std::cout << GREEN << GRAS << "\n\nTest avec std::string\n" << RESET;
+	std::cout << GREEN << GRAS << "\n\nTest with std::string\n" << RESET;
 	{
 		MutantStack<std::string> mstack;
 		mstack.push("un");
@@ -96,6 +96,5 @@ int main()
 		for (MutantStack<std::string>::iterator it = mstack.begin(); it != mstack.end(); ++it)
 			std::cout << *it << '\n';
 	}
-
-	return 0;
+	return (0);
 }

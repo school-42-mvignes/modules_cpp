@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   Span.cpp                                           :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: vignesmattheu <vignesmattheu@student.42    +#+  +:+       +#+        */
+/*   By: mvignes <mvignes@student.42.fr>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/08/07 17:02:37 by mvignes           #+#    #+#             */
-/*   Updated: 2026/08/09 18:00:04 by vignesmatth      ###   ########.fr       */
+/*   Updated: 2026/08/09 18:22:42 by mvignes          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -104,5 +104,5 @@ const char* Span::numberNotIsPossibleSort::what() const throw()
 
 const char* Span::numberArgIsToLow::what() const throw()
 {
-	return ("Il n'y a pas asser de valeur pour testé\n");
+	return ("There is no value pool for tested\n");
 }

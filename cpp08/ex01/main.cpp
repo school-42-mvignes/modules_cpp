@@ -6,7 +6,7 @@
 /*   By: mvignes <mvignes@student.42.fr>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/08/07 17:02:24 by mvignes           #+#    #+#             */
-/*   Updated: 2026/08/09 18:17:50 by mvignes          ###   ########.fr       */
+/*   Updated: 2026/08/09 18:27:21 by mvignes          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -18,7 +18,7 @@
 
 int	main()
 {
-	std::cout << GREEN << GRAS << "\n\nTest de base\n" << RESET;
+	std::cout << GREEN << GRAS << "\nBasic test\n" << RESET;
 	try
 	{
 		Span sp = Span(5);
@@ -32,10 +32,10 @@ int	main()
 	}
 	catch (const std::exception& e)
 	{
-		std::cerr << e.what();
+		std::cerr << RED << GRAS << "Error: " << RESET << RED << e.what() << RESET;
 	}
 
-	std::cout << GREEN << GRAS << "\n\nTest tabIsFull (ajout au dela de la taille)\n" << RESET;
+	std::cout << GREEN << GRAS << "\n\nTest tabIsFull (addition beyond the size)\n" << RESET;
 	try
 	{
 		Span sp(2);
@@ -45,10 +45,10 @@ int	main()
 	}
 	catch (const std::exception& e)
 	{
-		std::cerr << e.what();
+		std::cerr << RED << GRAS << "Error: " << RESET << RED << e.what() << RESET;
 	}
 
-	std::cout << GREEN << GRAS << "\n\nTest numberArgIsToLow (moins de 2 valeurs)\n" << RESET;
+	std::cout << GREEN << GRAS << "\n\nTest numberArgIsToLow (less than 2 values)\n" << RESET;
 	try
 	{
 		Span sp(5);
@@ -57,10 +57,10 @@ int	main()
 	}
 	catch (const std::exception& e)
 	{
-		std::cerr << e.what();
+		std::cerr << RED << GRAS << "Error: " << RESET << RED << e.what() << RESET;
 	}
 
-	std::cout << GREEN << GRAS << "\n\nTest addNumbers witch un vector\n" << RESET;
+	std::cout << GREEN << GRAS << "\n\nTest addNumbers with one vector\n" << RESET;
 	try
 	{
 		std::vector<int> vec;
@@ -76,10 +76,10 @@ int	main()
 	}
 	catch (const std::exception& e)
 	{
-		std::cerr << e.what();
+		std::cerr << RED << GRAS << "Error: " << RESET << RED << e.what() << RESET;
 	}
 
-	std::cout << GREEN << GRAS << "\n\nTest addNumbers witch une list\n" << RESET;
+	std::cout << GREEN << GRAS << "\n\nTest addNumbers with one list\n" << RESET;
 	try
 	{
 		std::list<int> lst;
@@ -94,10 +94,10 @@ int	main()
 	}
 	catch (const std::exception& e)
 	{
-		std::cerr << e.what();
+		std::cerr << RED << GRAS << "Error: " << RESET << RED << e.what() << RESET;
 	}
 
-	std::cout << GREEN << GRAS << "\n\nTest constructeur de copie et operator=\n" << RESET;
+	std::cout << GREEN << GRAS << "\n\nCopy constructor test and operator=\n" << RESET;
 	try
 	{
 		Span sp1(5);
@@ -111,10 +111,10 @@ int	main()
 	}
 	catch (const std::exception& e)
 	{
-		std::cerr << e.what();
+		std::cerr << RED << GRAS << "Error: " << RESET << RED << e.what() << RESET;
 	}
 
-	std::cout << GREEN << GRAS << "\n\nTest avec 1000 nombres via addNumbers\n" << RESET;
+	std::cout << GREEN << GRAS << "\n\nTest with 1000 numbers via addNumbers\n" << RESET;
 	try
 	{
 		std::srand(static_cast<unsigned int>(std::time(NULL)));
@@ -129,7 +129,7 @@ int	main()
 	}
 	catch (const std::exception& e)
 	{
-		std::cerr << e.what();
+		std::cerr << RED << GRAS << "Error: " << RESET << RED << e.what() << RESET;
 	}
 
 	return (0);
