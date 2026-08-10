@@ -6,13 +6,16 @@
 /*   By: mvignes <mvignes@student.42.fr>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/08/08 18:27:32 by mvignes           #+#    #+#             */
-/*   Updated: 2026/08/08 18:37:37 by mvignes          ###   ########.fr       */
+/*   Updated: 2026/08/10 15:37:13 by mvignes          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #ifndef BITCOINEXCHANGE_HPP
 # define BITCOINEXCHANGE_HPP
 
+#include <iostream>
+#include <map>
+#include <string>
 # define RED "\033[0;31m"
 # define BLUE "\033[0;34m"
 # define GREEN "\033[0;32m"
@@ -27,6 +30,10 @@
 class Btc
 {
 private:
+	std::string						_buf;
+	// std::map<long, unsigned int>	_map;
+	std::map<std::string, std::string>	_map;
+	static bool	isGoodValueTime(int value);
 
 public:
 	Btc();
@@ -34,7 +41,15 @@ public:
 	~Btc();
 
 	Btc&	operator=(Btc const& copy);
+	void	extractData();
+	void	sortData();
+	void	afficheMap();
 
+	class failOpenFile : public std::exception
+	{
+	public:
+		const char* what() const throw();
+	};
 };
 
 

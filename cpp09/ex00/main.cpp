@@ -6,11 +6,32 @@
 /*   By: mvignes <mvignes@student.42.fr>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/08/08 18:28:57 by mvignes           #+#    #+#             */
-/*   Updated: 2026/08/08 18:29:21 by mvignes          ###   ########.fr       */
+/*   Updated: 2026/08/10 15:37:48 by mvignes          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "BitcoinExchange.hpp"
+#include <iostream>
 
-int	main()
-{}
+int	main(int ac, char **av)
+{
+	(void)av;
+	if (ac != 2)
+		return (1);
+	Btc	bitcoin;
+	try
+	{
+		std::cout << MAGENTA << "DEBUG 0\n" << RESET;
+		bitcoin.extractData();
+		std::cout << MAGENTA << "DEBUG 1\n" << RESET;
+		bitcoin.sortData();
+		std::cout << MAGENTA << "DEBUG 2\n" << RESET;
+		bitcoin.afficheMap();
+		std::cout << MAGENTA << "DEBUG 3\n" << RESET;
+	}
+	catch (const std::exception& e)
+	{
+		std::cerr << RED << GRAS << "Error waited: " << RESET << RED << e.what() << RESET << '\n';
+	}
+
+}

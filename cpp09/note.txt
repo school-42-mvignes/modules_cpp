@@ -1,0 +1,7 @@
+pour l'exercice 00, utilisé le contenaire : map
+* utilisé la fonction : qui va passer la valeur du fichier en une valeur long si elle est valide.
+* Comparer avec les valeurs (pas besoin de re passer en date ?)
+* faire un std::map<long, unsigned int>
+
+pour l'exercice 01, utilisé le contenaire : stack, ne pas init en default parce que par defaut cest deque (pk pas liste)
+pour l'exercice 02, utilisé le contenaire : vector et deque
