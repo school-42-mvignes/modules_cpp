@@ -6,7 +6,7 @@
 /*   By: mvignes <mvignes@student.42.fr>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/08/08 18:27:32 by mvignes           #+#    #+#             */
-/*   Updated: 2026/08/11 12:26:45 by mvignes          ###   ########.fr       */
+/*   Updated: 2026/08/11 14:11:13 by mvignes          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -32,12 +32,12 @@ class Btc
 private:
 	std::string				_bufInput;
 	std::string				_bufData;
-	std::map<long, float>	_mapInput;
-	std::map<long, float>	_mapData;
+	std::map<long, double>	_mapInput;
+	std::map<long, double>	_mapData;
 
 	static bool		dateToLong(std::string const& date, long& result);
 	static bool		isGoodValueTime(int value);
-	float	searchValueBitcoin(long date, float nb);
+	double	searchValueBitcoin(long date, double nb);
 
 public:
 	Btc();

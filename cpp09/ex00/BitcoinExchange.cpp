@@ -6,7 +6,7 @@
 /*   By: mvignes <mvignes@student.42.fr>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/08/08 18:28:28 by mvignes           #+#    #+#             */
-/*   Updated: 2026/08/11 14:06:39 by mvignes          ###   ########.fr       */
+/*   Updated: 2026/08/11 14:51:41 by mvignes          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -101,15 +101,19 @@ void	Btc::extractInput(char* input)
 	file.close();
 }
 
-float	Btc::searchValueBitcoin(long date, float nb)
+double	Btc::searchValueBitcoin(long date, double nb)
 {
 	// std::map<long, int>	mapSort(this->_mapData);
 	// std::qsort(mapSort.begin(), mapSort.end());
 
-	std::map<long, float>::const_iterator it = this->_mapData.lower_bound(date);
-	// std::cout << it->first << " => " << it->second << '\n';
+	// std::cout  << "\n\n" << MAGENTA << date << RESET << '\n';
+	std::map<long, double>::const_iterator it = this->_mapData.lower_bound(date);
+	// std::cout << "First = " << it->first << " second = " << it->second << '\n';
+	if (it->first != date)
+		--it;
+	// std::cout << "First = " << it->first << " second = " << it->second << '\n';
 	return (it->second * nb);
-	// for (std::map<long, float>::const_iterator it = this->_mapData.begin(); it != this->_mapData.end(); ++it)
+	// for (std::map<long, double>::const_iterator it = this->_mapData.begin(); it != this->_mapData.end(); ++it)
 	// {
 		 
 	// }
@@ -154,7 +158,7 @@ void	Btc::sortInput()
 			}
 			else
 			{
-				// this->_mapInput[key] = static_cast<float>(std::atof(valeur.c_str()));
+				// this->_mapInput[key] = static_cast<double>(std::atof(valeur.c_str()));
 				std:: cout << cle << " => " << valeur << " = " << this->searchValueBitcoin(key, std::atof(valeur.c_str()))/*Fonction qui va chercher la valeur et fait le calcul*/ << '\n';
 			}
 		}
@@ -187,7 +191,7 @@ void	Btc::sortData()
 			long	key;
 			if (!dateToLong(cle, key))
 				continue;
-			this->_mapData[key] = static_cast<float>(std::atof(valeur.c_str()));
+			this->_mapData[key] = static_cast<double>(std::atof(valeur.c_str()));
 		}
 	}
 }
@@ -212,14 +216,14 @@ void	Btc::extractData()
 void	Btc::afficheMapInput()
 {
 	std::cout << GREEN << GRAS << "Print map input\n" << RESET;
-	for (std::map<long, float>::const_iterator it = this->_mapInput.begin(); it != this->_mapInput.end(); ++it)
+	for (std::map<long, double>::const_iterator it = this->_mapInput.begin(); it != this->_mapInput.end(); ++it)
 		std::cout << it->first << " => " << it->second << '\n';
 }
 
 void	Btc::afficheMapData()
 {
 	std::cout << GREEN << GRAS << "Print map data\n" << RESET;
-	for (std::map<long, float>::const_iterator it = this->_mapData.begin(); it != this->_mapData.end(); ++it)
+	for (std::map<long, double>::const_iterator it = this->_mapData.begin(); it != this->_mapData.end(); ++it)
 		std::cout << it->first << " => " << it->second << '\n';
 }
 
