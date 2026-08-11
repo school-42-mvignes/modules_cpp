@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   RPN.hpp                                            :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: mvignes <mvignes@student.42.fr>            +#+  +:+       +#+        */
+/*   By: vignesmattheu <vignesmattheu@student.42    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/08/08 18:30:52 by mvignes           #+#    #+#             */
-/*   Updated: 2026/08/11 17:44:01 by mvignes          ###   ########.fr       */
+/*   Updated: 2026/08/11 18:17:39 by vignesmatth      ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -33,8 +33,10 @@
 class RPN
 {
 private:
-	std::stack<int/*, std::list<int> */>		_stackNb;
-	std::stack<char/*, std::list<char> */>	_stackOperator;
+	std::stack<int, std::list<int> >	_stackNb;
+
+	void	addValueInStack(char c);
+	void	applyOperator(char op);
 
 public:
 	RPN();
@@ -44,9 +46,8 @@ public:
 	RPN&	operator=(RPN const& copy);
 
 	void	CheckValueEnter(std::string str);
-	void	addValueInStack(std::string str);
-	void	calculResult();
-	
+	void	calculResult(std::string str);
+
 	class valueNoCorrect : public std::exception
 	{
 	public:

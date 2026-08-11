@@ -20,8 +20,7 @@ int	main(int ac, char **av)
 	{
 		RPN	rpn;
 		rpn.CheckValueEnter(static_cast<std::string>(av[1]));
-		rpn.addValueInStack(static_cast<std::string>(av[1]));
-		// rpn.calculResult();
+		rpn.calculResult(static_cast<std::string>(av[1]));
 	}
 	catch (const std::exception& e)
 	{

@@ -20,10 +20,7 @@ RPN::RPN() {}
 RPN::RPN(RPN const& copy)
 {
 	if (this != &copy)
-	{
 		this->_stackNb = copy._stackNb;
-		this->_stackOperator = copy._stackOperator;
-	}
 }
 
 RPN::~RPN() {}
@@ -31,45 +28,63 @@ RPN::~RPN() {}
 RPN&	RPN::operator=(RPN const& copy)
 {
 	if (this != &copy)
-	{
 		this->_stackNb = copy._stackNb;
-		this->_stackOperator = copy._stackOperator;
-	}
 	return (*this);
 }
 
 
-// void	RPN::calculResult()
-// {
-// 	if (this->_stackNb.size() == 1)
-// 		std::cout << this->_stackNb.top() << '\n';
-// 	else
-// 	{
-// 		std::stack<int>::container_type::iterator	it = this->_stackNb.top();
-// 		for (int i = 0; i < this->_stackOperator.size(); i++)
-// 	}
-// }
+void	RPN::addValueInStack(char c)
+{
+	this->_stackNb.push(c - '0');
+}
 
-void	RPN::addValueInStack(std::string str)
+void	RPN::applyOperator(char op)
+{
+	if (this->_stackNb.size() < 2)
+		throw valueNoCorrect();
+
+	int	right = this->_stackNb.top();
+	this->_stackNb.pop();
+	int	left = this->_stackNb.top();
+	this->_stackNb.pop();
+	int	result;
+
+	switch (op)
+	{
+		case '+':
+			result = left + right;
+			break;
+		case '-':
+			result = left - right;
+			break;
+		case '*':
+			result = left * right;
+			break;
+		case '/':
+			if (right == 0)
+				throw valueNoCorrect();
+			result = left / right;
+			break;
+		default:
+			throw valueNoCorrect();
+	}
+	this->_stackNb.push(result);
+}
+
+void	RPN::calculResult(std::string str)
 {
 	for (int i = 0; str[i]; i++)
 	{
 		if (isspace(str[i]))
 			continue;
 		else if (isdigit(str[i]))
-		{
-			int	value = static_cast<int>((str[i]));
-			// int	value = atoi(str[i]);
-
-			std::cout << '{' << value << '}' << " a etait rajouté a la stack nb\n";
-			this->_stackNb.push(value);
-		}
-		else if (str[i] != '/' || str[i] != '*' || str[i] != '-' || str[i] != '+')
-		{
-			std::cout << str[i] << " a etait rajouté a la stack operator\n";
-			this->_stackOperator.push(str[i]);
-		}
+			this->addValueInStack(str[i]);
+		else
+			this->applyOperator(str[i]);
 	}
+	if (this->_stackNb.size() != 1)
+		throw valueNoCorrect();
+	std::cout << this->_stackNb.top() << '\n';
 }
 
 
@@ -102,17 +117,6 @@ void	RPN::CheckValueEnter(std::string str)
 		throw valueNoCorrect(); // <----- a mopdif plus tard
 	}
 }
-
-// void	RPN::printTwoStack()
-// {
-// 	std::cout << GREEN << GRAS << "Print stack\n" << RESET;
-// 	std::stack<int, std::list<int> >::iterator	it = this->_stackNb.top();
-// 	for (int i = 0; i < this->_stackNb.size(); i++)
-// 	{
-// 		++it;
-// 	}
-// 		// std::cout << it->first << " => " << it->second << '\n';
-// }
 
 const char* RPN::valueNoCorrect::what() const throw()
 {
