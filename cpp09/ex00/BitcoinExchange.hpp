@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   BitcoinExchange.hpp                                :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: vignesmattheu <vignesmattheu@student.42    +#+  +:+       +#+        */
+/*   By: mvignes <mvignes@student.42.fr>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/08/08 18:27:32 by mvignes           #+#    #+#             */
-/*   Updated: 2026/08/11 08:34:45 by vignesmatth      ###   ########.fr       */
+/*   Updated: 2026/08/11 12:26:45 by mvignes          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -30,10 +30,14 @@
 class Btc
 {
 private:
-	std::string						_buf;
-	std::map<long, float>	_map;
-	static bool  dateToLong(std::string const& date, long& result);
-	static bool	isGoodValueTime(int value);
+	std::string				_bufInput;
+	std::string				_bufData;
+	std::map<long, float>	_mapInput;
+	std::map<long, float>	_mapData;
+
+	static bool		dateToLong(std::string const& date, long& result);
+	static bool		isGoodValueTime(int value);
+	float	searchValueBitcoin(long date, float nb);
 
 public:
 	Btc();
@@ -41,11 +45,21 @@ public:
 	~Btc();
 
 	Btc&	operator=(Btc const& copy);
+
+	void	extractInput(char* input);
 	void	extractData();
+
+	void	sortInput();
 	void	sortData();
-	void	afficheMap();
+	void	afficheMapInput();
+	void	afficheMapData();
 
 	class failOpenFile : public std::exception
+	{
+	public:
+		const char* what() const throw();
+	};
+	class errorDataOrValueBitcoin : public std::exception
 	{
 	public:
 		const char* what() const throw();

@@ -6,7 +6,7 @@
 /*   By: mvignes <mvignes@student.42.fr>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/08/08 18:28:57 by mvignes           #+#    #+#             */
-/*   Updated: 2026/08/10 15:37:48 by mvignes          ###   ########.fr       */
+/*   Updated: 2026/08/11 12:34:27 by mvignes          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -21,13 +21,16 @@ int	main(int ac, char **av)
 	Btc	bitcoin;
 	try
 	{
-		std::cout << MAGENTA << "DEBUG 0\n" << RESET;
+		// std::cout << MAGENTA << "DEBUG 0\n" << RESET;
 		bitcoin.extractData();
-		std::cout << MAGENTA << "DEBUG 1\n" << RESET;
+		// std::cout << MAGENTA << "DEBUG 1\n" << RESET;
 		bitcoin.sortData();
-		std::cout << MAGENTA << "DEBUG 2\n" << RESET;
-		bitcoin.afficheMap();
-		std::cout << MAGENTA << "DEBUG 3\n" << RESET;
+		// std::cout << MAGENTA << "DEBUG 2\n" << RESET;
+		// bitcoin.afficheMapData();
+		// std::cout << MAGENTA << "DEBUG 3\n" << RESET;
+		bitcoin.extractInput(av[1]);
+		bitcoin.sortInput();
+		// bitcoin.afficheMapInput();
 	}
 	catch (const std::exception& e)
 	{
