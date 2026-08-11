@@ -6,7 +6,7 @@
 /*   By: mvignes <mvignes@student.42.fr>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/08/08 18:28:28 by mvignes           #+#    #+#             */
-/*   Updated: 2026/08/11 13:27:22 by mvignes          ###   ########.fr       */
+/*   Updated: 2026/08/11 14:06:39 by mvignes          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -51,15 +51,10 @@ Btc&	Btc::operator=(Btc const& copy)
 /*----------Utils----------*/
 bool	Btc::dateToLong(std::string const& date, long& result)
 {
-	// Longueur fixe : "YYYY-MM-DD" = 10 caractères
 	if (date.size() != 10)
 		return (false);
-
-	// 2. Les séparateurs doivent être aux bonnes positions
 	if (date[4] != '-' || date[7] != '-')
 		return (false);
-
-	// 3. Tout le reste doit être des chiffres
 	for (size_t i = 0; i < date.size(); ++i)
 	{
 		if (i == 4 || i == 7)
@@ -68,25 +63,21 @@ bool	Btc::dateToLong(std::string const& date, long& result)
 			return (false);
 	}
 
-	// Extraction année / mois / jour
 	int	year = std::atoi(date.substr(0, 4).c_str());
 	int	month = std::atoi(date.substr(5, 2).c_str());
 	int	day = std::atoi(date.substr(8, 2).c_str());
 
-	// Validation des bornes
 	if (month < 1 || month > 12)
 		return (false);
-
 	int		daysInMonth[12] = {31, 28, 31, 30, 31, 30, 31, 31, 30, 31, 30, 31};
 	bool	isLeap = (year % 4 == 0 && (year % 100 != 0 || year % 400 == 0));
 	int		maxDay = daysInMonth[month - 1];
+
 	if (month == 2 && isLeap)
 		maxDay = 29;
-
 	if (day < 1 || day > maxDay)
 			return (false);
 
-	// Construction de la valeur finale
 	result = static_cast<long>(year) * 10000 + month * 100 + day;
 	return (true);
 }
@@ -110,16 +101,19 @@ void	Btc::extractInput(char* input)
 	file.close();
 }
 
-// float	Btc::searchValueBitcoin(long date, float nb)
-// {
-// 	long	dateData;
+float	Btc::searchValueBitcoin(long date, float nb)
+{
+	// std::map<long, int>	mapSort(this->_mapData);
+	// std::qsort(mapSort.begin(), mapSort.end());
 
-// 	for (std::map<long, float>::const_iterator it = this->_mapData.begin(); it != this->_mapData.end(); ++it)
-// 	{
-// 		if (it[0] == date)
-// 			dateData = 
-// 	}
-// }
+	std::map<long, float>::const_iterator it = this->_mapData.lower_bound(date);
+	// std::cout << it->first << " => " << it->second << '\n';
+	return (it->second * nb);
+	// for (std::map<long, float>::const_iterator it = this->_mapData.begin(); it != this->_mapData.end(); ++it)
+	// {
+		 
+	// }
+}
 
 void	Btc::sortInput()
 {
@@ -161,7 +155,7 @@ void	Btc::sortInput()
 			else
 			{
 				// this->_mapInput[key] = static_cast<float>(std::atof(valeur.c_str()));
-				std:: cout << cle << " => " << valeur << " = " << /*Fonction qui va chercher la valeur et fait le calcul*/ '\n';
+				std:: cout << cle << " => " << valeur << " = " << this->searchValueBitcoin(key, std::atof(valeur.c_str()))/*Fonction qui va chercher la valeur et fait le calcul*/ << '\n';
 			}
 		}
 	}
