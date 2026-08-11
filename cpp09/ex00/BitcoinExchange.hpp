@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   BitcoinExchange.hpp                                :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: mvignes <mvignes@student.42.fr>            +#+  +:+       +#+        */
+/*   By: vignesmattheu <vignesmattheu@student.42    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/08/08 18:27:32 by mvignes           #+#    #+#             */
-/*   Updated: 2026/08/10 15:37:13 by mvignes          ###   ########.fr       */
+/*   Updated: 2026/08/11 08:34:45 by vignesmatth      ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -31,8 +31,8 @@ class Btc
 {
 private:
 	std::string						_buf;
-	// std::map<long, unsigned int>	_map;
-	std::map<std::string, std::string>	_map;
+	std::map<long, float>	_map;
+	static bool  dateToLong(std::string const& date, long& result);
 	static bool	isGoodValueTime(int value);
 
 public:
