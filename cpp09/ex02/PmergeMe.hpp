@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   PmergeMe.hpp                                       :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: mvignes <mvignes@student.42.fr>            +#+  +:+       +#+        */
+/*   By: vignesmattheu <vignesmattheu@student.42    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/08/08 18:32:51 by mvignes           #+#    #+#             */
-/*   Updated: 2026/08/19 00:00:00 by mvignes          ###   ########.fr       */
+/*   Updated: 2026/08/19 14:27:52 by vignesmatth      ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -39,7 +39,7 @@ typedef int	value_type;
 class PmergeMe
 {
 private:
-	std::vector<value_type>	_vec;
+	std::vector<value_type>		_vec;
 	std::deque<value_type>		_deq;
 	double						_timeVector; // en microsecondes
 	double						_timeDeque;  // en microsecondes

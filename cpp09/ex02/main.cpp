@@ -3,22 +3,22 @@
 /*                                                        :::      ::::::::   */
 /*   main.cpp                                           :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: mvignes <mvignes@student.42.fr>            +#+  +:+       +#+        */
+/*   By: vignesmattheu <vignesmattheu@student.42    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/08/08 18:33:20 by mvignes           #+#    #+#             */
-/*   Updated: 2026/08/19 00:00:00 by mvignes          ###   ########.fr       */
+/*   Updated: 2026/08/19 14:40:51 by vignesmatth      ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "PmergeMe.hpp"
 
-int	main(int argc, char **argv)
+int	main(int ac, char **av)
 {
 	try
 	{
 		PmergeMe	pm;
 
-		pm.parseArgs(argc, argv);
+		pm.parseArgs(ac, av);
 		pm.printBefore();
 		pm.sortVector();
 		pm.sortDeque();
