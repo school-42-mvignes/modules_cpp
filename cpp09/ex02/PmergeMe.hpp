@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   PmergeMe.hpp                                       :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: vignesmattheu <vignesmattheu@student.42    +#+  +:+       +#+        */
+/*   By: mvignes <mvignes@student.42.fr>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/08/08 18:32:51 by mvignes           #+#    #+#             */
-/*   Updated: 2026/08/19 14:27:52 by vignesmatth      ###   ########.fr       */
+/*   Updated: 2026/08/19 19:20:24 by mvignes          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -35,6 +35,12 @@
 // jamais "int" en dur. (Note : parseValue() resterait a adapter, vu qu'elle
 // valide specifiquement un format d'entier.)
 typedef int	value_type;
+
+typedef struct pair
+{
+	int	w;
+	int	l;
+};
 
 class PmergeMe
 {
@@ -68,8 +74,8 @@ public:
 	// Pour l'instant chaque fonction ne fait que mesurer un temps ~0 autour
 	// d'un bloc de pseudo-code, pour que l'archi compile et tourne de bout
 	// en bout des aujourd'hui.
-	void	sortVector();
-	void	sortDeque();
+	template<typename T>
+	void	sortContainer(T *vec);
 
 	void	printTimes() const;
 

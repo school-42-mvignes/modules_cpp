@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   PmergeMe.cpp                                       :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: vignesmattheu <vignesmattheu@student.42    +#+  +:+       +#+        */
+/*   By: mvignes <mvignes@student.42.fr>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/08/08 18:33:04 by mvignes           #+#    #+#             */
-/*   Updated: 2026/08/19 14:24:06 by vignesmatth      ###   ########.fr       */
+/*   Updated: 2026/08/19 19:43:25 by mvignes          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -58,7 +58,7 @@ value_type	PmergeMe::parseValue(std::string const& token)
 	}
 
 	errno = 0;
-	char*	end;
+	char	*end;
 	long	result = std::strtol(token.c_str(), &end, 10);
 
 	if (*end != '\0' || errno == ERANGE || result > INT_MAX)
@@ -98,13 +98,23 @@ void	PmergeMe::printAfter() const
 	PmergeMe::printContainer("After:  ", this->_vec);
 }
 
-void	PmergeMe::sortVector()
+template<typename T>
+void	PmergeMe::sortContainer(T *vec)
 {
 	struct timeval	start;
 	struct timeval	end;
 
 	gettimeofday(&start, NULL);
 
+	if (vec->size() <= 1)
+	{
+		std::cout << "c'est deja trier\n";
+		return ;
+	}
+
+	// pair;
+	// vec = T<pair> ;
+	
 	// === TODO : Ford-Johnson (merge-insertion sort) sur _vec ===
 	// 1. Cas de base : si _vec.size() <= 1, deja trie, ne rien faire.
 	// 2. Former des paires d'elements consecutifs (a, b) :
@@ -121,21 +131,8 @@ void	PmergeMe::sortVector()
 	gettimeofday(&end, NULL);
 	this->_timeVector = (end.tv_sec - start.tv_sec) * 1000000.0
 		+ (end.tv_usec - start.tv_usec);
-}
-
-void	PmergeMe::sortDeque()
-{
-	struct timeval	start;
-	struct timeval	end;
-
-	gettimeofday(&start, NULL);
-
-	// === TODO : meme algorithme que sortVector(), applique a _deq ===
-	// (voir le detail des etapes dans sortVector() ci-dessus)
-
-	gettimeofday(&end, NULL);
-	this->_timeDeque = (end.tv_sec - start.tv_sec) * 1000000.0
-		+ (end.tv_usec - start.tv_usec);
+	
+	return (vec);
 }
 
 void	PmergeMe::printTimes() const
