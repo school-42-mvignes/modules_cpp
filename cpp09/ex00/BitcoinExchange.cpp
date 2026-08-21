@@ -6,7 +6,7 @@
 /*   By: mvignes <mvignes@student.42.fr>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/08/08 18:28:28 by mvignes           #+#    #+#             */
-/*   Updated: 2026/08/11 14:51:41 by mvignes          ###   ########.fr       */
+/*   Updated: 2026/08/21 17:08:08 by mvignes          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -27,7 +27,7 @@ Btc::Btc(Btc const& copy)
 	{
 		this->_bufInput = copy._bufInput;
 		this->_bufData = copy._bufData;
-		this->_mapInput = copy._mapInput;
+		// this->_mapInput = copy._mapInput;
 		this->_mapData = copy._mapData;
 	}
 }
@@ -41,7 +41,7 @@ Btc&	Btc::operator=(Btc const& copy)
 	{
 		this->_bufInput = copy._bufInput;
 		this->_bufData = copy._bufData;
-		this->_mapInput = copy._mapInput;
+		// this->_mapInput = copy._mapInput;
 		this->_mapData = copy._mapData;
 	}
 	return (*this);
@@ -109,7 +109,10 @@ double	Btc::searchValueBitcoin(long date, double nb)
 	// std::cout  << "\n\n" << MAGENTA << date << RESET << '\n';
 	std::map<long, double>::const_iterator it = this->_mapData.lower_bound(date);
 	// std::cout << "First = " << it->first << " second = " << it->second << '\n';
-	if (it->first != date)
+	
+	if (it == this->_mapData.end())
+		return (0);
+	if (it != this->_mapData.begin() && it->first != date)
 		--it;
 	// std::cout << "First = " << it->first << " second = " << it->second << '\n';
 	return (it->second * nb);
@@ -138,28 +141,33 @@ void	Btc::sortInput()
 		if (std::getline(pair_s, cle, '|') && std::getline(pair_s, valeur, '\n'))
 		{
 			long	key;
-			// std::cout << cle << '\n';
-			// std::cout << valeur << '\n';
+			char	*verif = NULL;
+
 			if (cle == "date " && valeur == " value")
 				continue;
+
 			cle = cle.substr(0, cle.length() - 1);
-			valeur = valeur.substr(1, cle.length());
+			valeur = valeur.substr(1, valeur.length());
+			double valeur_double = std::strtod(valeur.c_str(), &verif);
+			if (verif && verif[0] != '\0')
+			{
+				std::cout << RED << "Error: bad input=> " << RESET << cle << '\n';
+				continue;
+			}
+
 			if (!dateToLong(cle, key))
 			{
 				// std::cerr << RED << "cle = " << cle << ", valeur = " << valeur << RESET << '\n';
 				std::cout << RED << "Error: bad input=> " << RESET << cle << '\n';
 			}
-			else if (std::atof(valeur.c_str()) < 0 || std::atof(valeur.c_str()) > 1000)
-			{
-				if (std::atof(valeur.c_str()) < 0)
-					std::cout << RED << "Error: not a positive number.\n" << RESET;
-				else
-					std::cout << RED << "Error: too large a number.\n" << RESET;
-			}
+			else if (valeur_double < 0)
+				std::cout << RED << "Error: not a positive number.\n" << RESET;
+			else if (valeur_double > 1000)
+				std::cout << RED << "Error: too large a number.\n" << RESET;
 			else
 			{
-				// this->_mapInput[key] = static_cast<double>(std::atof(valeur.c_str()));
-				std:: cout << cle << " => " << valeur << " = " << this->searchValueBitcoin(key, std::atof(valeur.c_str()))/*Fonction qui va chercher la valeur et fait le calcul*/ << '\n';
+				// this->_mapInput.at(key) = static_cast<double>(std::atof(valeur.c_str()));
+				std:: cout << cle << " => " << valeur << " = " << this->searchValueBitcoin(key, valeur_double)/*Fonction qui va chercher la valeur et fait le calcul*/ << '\n';
 			}
 		}
 	}
@@ -191,7 +199,7 @@ void	Btc::sortData()
 			long	key;
 			if (!dateToLong(cle, key))
 				continue;
-			this->_mapData[key] = static_cast<double>(std::atof(valeur.c_str()));
+			this->_mapData[key] = std::atof(valeur.c_str());
 		}
 	}
 }
@@ -213,12 +221,12 @@ void	Btc::extractData()
 }
 
 /*----------Utils dev----------*/
-void	Btc::afficheMapInput()
-{
-	std::cout << GREEN << GRAS << "Print map input\n" << RESET;
-	for (std::map<long, double>::const_iterator it = this->_mapInput.begin(); it != this->_mapInput.end(); ++it)
-		std::cout << it->first << " => " << it->second << '\n';
-}
+// void	Btc::afficheMapInput()
+// {
+// 	std::cout << GREEN << GRAS << "Print map input\n" << RESET;
+// 	for (std::map<long, double>::const_iterator it = this->_mapInput.begin(); it != this->_mapInput.end(); ++it)
+// 		std::cout << it->first << " => " << it->second << '\n';
+// }
 
 void	Btc::afficheMapData()
 {

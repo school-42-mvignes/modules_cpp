@@ -6,7 +6,7 @@
 /*   By: mvignes <mvignes@student.42.fr>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/08/08 18:28:57 by mvignes           #+#    #+#             */
-/*   Updated: 2026/08/11 12:34:27 by mvignes          ###   ########.fr       */
+/*   Updated: 2026/08/21 16:47:25 by mvignes          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -18,6 +18,7 @@ int	main(int ac, char **av)
 	(void)av;
 	if (ac != 2)
 		return (1);
+	
 	Btc	bitcoin;
 	try
 	{
