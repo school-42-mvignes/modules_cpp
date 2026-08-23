@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   main.cpp                                           :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: mvignes <mvignes@student.42.fr>            +#+  +:+       +#+        */
+/*   By: vignesmattheu <vignesmattheu@student.42    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/08/08 18:28:57 by mvignes           #+#    #+#             */
-/*   Updated: 2026/08/21 16:47:25 by mvignes          ###   ########.fr       */
+/*   Updated: 2026/08/23 12:39:58 by vignesmatth      ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -17,7 +17,10 @@ int	main(int ac, char **av)
 {
 	(void)av;
 	if (ac != 2)
+	{
+		std::cout << RED << "Error: could not open file.\n" << RESET;
 		return (1);
+	}
 	
 	Btc	bitcoin;
 	try

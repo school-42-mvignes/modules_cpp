@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   PmergeMe.hpp                                       :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: mvignes <mvignes@student.42.fr>            +#+  +:+       +#+        */
+/*   By: vignesmattheu <vignesmattheu@student.42    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/08/08 18:32:51 by mvignes           #+#    #+#             */
-/*   Updated: 2026/08/19 19:20:24 by mvignes          ###   ########.fr       */
+/*   Updated: 2026/08/23 11:45:09 by vignesmatth      ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -29,61 +29,62 @@
 #include <vector>
 #include <deque>
 
-// Type des elements tries. Le sujet impose des entiers positifs, donc "int"
-// pour l'instant. Si un jour on veut tester avec des doubles, on ne change
-// QUE cette ligne : le reste de la classe utilise "value_type" partout,
-// jamais "int" en dur. (Note : parseValue() resterait a adapter, vu qu'elle
-// valide specifiquement un format d'entier.)
 typedef int	value_type;
 
-typedef struct pair
+struct Pair
 {
-	int	w;
-	int	l;
+	value_type	winner;
+	value_type	loser;
 };
 
+class InvalidArgument : public std::exception
+{
+public:
+	const char*	what() const throw();
+};
+
+value_type		parseValue(std::string const& token);
+std::vector<value_type>	parseArgs(int ac, char **av);
+
+template <typename Container>
 class PmergeMe
 {
 private:
-	std::vector<value_type>		_vec;
-	std::deque<value_type>		_deq;
-	double						_timeVector; // en microsecondes
-	double						_timeDeque;  // en microsecondes
+	Container	_Container;
+	double		_time;
 
-	static value_type	parseValue(std::string const& token);
-	static void			printContainer(std::string const& label,
-							std::vector<value_type> const& v);
+	// std::vector<value_type>		_vec;
+	// std::deque<value_type>		_deq;
+	// double						_timeVector; // en microsecondes
+	// double						_timeDeque;  // en microsecondes
+
+
+	std::vector<Pair>		createPairs(Container const& v);
+	Container				getWinners(std::vector<Pair> const& pairs);
+	value_type				getLoser(std::vector<Pair> const& pairs, value_type winner);
+	value_type				getWinner(std::vector<Pair> const& pairs, value_type loser);
+	std::vector<value_type>	getLosers(std::vector<Pair> const& pairs, Container const& mainChain, value_type exclude);
+	std::vector<size_t>		createInsertionOrder(size_t nb);
+	size_t					findPosition(Container const &v, value_type val);
+	size_t					binaryInsertPos(Container const &v, size_t low, size_t higth, value_type x);
+	Container				mergeInsertionSort(Container v);
+
+	PmergeMe();
+	void  debugPrint(std::string const& label, Container const& c) const;
+	void  debugPrintPairs(std::vector<Pair> const& pairs) const;
 
 public:
-	PmergeMe();
+	PmergeMe(std::vector<value_type> const& values);
 	PmergeMe(PmergeMe const& copy);
 	~PmergeMe();
 
 	PmergeMe&	operator=(PmergeMe const& copy);
 
-	// Prise de donnees : parse argv, remplit _vec ET _deq avec les memes
-	// valeurs, dans le meme ordre. Leve InvalidArgument si quoi que ce soit
-	// ne va pas (pas assez d'arguments, caractere invalide, negatif,
-	// depassement de capacite de value_type).
-	void	parseArgs(int argc, char **argv);
-
-	void	printBefore() const;
-	void	printAfter() const;
-
-	// Algorithme (Ford-Johnson / merge-insertion sort) : a ecrire plus tard.
-	// Pour l'instant chaque fonction ne fait que mesurer un temps ~0 autour
-	// d'un bloc de pseudo-code, pour que l'archi compile et tourne de bout
-	// en bout des aujourd'hui.
-	template<typename T>
-	void	sortContainer(T *vec);
-
-	void	printTimes() const;
-
-	class InvalidArgument : public std::exception
-	{
-	public:
-		const char*	what() const throw();
-	};
+	void	printSequence(std::string const& label) const;
+	void	sort();
+	double	getTime();
 };
+
+#include "PmergeMe.tpp"
 
 #endif
