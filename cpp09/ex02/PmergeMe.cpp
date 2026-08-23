@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   PmergeMe.cpp                                       :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: vignesmattheu <vignesmattheu@student.42    +#+  +:+       +#+        */
+/*   By: mvignes <mvignes@student.42.fr>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/08/08 18:33:04 by mvignes           #+#    #+#             */
-/*   Updated: 2026/08/23 12:02:17 by vignesmatth      ###   ########.fr       */
+/*   Updated: 2026/08/23 16:18:23 by mvignes          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -23,6 +23,11 @@
 const char*	InvalidArgument::what() const throw()
 {
 	return ("Error invalid argument lors du parsing");
+}
+
+const char*	InvalidArgumentDoublon::what() const throw()
+{
+	return ("Error invalid argument lors du parsing, value in doublon");
 }
 
 value_type	parseValue(std::string const& token)
@@ -55,7 +60,7 @@ std::vector<value_type>	parseArgs(int ac, char **av)
 		for (size_t j = 0; j < values.size(); j++)
 		{
 			if (values[j] == value)
-				throw InvalidArgument();
+				throw InvalidArgumentDoublon();
 		}
 		values.push_back(value);
 	}

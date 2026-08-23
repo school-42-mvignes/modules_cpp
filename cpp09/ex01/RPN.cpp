@@ -6,7 +6,7 @@
 /*   By: mvignes <mvignes@student.42.fr>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/08/08 18:31:01 by mvignes           #+#    #+#             */
-/*   Updated: 2026/08/11 17:57:50 by mvignes          ###   ########.fr       */
+/*   Updated: 2026/08/23 16:15:00 by mvignes          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -104,7 +104,7 @@ void	RPN::CheckValueEnter(std::string str)
 			}
 			else
 			{
-				std::cout << "cest pas bon, la fonction check a dit non\n";
+				// std::cout << "cest pas bon, la fonction check a dit non\n";
 				throw valueNoCorrect();
 			}
 		}
@@ -113,12 +113,12 @@ void	RPN::CheckValueEnter(std::string str)
 	}
 	if (nbOperator != nbValue - 1)
 	{
-		std::cout << "OUI OUI BAGUETTE\n" << nbOperator << "ptit pause " << nbValue << '\n';
+		// std::cout << "OUI OUI BAGUETTE\n" << nbOperator << "ptit pause " << nbValue << '\n';
 		throw valueNoCorrect(); // <----- a mopdif plus tard
 	}
 }
 
 const char* RPN::valueNoCorrect::what() const throw()
 {
-	return ("c'est pas les bonnes valeurs frero");
+	return ("These are not the right values");
 }

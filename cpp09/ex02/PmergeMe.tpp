@@ -1,4 +1,14 @@
-
+/* ************************************************************************** */
+/*                                                                            */
+/*                                                        :::      ::::::::   */
+/*   PmergeMe.tpp                                       :+:      :+:    :+:   */
+/*                                                    +:+ +:+         +:+     */
+/*   By: mvignes <mvignes@student.42.fr>            +#+  +:+       +#+        */
+/*                                                +#+#+#+#+#+   +#+           */
+/*   Created: 2026/08/17 16:24:10 by mvignes           #+#    #+#             */
+/*   Updated: 2026/08/23 16:24:31 by mvignes          ###   ########.fr       */
+/*                                                                            */
+/* ************************************************************************** */
 
 #include "PmergeMe.hpp"
 #include <cstdlib>
@@ -7,6 +17,7 @@
 #include <cerrno>
 #include <sys/time.h>
 
+/*----------Constructeur----------*/
 template <typename Container>
 PmergeMe<Container>::PmergeMe(std::vector<value_type> const& values)
 	: _Container(values.begin(), values.end()), _time(0)
@@ -46,6 +57,7 @@ PmergeMe<Container>& PmergeMe<Container>::operator=(PmergeMe const& copy)
 	return (*this);
 }
 
+/*----------Fonctrion public----------*/
 template <typename Container>
 void	PmergeMe<Container>::printSequence(std::string const& label) const
 {
@@ -96,7 +108,7 @@ void	PmergeMe<Container>::debugPrintPairs(std::vector<Pair> const& pairs) const
 }
 
 
-
+/*----------Fonction private----------*/
 // pairs/w/l : structures de travail internes, jamais retournees a l'utilisateur.
 // Seul _Container (vector ou deque selon l'instanciation) est la sequence reellement triee.
 template <typename Container>

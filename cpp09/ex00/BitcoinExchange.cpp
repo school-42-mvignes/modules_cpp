@@ -6,7 +6,7 @@
 /*   By: mvignes <mvignes@student.42.fr>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/08/08 18:28:28 by mvignes           #+#    #+#             */
-/*   Updated: 2026/08/21 17:08:08 by mvignes          ###   ########.fr       */
+/*   Updated: 2026/08/23 16:35:41 by mvignes          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -124,7 +124,7 @@ double	Btc::searchValueBitcoin(long date, double nb)
 
 void	Btc::sortInput()
 {
-	std::cout << GREEN << GRAS << "Print map input\n" << RESET;
+	// std::cout << GREEN << GRAS << "Print map input\n" << RESET;
 	std::stringstream	s(this->_bufInput);
 	std::string			paire;
 
@@ -135,9 +135,9 @@ void	Btc::sortInput()
 
 		// std::cout << MAGENTA << paire << RESET << '\n';
 		if (paire.find(" |") == std::string::npos)
-			std::cout << RED << "Error: bad input=> " << RESET << paire.substr(0, paire.length()) << '\n';
+			std::cout << RED << "Error: bad input => " << RESET << paire.substr(0, paire.length()) << '\n';
 		else if (paire.find(" | ") == std::string::npos)
-			std::cout << RED << "Error: bad input=> " << RESET << paire.substr(0, paire.length() - 2) << '\n';
+			std::cout << RED << "Error: bad input => " << RESET << paire.substr(0, paire.length() - 2) << '\n';
 		if (std::getline(pair_s, cle, '|') && std::getline(pair_s, valeur, '\n'))
 		{
 			long	key;
@@ -238,10 +238,10 @@ void	Btc::afficheMapData()
 /*----------Exeception----------*/
 const char* Btc::failOpenFile::what() const throw()
 {
-	return ("on a pas reussi a ouvrir le fichier");
+	return ("We were unable to open the file");
 }
 
 const char* Btc::errorDataOrValueBitcoin::what() const throw()
 {
-	return ("c'est pas les bonnes valeurs frero");
+	return ("These are not the right values");
 }

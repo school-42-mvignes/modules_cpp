@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   PmergeMe.hpp                                       :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: vignesmattheu <vignesmattheu@student.42    +#+  +:+       +#+        */
+/*   By: mvignes <mvignes@student.42.fr>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/08/08 18:32:51 by mvignes           #+#    #+#             */
-/*   Updated: 2026/08/23 11:45:09 by vignesmatth      ###   ########.fr       */
+/*   Updated: 2026/08/23 16:18:04 by mvignes          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -38,6 +38,12 @@ struct Pair
 };
 
 class InvalidArgument : public std::exception
+{
+public:
+	const char*	what() const throw();
+};
+
+class InvalidArgumentDoublon : public std::exception
 {
 public:
 	const char*	what() const throw();
