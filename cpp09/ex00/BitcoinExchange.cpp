@@ -6,7 +6,7 @@
 /*   By: mvignes <mvignes@student.42.fr>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/08/08 18:28:28 by mvignes           #+#    #+#             */
-/*   Updated: 2026/08/23 16:35:41 by mvignes          ###   ########.fr       */
+/*   Updated: 2026/08/23 16:40:28 by mvignes          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -106,7 +106,7 @@ double	Btc::searchValueBitcoin(long date, double nb)
 	// std::map<long, int>	mapSort(this->_mapData);
 	// std::qsort(mapSort.begin(), mapSort.end());
 
-	// std::cout  << "\n\n" << MAGENTA << date << RESET << '\n';
+	// std::cout << "\n\n" << MAGENTA << date << RESET << '\n';
 	std::map<long, double>::const_iterator it = this->_mapData.lower_bound(date);
 	// std::cout << "First = " << it->first << " second = " << it->second << '\n';
 	

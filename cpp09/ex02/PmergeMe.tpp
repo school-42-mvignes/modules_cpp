@@ -6,7 +6,7 @@
 /*   By: mvignes <mvignes@student.42.fr>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/08/17 16:24:10 by mvignes           #+#    #+#             */
-/*   Updated: 2026/08/23 16:24:31 by mvignes          ###   ########.fr       */
+/*   Updated: 2026/08/23 16:39:29 by mvignes          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -23,8 +23,8 @@ PmergeMe<Container>::PmergeMe(std::vector<value_type> const& values)
 	: _Container(values.begin(), values.end()), _time(0)
 {
 {
-	struct timeval  start;
-	struct timeval  end;
+	struct timeval	start;
+	struct timeval	end;
 
 	gettimeofday(&start, NULL);
 	this->_Container.assign(values.begin(), values.end());
