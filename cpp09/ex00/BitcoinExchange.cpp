@@ -110,9 +110,10 @@ double	Btc::searchValueBitcoin(long date, double nb)
 	std::map<long, double>::const_iterator it = this->_mapData.lower_bound(date);
 	// std::cout << "First = " << it->first << " second = " << it->second << '\n';
 	
-	if (it == this->_mapData.end())
+	if (this->_mapData.empty())
 		return (0);
-	if (it != this->_mapData.begin() && it->first != date)
+	if (it == this->_mapData.end()
+		|| (it != this->_mapData.begin() && it->first != date))
 		--it;
 	// std::cout << "First = " << it->first << " second = " << it->second << '\n';
 	return (it->second * nb);

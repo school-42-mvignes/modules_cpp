@@ -260,10 +260,6 @@ Container	PmergeMe<Container>::mergeInsertionSort(Container v)
 
 	// std::cout << MAGENTA << "DEBUG 2 (avant createPairs)\n" << RESET;
 	std::vector<value_type>	l = getLosers(pairs, mainChain, exclude);
-	std::cout << "[DEBUG] losers restants : ";
-	for (size_t i = 0; i < l.size(); i++)
-		std::cout << l[i] << " ";
-	std::cout << '\n';
 
 	// std::cout << MAGENTA << "DEBUG 3 (avant createPairs)\n" << RESET;
 	std::vector<size_t>		ordre = createInsertionOrder(l.size());
